@@ -977,94 +977,7 @@
   .preview-toggle{display:none}
   html{scroll-padding-bottom:176px}
 
-  /* ================= Phone layout =================
-     Compact sticky preview (≤ ~38vh) + tabbed controls, one
-     section at a time, so at least half the screen is controls. */
-  @media (max-width:939px){
-    .wrap{padding:10px 10px calc(176px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-    .layout{display:block}
-    .stage{top:6px;padding:10px 10px 11px;border-radius:16px}
-    .stage-top{margin:0 2px 9px;flex-wrap:wrap}
-    .stage-top .hint{
-      display:flex;order:3;flex:1 1 100%;font-size:.8rem;line-height:1.6;margin-top:5px;
-    }
-    .dims{order:1}
-    .preview-toggle{order:2;margin-left:auto}
-    .dims{font-size:.86rem;padding:4px 12px}
-    .preview-toggle{
-      appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-      font-family:inherit;font-weight:700;font-size:.86rem;color:var(--blue);
-      background:var(--sky);border:1px solid var(--line-2);border-radius:999px;
-      padding:6px 14px;min-height:44px;line-height:1.4;white-space:nowrap;
-    }
-    @media (prefers-color-scheme: dark){.preview-toggle{color:#bcd7f7}}
-    .preview-toggle svg{width:15px;height:15px;stroke:currentColor;flex:0 0 auto}
-    canvas{max-height:27vh}
-    .stage.expanded canvas{max-height:58vh}
-    .status{font-size:.84rem;margin-top:6px}
-
-    /* app-like bottom tab bar, stacked above the always-visible export bar */
-    .mobile-tabs{
-      grid-template-columns:repeat(6,1fr);gap:4px;
-      position:fixed;left:10px;right:10px;z-index:31;
-      bottom:calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      padding:5px;border-radius:18px;
-      background:color-mix(in srgb, var(--panel) 94%, transparent);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-      border:1px solid var(--line-2);box-shadow:0 -6px 24px rgba(4,30,66,.22);
-    }
-    .mobile-tabs button{
-      font-size:.72rem;border-radius:13px;padding:6px 1px;min-height:58px;
-    }
-    .mobile-tabs button svg{width:21px;height:21px}
-    .pop-sheet{
-      bottom:calc(152px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      max-height:46dvh;border-bottom:1px solid var(--line-2);border-radius:24px;
-      left:8px;right:8px;padding-bottom:0;
-    }
-    .pop-sheet::before{border-radius:24px 24px 0 0}
-
-    .controls{margin-top:10px}
-    section.card{padding:20px 14px 20px;border-radius:18px;scroll-margin-bottom:176px}
-    .card-head{margin-bottom:18px}
-    .label{margin:24px 0 12px}
-
-    /* roomy one-handed targets, nothing squeezed */
-    .seg button{min-height:54px}
-    .seg.small button{min-height:52px}
-    .choices{gap:10px}
-    .choice{min-height:80px;padding:14px 4px 12px}
-    .custom-size{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
-    .btn-apply{grid-column:1 / -1;min-height:52px}
-    .num-box input{min-height:54px}
-    .bg-mode{min-height:70px}
-    .upload{padding:22px 14px}
-    .fonts{gap:8px}
-    .font-btn{min-height:78px;padding:12px 12px 10px}
-    .palette{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-    .swatch{min-height:44px}
-    .gradients{gap:8px}
-    .grad{height:54px;min-height:54px}
-    .targets{gap:6px}
-    .target{min-height:70px}
-    input[type="range"]{height:52px}
-    .align button{min-height:58px}
-    .toggle{min-height:62px;padding:14px 2px}
-    .layer-main{min-height:54px}
-    .icon-btn{width:50px;min-height:54px}
-    .btn-add{min-height:58px}
-    .logo-thumb{width:64px;height:64px}
-    .pos-btn{min-height:58px}
-    .custom-color{min-height:58px}
-    .hex-box input{min-height:54px}
-    textarea{min-height:96px}
-
-    /* slim export bar that never covers the last controls */
-    .export{padding:8px 12px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-    .export-in{gap:10px}
-    .btn{min-height:52px;padding:10px 8px;font-size:.99rem;border-radius:14px}
-  }
-
+  /* phone app layout lives at the end of this stylesheet */
   @media (min-width:940px){
     .wrap{max-width:1320px;padding:26px 24px 124px}
     .layout{grid-template-columns:96px minmax(0,1.02fr) minmax(370px,.98fr);gap:20px}
@@ -1280,6 +1193,236 @@
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important}
   }
+
+  /* phone-only chrome (never shown on desktop) */
+  .hint-btn,.save-btn,.save-backdrop,.save-sheet{display:none}
+
+  /* ================= Phone app layout =================
+     True app shell, no page scroll: slim top bar, canvas fills
+     the middle on a dark backdrop, panel area scrolls inside
+     itself, one combined bottom bar (tabs + သိမ်းရန်).
+     Desktop layout is untouched. */
+  @media (max-width:939px){
+    html,body{height:100%}
+    body{overflow:hidden;padding-bottom:0;line-height:1.55;
+      height:100dvh;display:flex;flex-direction:column}
+    .wrap{flex:1;min-height:0;max-width:none;margin:0;padding:0;
+      display:flex;flex-direction:column}
+
+    /* slim top bar: logo + name + size chip + ? + expand */
+    .brand{flex:0 0 auto;margin:0;border-radius:0;gap:8px;min-height:46px;
+      padding:calc(5px + env(safe-area-inset-top, 0px)) 10px 7px}
+    .brand .rings,.brand .en,.brand .my{display:none}
+    .brand-logo{width:30px;height:30px;border-width:2px}
+    .brand-text{flex:1;min-width:0}
+    .brand h1{font-size:1rem;white-space:nowrap}
+    .brand .dims{font-size:.74rem;padding:2px 9px}
+    .hint-btn,.brand .preview-toggle{
+      appearance:none;cursor:pointer;flex:0 0 auto;
+      width:40px;height:40px;min-height:40px;border-radius:50%;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);
+      color:#fff;font-family:inherit;font-weight:700;font-size:1rem;line-height:1;
+    }
+    .brand .preview-toggle span{display:none}
+    .brand .preview-toggle svg{width:16px;height:16px;stroke:#fff}
+    body.hint-open .hint-btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+
+    .layout{flex:1;min-height:0;display:flex;flex-direction:column;gap:0}
+
+    /* canvas stage: largest possible, centred, dark backdrop */
+    .stage{flex:1 1 auto;min-height:0;position:relative;top:auto;z-index:auto;
+      padding:8px;border:0;border-radius:0;box-shadow:none;
+      display:flex;flex-direction:column;
+      background:
+        radial-gradient(560px 340px at 85% -60px, rgba(27,95,193,.5), transparent 65%),
+        radial-gradient(420px 300px at -10% 110%, rgba(245,185,33,.14), transparent 60%),
+        linear-gradient(180deg,#0a2a55,#041832 70%)}
+    .stage-top{display:none}
+    body.hint-open .stage-top{
+      display:block;position:fixed;z-index:65;margin:0;
+      top:calc(54px + env(safe-area-inset-top, 0px));left:10px;right:10px;
+      padding:12px 14px;border-radius:16px;
+      background:var(--panel);border:1px solid var(--line-2);box-shadow:var(--shadow-m)}
+    body.hint-open .stage-top .hint{font-size:.85rem;line-height:1.75}
+    .canvas-box{flex:1;min-height:0;border-radius:10px;background:transparent;box-shadow:none}
+    #cv{width:100%;height:100%;max-height:none}
+    .crop-box{flex:1;min-height:0;display:flex;flex-direction:column}
+    .crop-stage{flex:1;min-height:0;align-items:center;padding:6px}
+    .crop-bar{padding:8px 10px 10px}
+    .crop-aspects button{min-height:42px;padding:6px 12px;font-size:.87rem}
+    .crop-actions button{min-height:50px}
+
+    /* compact overlays in the corners, never over the centre */
+    .history-bar{left:8px;top:8px;gap:6px;overflow:visible;
+      background:transparent;border:0;box-shadow:none;
+      backdrop-filter:none;-webkit-backdrop-filter:none}
+    .history-bar button{width:40px;height:40px;min-height:40px;padding:0;
+      border-radius:50%;font-size:0;justify-content:center;
+      background:rgba(4,30,66,.72);border:1.5px solid rgba(255,255,255,.5);
+      box-shadow:0 4px 14px rgba(4,20,42,.45);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .history-bar button + button{border-left:1.5px solid rgba(255,255,255,.5)}
+    .history-bar button .arr{font-size:1.1rem}
+    .snap-toggle{right:8px;top:8px;height:40px;min-height:40px;padding:0 13px;font-size:.8rem}
+    .zoom-reset{right:8px;bottom:8px;height:40px;min-height:40px;padding:0 13px;font-size:.8rem}
+
+    /* status becomes a small fading toast, not a banner line */
+    .status{position:fixed;z-index:70;left:50%;transform:translate(-50%,8px);
+      bottom:calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      width:max-content;max-width:92vw;min-height:0;margin:0;
+      padding:8px 16px;border-radius:999px;
+      background:rgba(4,30,66,.92);color:#eaf2fd;
+      font-size:.83rem;line-height:1.55;text-align:center;
+      box-shadow:0 10px 28px rgba(4,20,42,.45);
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+    .status.ok{color:#ffd968}
+    .status.show{opacity:1;transform:translate(-50%,0)}
+    body.ios-kb .status{bottom:calc(var(--kb, 0px) + 196px)}
+
+    /* panel area: fixed share of the screen, scrolls inside */
+    .controls{flex:0 0 35dvh;min-height:0;margin:0;display:block;
+      overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+      background:linear-gradient(180deg,var(--panel),var(--field));
+      border-top:1px solid var(--line-2)}
+    .stage.expanded ~ .controls{flex-basis:16dvh}
+    body.ios-editing .controls{display:none}
+    body.ios-editing .stage{padding-bottom:200px}
+    body.ios-kb .stage{padding-bottom:calc(var(--kb, 0px) + 196px)}
+    body.ios-editing .ios-size-row,body.ios-editing .ios-band-row{display:none}
+
+    section.card{padding:14px 14px 26px;border:0;border-radius:0;
+      box-shadow:none;background:transparent}
+    .card-head{margin-bottom:12px;gap:9px}
+    .card-head .n{width:25px;height:25px;border-radius:8px;font-size:.85rem}
+    .card-head h2{font-size:.99rem}
+    .label{margin:16px 0 8px;font-size:.92rem}
+    .sub{font-size:.82rem}
+
+    /* compact app-like controls, targets still >= 40px */
+    .seg button{min-height:46px;font-size:.9rem;padding:8px 4px}
+    .seg.small button{min-height:44px}
+    .choices{gap:8px}
+    .choice{min-height:62px;padding:10px 4px 8px}
+    .choice strong{font-size:.9rem}
+    .shape{margin-bottom:6px}
+    .shape.ls,.shape.cover{margin-top:3px;margin-bottom:9px}
+    .custom-size{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:10px}
+    .btn-apply{grid-column:1 / -1;min-height:46px}
+    .num-box input{min-height:48px}
+    .upload{padding:16px 12px}
+    .upload .ic{width:44px;height:44px;border-radius:13px}
+    textarea{min-height:78px;font-size:1.02rem;padding:11px 13px}
+    input[type="text"]{padding:11px 13px}
+    .fonts{gap:8px}
+    .font-btn{min-height:60px;padding:9px 11px 8px}
+    .font-btn .sample{font-size:1.1rem}
+    .font-group{margin-top:14px}
+    .text-color-box,.style-box{margin-top:14px;padding:12px}
+    input[type="range"]{height:44px}
+    .align button{min-height:48px}
+    .toggle{min-height:50px;padding:10px 2px}
+    .btn-ghost{min-height:46px;margin-top:12px;padding:10px}
+    .layer-main{min-height:46px}
+    .icon-btn{width:44px;min-height:48px}
+    .btn-add{min-height:48px}
+    .logo-grid{gap:8px}
+    .logo-card{padding:10px 4px 9px}
+    .logo-thumb{width:54px;height:54px}
+    .pos-grid{gap:7px}
+    .pos-btn{min-height:48px}
+    .targets{gap:6px}
+    .target{min-height:58px;padding:8px 2px 7px}
+    .palette{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:12px}
+    .swatch{min-height:40px}
+    .custom-row{margin-top:12px}
+    .custom-color{min-height:50px}
+    .hex-box{flex-basis:108px}
+    .hex-box input{min-height:48px}
+    .gradients{gap:8px}
+    .grad{height:46px;min-height:46px}
+    .bg-modes{gap:8px}
+    .bg-mode{min-height:58px;padding:9px 10px}
+    .templates{gap:8px}
+    .template-chip strong{font-size:.9rem}
+    .template-head .label{min-width:0}
+    .preset-grid{gap:7px}
+    .preset-chip{padding:6px 3px 7px}
+    .preset-chip strong{font-size:.82rem}
+    .adj-item{min-height:50px;padding:6px 10px}
+    .adj-auto-row{min-height:54px;margin-bottom:8px}
+    .adj-hint,.adj-note{padding:11px 13px;margin-bottom:12px;font-size:.9rem}
+    .adj-slider-panel input[type="range"]{height:48px}
+    .band-box{padding:12px;margin-top:12px}
+    .band-preset{min-height:46px}
+    .btn-photo{min-height:48px}
+    .adj-actions .btn-photo{min-height:50px}
+    .btn-mini{min-height:40px;padding:6px 13px}
+    .ask-row{padding:10px 12px}
+    .section-divider{margin:16px 0 2px}
+    .photo-thumb{width:52px;height:52px}
+    .pop-label{margin:14px 0 7px}
+    .ios-sheet{max-height:34dvh}
+
+    /* one combined bottom bar: tabs + single သိမ်းရန် button,
+       in flow so it never covers the panel */
+    .export{position:static;flex:0 0 auto;display:flex;align-items:stretch;gap:8px;
+      padding:6px 8px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .export-in{display:flex;flex:0 0 auto}
+    #dlPng,#dlJpg{display:none}
+    .save-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      min-height:52px;padding:0 18px;border:0;border-radius:14px;cursor:pointer;
+      font-family:inherit;font-weight:700;font-size:1rem;color:#fff;
+      background:linear-gradient(150deg,#2b8bf0,var(--blue));
+      box-shadow:0 6px 18px rgba(20,115,214,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+    .save-btn svg{width:19px;height:19px;stroke:currentColor;flex:0 0 auto}
+    .save-btn:disabled{opacity:.5}
+    .mobile-tabs{position:static;flex:1;min-width:0;
+      grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:0;
+      background:transparent;border:0;box-shadow:none;
+      backdrop-filter:none;-webkit-backdrop-filter:none}
+    .mobile-tabs button{min-height:52px;min-width:0;padding:4px 0;border-radius:12px;
+      font-size:.63rem;color:#a9c8ee;gap:2px;white-space:nowrap}
+    .mobile-tabs button svg{width:20px;height:20px}
+
+    /* quick bar + popup sheets sit above the bottom bar */
+    .ios-bar{bottom:calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      left:6px;right:6px;padding:7px;border-radius:20px}
+    .pop-sheet{bottom:calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      left:6px;right:6px;max-height:48dvh;border-radius:20px;padding-bottom:0}
+    .pop-head{padding:14px 14px 8px}
+    .pop-body{padding:2px 14px 16px}
+
+    /* PNG / JPEG choice sheet */
+    .save-backdrop{display:block;position:fixed;inset:0;z-index:78;
+      background:rgba(4,20,42,.45)}
+    .save-sheet{display:block;position:fixed;z-index:79;left:8px;right:8px;
+      bottom:calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      background:linear-gradient(180deg,var(--panel),var(--field));
+      border:1px solid var(--line-2);border-radius:22px;padding:14px;
+      box-shadow:0 -16px 48px rgba(4,30,66,.45)}
+    .save-title{margin:2px 4px 12px;font-weight:700;font-size:1rem}
+    .save-opt{display:block;width:100%;min-height:56px;cursor:pointer;
+      font-family:inherit;font-weight:700;font-size:1rem;text-align:left;
+      border-radius:14px;padding:10px 16px}
+    .save-opt small{display:block;font-weight:400;font-size:.8rem;opacity:.85;margin-top:1px}
+    .save-opt.primary{color:#fff;border:0;
+      background:linear-gradient(150deg,#2b8bf0,var(--blue));
+      box-shadow:0 6px 18px rgba(20,115,214,.45)}
+    .save-opt.secondary{color:var(--ink);background:var(--field);
+      border:1.5px solid var(--line-2);margin-top:9px}
+    .save-opt:disabled{opacity:.5}
+    .save-cancel{width:100%;min-height:48px;margin-top:6px;cursor:pointer;
+      background:transparent;border:0;color:var(--muted);
+      font-family:inherit;font-weight:700;font-size:.95rem}
+  }
+  /* narrow phones (360px class): keep every tab label whole */
+  @media (max-width:380px){
+    .mobile-tabs button{font-size:.56rem}
+    .save-btn{padding:0 12px;font-size:.95rem}
+    .brand h1{font-size:.92rem}
+    .brand .dims{font-size:.7rem;padding:2px 7px}
+  }
 </style>
 </head>
 <body>
@@ -1296,6 +1439,8 @@
       <p class="en">Solidarity Trade Unions of Myanmar</p>
       <p class="my">သွေးစည်းညီညွတ်သောသမဂ္ဂများအဖွဲ့ချုပ်-မြန်မာ · ပုံပေါ်စာရေး</p>
     </div>
+    <button type="button" class="hint-btn" id="hintBtn" aria-expanded="false"
+            aria-label="အသုံးပြုနည်း အညွှန်း ကြည့်ရန်" title="အသုံးပြုနည်း">?</button>
   </header>
   <div class="layout">
 
@@ -1989,8 +2134,27 @@
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
       <span id="dlJpgLabel">JPEG သိမ်းရန်</span>
     </button>
+    <button type="button" class="save-btn" id="saveBtn" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
+      သိမ်းရန်
+    </button>
   </div>
 </div>
+
+<!-- phone: PNG / JPEG choice sheet behind the single သိမ်းရန် button -->
+<div class="save-backdrop" id="saveBackdrop" hidden></div>
+<section class="save-sheet" id="saveSheet" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <h2 class="save-title" id="saveTitle">ပုံ သိမ်းရန်</h2>
+  <button type="button" class="save-opt primary" id="savePng">
+    PNG သိမ်းရန်
+    <small>အရည်အသွေး အကောင်းဆုံး · နောက်ခံ အလင်းဖောက် ရသည်</small>
+  </button>
+  <button type="button" class="save-opt secondary" id="saveJpg">
+    <span id="saveJpgLabel">JPEG သိမ်းရန်</span>
+    <small>file အရွယ်သေးသည် · Facebook တင်ရန် သင့်တော်သည်</small>
+  </button>
+  <button type="button" class="save-cancel" id="saveCancel">မလုပ်တော့ဘူး</button>
+</section>
 
 <script>
 (function(){
@@ -2260,10 +2424,16 @@
       clamped: eff < state.exportScale - 1e-9
     };
   }
+  var statusTimer = null;
   function setStatus(msg, ok){
     var s = $("status");
     s.textContent = msg || "";
-    s.className = "status" + (ok ? " ok" : "");
+    s.className = "status" + (ok ? " ok" : "") + (msg ? " show" : "");
+    /* on phones the status is a toast that fades away by itself */
+    if (statusTimer) clearTimeout(statusTimer);
+    if (msg) statusTimer = setTimeout(function(){
+      s.classList.remove("show");
+    }, 3400);
   }
 
   /* ---------------- drawing ---------------- */
@@ -4934,7 +5104,9 @@
     var availW = $("cropBox").clientWidth - 24;
     var phone = window.matchMedia("(max-width: 939px)").matches;
     /* keep the whole crop bar (aspects + apply/cancel) on screen */
-    var maxH = window.innerHeight * (phone ? 0.4 : 0.62);
+    var maxH = phone
+      ? Math.max(150, document.querySelector(".stage").clientHeight - 185)
+      : window.innerHeight * 0.62;
     var s = Math.min(availW / state.photoNatW, maxH / state.photoNatH);
     var wrap = $("cropWrap");
     var wrapW = Math.max(40, Math.floor(state.photoNatW * s));
@@ -4964,6 +5136,7 @@
     stage.classList.add("expanded");
     $("dlPng").disabled = true;
     $("dlJpg").disabled = true;
+    $("saveBtn").disabled = true;
     sizeCropWrap();
     renderCropRect();
     setStatus("Crop လုပ်နေသည် — ဧရိယာ ရွေးပြီး “အတည်ပြု” နှိပ်ပါ။ မလုပ်ချင်လျှင် “မလုပ်တော့ဘူး” နှိပ်ပါ။");
@@ -4978,6 +5151,7 @@
       document.querySelector(".stage").classList.remove("expanded");
     $("dlPng").disabled = false;
     $("dlJpg").disabled = false;
+    $("saveBtn").disabled = false;
     draw();
   }
   $("cropOpen").addEventListener("click", openCrop);
@@ -5708,67 +5882,116 @@
   /* panel navigation from canvas taps; assigned by the tabs block */
   var goToPanel = function(){};
 
-  /* ---------------- phone layout: tabs + compact preview ---------------- */
+  /* ---------------- phone app layout: tabs, top bar, bottom bar ----------------
+     Phones: the size chip + expand button move into the slim brand
+     bar, the tabs move into the export bar beside one သိမ်းရန်
+     button, and the panel scrolls inside its own area (no page
+     scroll). Desktop: everything returns to its original place. */
   (function(){
     var stage = document.querySelector(".stage");
-    var tabs = Array.prototype.slice.call(document.querySelectorAll("#mobileTabs button"));
+    var brand = document.querySelector(".brand");
+    var stageTop = document.querySelector(".stage-top");
+    var layout = document.querySelector(".layout");
+    var controls = $("controls");
+    var exportBar = document.querySelector(".export");
+    var tabsNav = $("mobileTabs");
+    var dims = $("dims"), toggle = $("previewToggle"), hintBtn = $("hintBtn");
+    var saveSheet = $("saveSheet"), saveBackdrop = $("saveBackdrop");
+    var tabs = Array.prototype.slice.call(tabsNav.querySelectorAll("button"));
     var sections = Array.prototype.slice.call(
       document.querySelectorAll("#controls > section.card"));
     var phone = window.matchMedia("(max-width: 939px)");
 
-    function setStageVar(){
-      document.documentElement.style.setProperty(
-        "--stage-h", stage.getBoundingClientRect().height + "px");
+    function closeSaveSheet(){
+      saveSheet.hidden = true;
+      saveBackdrop.hidden = true;
     }
-    if (window.ResizeObserver) new ResizeObserver(setStageVar).observe(stage);
-    window.addEventListener("resize", setStageVar);
-    setStageVar();
-
-    function selectTab(i, scroll){
+    function applyLayoutMode(){
+      if (phone.matches){
+        brand.insertBefore(dims, hintBtn);
+        brand.appendChild(toggle);
+        exportBar.insertBefore(tabsNav, exportBar.firstChild);
+        $("snapToggle").textContent = "Snap";
+      } else {
+        stageTop.appendChild(dims);
+        stageTop.appendChild(toggle);
+        layout.insertBefore(tabsNav, controls);
+        $("snapToggle").textContent = "Snap ကပ်";
+        document.body.classList.remove("hint-open");
+        hintBtn.setAttribute("aria-expanded", "false");
+        closeSaveSheet();
+      }
+      draw();
+    }
+    function selectTab(i){
       tabs.forEach(function(t, j){
         t.setAttribute("aria-selected", j === i ? "true" : "false");
       });
       var sectionIdx = Number(tabs[i].dataset.tab);
       sections.forEach(function(s, j){ s.classList.toggle("active", j === sectionIdx); });
-      if (scroll && phone.matches){
-        var controls = $("controls");
-        var y = controls.getBoundingClientRect().top + window.scrollY
-          - stage.getBoundingClientRect().height - 16;
-        if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y) });
-      }
+      if (phone.matches) controls.scrollTop = 0;
     }
     goToPanel = function(i){
-      selectTab(i, false);
+      selectTab(i);
+      if (phone.matches){ controls.scrollTop = 0; return; }
       var sec = sections[i];
       if (!sec) return;
-      var y;
-      if (phone.matches){
-        var controls = $("controls");
-        y = controls.getBoundingClientRect().top + window.scrollY
-          - stage.getBoundingClientRect().height - 12;
-      } else {
-        var r = sec.getBoundingClientRect();
-        if (r.top >= 0 && r.bottom <= window.innerHeight) return;
-        y = r.top + window.scrollY - 18;
-      }
+      var r = sec.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+      var y = r.top + window.scrollY - 18;
       if (Math.abs(window.scrollY - y) > 8)
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     };
     document.body.classList.add("tabs-on");
-    selectTab(0, false);
+    applyLayoutMode();
+    selectTab(0);
     tabs.forEach(function(t, i){
-      t.addEventListener("click", function(){ selectTab(i, true); });
+      t.addEventListener("click", function(){ selectTab(i); });
     });
 
-    var toggle = $("previewToggle");
     toggle.addEventListener("click", function(){
       var expanded = stage.classList.toggle("expanded");
       toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
       $("previewToggleText").textContent = expanded ? "သေးကြည့်ရန်" : "ကြီးကြည့်ရန်";
-      setStageVar();
     });
 
-    if (phone.addEventListener) phone.addEventListener("change", function(){ draw(); setStageVar(); });
+    /* usage hint behind the (?) button */
+    hintBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = document.body.classList.toggle("hint-open");
+      hintBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(e){
+      if (!document.body.classList.contains("hint-open")) return;
+      if (e.target.closest && e.target.closest(".stage-top")) return;
+      document.body.classList.remove("hint-open");
+      hintBtn.setAttribute("aria-expanded", "false");
+    });
+
+    /* single သိမ်းရန် button -> PNG / JPEG choice sheet */
+    $("saveBtn").addEventListener("click", function(){
+      $("savePng").disabled = $("dlPng").disabled;
+      $("saveJpg").disabled = $("dlJpg").disabled;
+      $("saveJpgLabel").textContent = $("dlJpgLabel").textContent;
+      saveSheet.hidden = false;
+      saveBackdrop.hidden = false;
+    });
+    saveBackdrop.addEventListener("click", closeSaveSheet);
+    $("saveCancel").addEventListener("click", closeSaveSheet);
+    $("savePng").addEventListener("click", function(){
+      closeSaveSheet(); $("dlPng").click();
+    });
+    $("saveJpg").addEventListener("click", function(){
+      closeSaveSheet(); $("dlJpg").click();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      closeSaveSheet();
+      document.body.classList.remove("hint-open");
+      hintBtn.setAttribute("aria-expanded", "false");
+    });
+
+    if (phone.addEventListener) phone.addEventListener("change", applyLayoutMode);
   })();
 
   /* ================= Logo default reset =================
@@ -7068,7 +7291,8 @@
     } else {
       document.body.classList.remove("ios-kb");
     }
-    if (iosEditingId !== null){
+    if (iosEditingId !== null &&
+        !window.matchMedia("(max-width: 939px)").matches){
       var stage = document.querySelector(".stage");
       if (stage){
         var y = stage.getBoundingClientRect().top + window.scrollY - 8;
@@ -7096,7 +7320,8 @@
     syncIosBar();
     updateKeyboardInset();
     var stage = document.querySelector(".stage");
-    if (stage) stage.scrollIntoView({ block: "start" });
+    if (stage && !window.matchMedia("(max-width: 939px)").matches)
+      stage.scrollIntoView({ block: "start" });
     try {
       $("iosText").focus({ preventScroll: true });
       $("iosText").select();
