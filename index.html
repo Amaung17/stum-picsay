@@ -1423,6 +1423,90 @@
     .brand h1{font-size:.92rem}
     .brand .dims{font-size:.7rem;padding:2px 7px}
   }
+
+  /* ================= Advance panel ================= */
+  .tab-short{display:none}
+  .adv-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+    background:var(--chip);border:1px solid var(--line);padding:5px;border-radius:16px}
+  .adv-nav button{appearance:none;border:0;background:transparent;color:var(--muted);
+    cursor:pointer;font-family:inherit;font-weight:700;font-size:.86rem;line-height:1.35;
+    padding:8px 2px;border-radius:11px;min-height:46px;min-width:0}
+  .adv-nav button[aria-pressed="true"]{background:linear-gradient(150deg,var(--blue-2),var(--navy));
+    color:#fff;box-shadow:0 4px 12px rgba(10,77,158,.3)}
+  .adv-group{margin-top:6px}
+  .adv-note{color:var(--muted);font-size:.87rem;line-height:1.7;margin:10px 2px 0}
+  .adv-note strong{color:var(--ink)}
+  .adv-warn{border:1.5px solid #f0d48a;background:#fdf6e0;color:#6b5410;border-radius:14px;
+    padding:11px 13px;font-size:.88rem;line-height:1.7;margin-top:12px}
+  .adv-btn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:12px}
+  .adv-btn{appearance:none;cursor:pointer;font-family:inherit;font-weight:700;color:var(--blue);
+    background:var(--field);border:1.5px solid var(--line-2);border-radius:13px;
+    padding:10px 6px;min-height:48px;font-size:.9rem;line-height:1.4}
+  .adv-btn[aria-pressed="true"]{background:linear-gradient(150deg,var(--blue-2),var(--navy));color:#fff;border-color:transparent}
+  .adv-btn:disabled{opacity:.45;cursor:default}
+  .adv-btn.danger{color:#b3261e}
+  .adv-num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .adv-num-grid .num-box{min-height:50px}
+  .adv-num-grid input{width:100%;min-width:0;border:0;background:transparent;font-family:inherit;
+    font-size:1rem;font-weight:700;color:var(--ink);min-height:48px}
+  .adv-layer-row{display:flex;align-items:stretch;gap:5px;background:var(--field);
+    border:1.5px solid var(--line);border-radius:14px;padding:5px;margin-top:7px}
+  .adv-layer-row.selected{border-color:var(--blue-2);background:var(--sky)}
+  .adv-layer-main{flex:1;min-width:0;appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-weight:700;color:var(--ink);text-align:left;padding:6px 8px;
+    font-size:.92rem;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .adv-layer-main small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
+  .adv-ico-btn{appearance:none;cursor:pointer;flex:0 0 auto;width:40px;min-height:46px;border-radius:10px;
+    border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:1rem;
+    display:grid;place-items:center;font-family:inherit;padding:0}
+  .adv-ico-btn[aria-pressed="true"]{background:var(--navy);color:#ffd968;border-color:var(--navy)}
+  .adv-ico-btn:disabled{opacity:.35}
+  .adv-ico-btn svg{width:19px;height:19px;stroke:currentColor}
+  .hsl-dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:10px}
+  .hsl-dot{appearance:none;cursor:pointer;aspect-ratio:1;min-height:40px;border-radius:50%;
+    border:2.5px solid transparent;padding:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(7,47,99,.18)}
+  .hsl-dot[aria-pressed="true"]{border-color:var(--navy);transform:scale(1.08)}
+  .hsl-dot.edited{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 0 0 2.5px var(--gold)}
+  .curve-wrap{max-width:320px;margin:12px auto 0;background:#101b2c;border-radius:16px;padding:10px;
+    border:1px solid var(--line-2)}
+  .curve-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;
+    border-radius:10px;background:#16263d;cursor:crosshair}
+  .curve-chans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+  .curve-chans button{appearance:none;cursor:pointer;font-family:inherit;font-weight:700;min-height:46px;
+    border-radius:12px;border:1.5px solid var(--line-2);background:var(--field);color:var(--muted);font-size:.92rem}
+  .curve-chans button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .curve-chans .ch-r[aria-pressed="true"]{background:#c22f2f;border-color:#c22f2f}
+  .curve-chans .ch-g[aria-pressed="true"]{background:#1d7a3a;border-color:#1d7a3a}
+  .curve-chans .ch-b[aria-pressed="true"]{background:#1473d6;border-color:#1473d6}
+  .adv-align{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+  .auto-strength{border:1.5px solid #f0d48a;background:#fdf6e0;border-radius:14px;
+    padding:10px 13px 12px;margin:8px 0 12px}
+  .auto-strength .label{margin:0 0 4px}
+  body.adv-tool #cv{cursor:crosshair}
+  .adv-tool-bar{display:flex;align-items:center;gap:10px;border-radius:14px;margin-top:12px;
+    background:linear-gradient(120deg,var(--deep),var(--navy));color:#eaf2fd;padding:10px 13px;
+    font-size:.9rem;line-height:1.6}
+  .adv-tool-bar span{flex:1;min-width:0}
+  .adv-tool-bar button{appearance:none;cursor:pointer;border:0;border-radius:10px;min-height:44px;
+    padding:6px 14px;font-family:inherit;font-weight:700;background:var(--gold);color:#3a2c00;flex:0 0 auto}
+  @media (max-width:939px){
+    .mobile-tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+    .mobile-tabs button{font-size:.58rem}
+    .mobile-tabs button svg{width:19px;height:19px}
+    .save-btn{padding:0 12px}
+    .adv-nav button{min-height:44px;font-size:.82rem}
+    .adv-ico-btn{width:38px}
+    .curve-wrap{max-width:252px;padding:7px}
+  }
+  @media (max-width:480px){
+    .tab-full{display:none}
+    .tab-short{display:inline}
+  }
+  @media (max-width:380px){
+    .mobile-tabs button{font-size:.53rem}
+    .save-btn{padding:0 9px;gap:4px}
+    .save-btn svg{width:17px;height:17px}
+  }
 </style>
 </head>
 <body>
@@ -1510,7 +1594,7 @@
       </button>
       <button type="button" role="tab" data-tab="1" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 17.5 9 12l3.5 3L16 11.5l5 4.5"/></svg>
-        <span>ပုံ/နောက်ခံ</span>
+        <span class="tab-full">ပုံ/နောက်ခံ</span><span class="tab-short">နောက်ခံ</span>
       </button>
       <button type="button" role="tab" data-tab="2" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>
@@ -1518,7 +1602,7 @@
       </button>
       <button type="button" role="tab" data-tab="3" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4v10M5 18v2M12 4v4M12 12v8M19 4v13M19 21v-1"/><circle cx="5" cy="16" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="19" cy="19" r="2"/></svg>
-        <span>ပုံပြင်ရန်</span>
+        <span class="tab-full">ပုံပြင်ရန်</span><span class="tab-short">ပုံပြင်</span>
       </button>
       <button type="button" role="tab" data-tab="4" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
@@ -1527,6 +1611,10 @@
       <button type="button" role="tab" data-tab="5" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 15h18"/></svg>
         <span>အောက်ခြေ</span>
+      </button>
+      <button type="button" role="tab" data-tab="6" aria-selected="false" id="advanceTab">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-1 5-9 8-12 2.4-2.4 5-3 8-3"/><circle cx="4" cy="19" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="20" cy="4" r="2"/><path d="M4 5v4M20 15v4" opacity=".55"/></svg>
+        <span>Advance</span>
       </button>
     </nav>
 
@@ -1764,6 +1852,24 @@
         <div class="slider-row">
           <input type="range" id="textRotation" min="-180" max="180" step="1" value="0" />
           <span class="slider-val" id="textRotationVal">0°</span>
+        </div>
+
+        <div class="band-box" id="curveBox">
+          <span class="label">စာတန်း အကွေး / အဝိုင်း <span class="sub">(Curved Text) — ရွေးထားသော အလွှာအတွက်၊ မြန်မာစာလုံးဆက် မပျက်အောင် စာတန်းတစ်ခုလုံးကို ကွေးပေးသည်</span></span>
+          <div class="seg small" id="curveModes" role="group" aria-label="စာတန်း အကွေးပုံစံ">
+            <button type="button" data-curve="none" aria-pressed="true">အဖြောင့်</button>
+            <button type="button" data-curve="up" aria-pressed="false">အပေါ်ကွေး ∩</button>
+            <button type="button" data-curve="down" aria-pressed="false">အောက်ကွေး ∪</button>
+            <button type="button" data-curve="circle" aria-pressed="false">အဝိုင်းပတ် ○</button>
+          </div>
+          <div id="curveAmountRow" hidden>
+            <label class="label slider-label" for="curveAmount">အကွေးပမာဏ <span class="sub" id="curveAmountSub">— ဆွဲလေ ကွေးလေ</span></label>
+            <div class="slider-row">
+              <input type="range" id="curveAmount" min="5" max="100" step="1" value="55" />
+              <span class="slider-val" id="curveAmountVal">55</span>
+            </div>
+          </div>
+          <p class="tf-note">အဝိုင်းပတ် ဆိုလျှင် စာတန်းအလယ်က စက်ဝိုင်းအလယ် ဖြစ်မည် — ပမာဏ ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်။ Logo ကို အလယ်ထားပြီး အဝိုင်းစာ ပတ်လို့ကောင်းသည်။</p>
         </div>
 
         <span class="label">စာညှိပုံ</span>
@@ -2019,6 +2125,14 @@
         </div>
       </section>
 
+      <section class="card" aria-labelledby="hAdvance" id="advanceCard">
+        <div class="card-head"><span class="n">၇</span><h2 id="hAdvance">Advance</h2><span class="rule"></span></div>
+        <p class="adv-note" style="margin-top:0">Layer · HSL · Curve · Film · Bokeh — ဤစက်ထဲမှာပဲ လုပ်သည်၊ ပုံကို server သို့ မပို့ပါ။</p>
+        <div class="adv-nav" id="advNav" role="group" aria-label="Advance အခန်းများ" style="margin-top:12px"></div>
+        <div id="advToolBar"></div>
+        <div id="advGroups"></div>
+      </section>
+
     </div>
   </div>
 </main>
@@ -2259,6 +2373,10 @@
       bandColor: "#041832", bandOpacity: 66, bandPad: 100, bandRadius: 22,
       scaleX: 1, scaleY: 1, skewX: 0, skewY: 0, warp: null, tfMode: "normal",
       rotation: 0, opacity: 100,
+      name: "", hidden: false, locked: false,
+      curveMode: "none", curveAmount: 55,
+      shadowColor: "#041832", shadowDist: null, shadowBlurPx: null,
+      outlineWidth: 14,
       cx: 0.5, cy: 0.5, _box: null
     };
     if (props) for (var k in props) layer[k] = props[k];
@@ -2300,7 +2418,8 @@
     selectedLogoId: "stum",
     colors: { bg: "#0a4d9e", footer: "#072f63" },
     bgMode: "gradient", bgType: "gradient", gradient: 0, gradientDir: "diag",
-    exportScale: 1
+    exportScale: 1,
+    adv: defaultAdv()
   };
 
   function selectedLayer(){
@@ -2397,6 +2516,13 @@
       warp: cloneWarp(src.warp), tfMode: tfModeOf(src),
       rotation: src.rotation || 0,
       opacity: src.opacity == null ? 100 : src.opacity,
+      name: src.name || "", hidden: !!src.hidden, locked: !!src.locked,
+      curveMode: src.curveMode || "none",
+      curveAmount: src.curveAmount == null ? 55 : src.curveAmount,
+      shadowColor: src.shadowColor || "#041832",
+      shadowDist: src.shadowDist == null ? null : src.shadowDist,
+      shadowBlurPx: src.shadowBlurPx == null ? null : src.shadowBlurPx,
+      outlineWidth: src.outlineWidth == null ? 14 : src.outlineWidth,
       cx: src.cx, cy: src.cy
     };
   }
@@ -2416,6 +2542,12 @@
     c.closePath();
   }
   function exportDims(){
+    if (state.adv.exportW > 0 && state.adv.exportH > 0){
+      var k = Math.min(1, MAX_DIM / Math.max(state.adv.exportW, state.adv.exportH));
+      return { w: Math.max(1, Math.round(state.adv.exportW * k)),
+               h: Math.max(1, Math.round(state.adv.exportH * k)),
+               clamped: k < 1, exact: true };
+    }
     var longest = Math.max(state.sizeW, state.sizeH);
     var eff = Math.min(state.exportScale, MAX_DIM / longest);
     return {
@@ -2510,11 +2642,13 @@
     if (a) ADJ_KEYS.forEach(function(k){
       if (typeof a[k] === "number" && isFinite(a[k])) o[k] = a[k];
     });
+    o.grain = a && typeof a.grain === "number" ? a.grain : 0;
+    o.fade = a && typeof a.fade === "number" ? a.fade : 0;
     return o;
   }
   function adjIsZero(a){
     a = normalizeAdjust(a);
-    return ADJ_KEYS.every(function(k){ return !a[k]; });
+    return !a.grain && !a.fade && ADJ_KEYS.every(function(k){ return !a[k]; });
   }
   function clampAdj(v){ return Math.max(-100, Math.min(100, v)); }
   /* Filter first (scaled by intensity), Adjust sliders on top — iOS order. */
@@ -2526,6 +2660,8 @@
       ADJ_KEYS.forEach(function(k){
         eff[k] = clampAdj(eff[k] + (f.adj[k] || 0) * t);
       });
+      eff.grain = (f.adj.grain || 0) * t;
+      eff.fade = (f.adj.fade || 0) * t;
     }
     return eff;
   }
@@ -2635,7 +2771,7 @@
     octx.putImageData(out, 0, 0);
   }
   /* paint srcImg region into target canvas (already sized), adjusted */
-  function paintAdjusted(target, srcImg, sx, sy, sw, sh, a){
+  function paintAdjusted(target, srcImg, sx, sy, sw, sh, a, advMap){
     a = normalizeAdjust(a);
     var tw = target.width, th = target.height;
     var octx = target.getContext("2d");
@@ -2649,6 +2785,7 @@
     }
     octx.drawImage(srcImg, sx, sy, sw, sh, -pad, -pad, tw + pad * 2, th + pad * 2);
     if (FILTER_OK) octx.filter = "none";
+    if (advMap) applyHeal(target, advMap); /* clone before colour work */
     var tone = a.exposure || a.brilliance || a.highlights || a.shadows ||
       a.contrast || a.brightness || a.blackPoint || a.saturation ||
       a.vibrance || a.temperature || a.tint;
@@ -2661,6 +2798,17 @@
       combineBlur(target, Math.max(2.5, tw / 200), a.definition / 100 * 0.85, 0);
     if (a.sharpness > 0 && tw > 2 && th > 2)
       applySharpen(octx, tw, th, a.sharpness);
+    if (advMap){
+      applyHslCurves(octx, tw, th, a.grain, a.fade);
+      applyBokeh(target);
+      applyRemoveBg(octx, tw, th);
+    } else if (a.grain || a.fade){
+      /* filter thumbnails: grain/fade only, never the user's HSL/curves */
+      var keepH = state.adv.hsl, keepC = state.adv.curves;
+      state.adv.hsl = defaultAdv().hsl; state.adv.curves = defaultAdv().curves;
+      applyHslCurves(octx, tw, th, a.grain, a.fade);
+      state.adv.hsl = keepH; state.adv.curves = keepC;
+    }
   }
   function paintVignette(c, dx, dy, dw, dh, v){
     if (!v) return;
@@ -2686,7 +2834,7 @@
   /* draw the photo region into the scene, adjustments applied */
   function drawPhoto(c, sx, sy, sw, sh, dx, dy, dw, dh, opts){
     var a = effectiveAdjust(); /* filter (intensity-scaled) + adjustments */
-    if (showOriginal || adjIsZero(a)){
+    if (showOriginal || (adjIsZero(a) && !advPhotoActive() && !photoTfActive())){
       c.drawImage(state.photo, sx, sy, sw, sh, dx, dy, dw, dh);
       return;
     }
@@ -2694,7 +2842,13 @@
     var scale = Math.min(1, cap / Math.max(dw, dh));
     var rw = Math.max(1, Math.round(dw * scale));
     var rh = Math.max(1, Math.round(dh * scale));
-    var key = [state.photoSeq, state.photoUrl, sx, sy, sw, sh].concat(
+    var key = [state.photoSeq, state.photoUrl, sx, sy, sw, sh,
+      Math.round(a.grain*10)/10, Math.round(a.fade*10)/10,
+      JSON.stringify([state.adv.hsl, state.adv.curves, state.adv.bokeh,
+        state.adv.bokehFocus, state.adv.bokehMode, state.adv.removeBg,
+        state.adv.healStrokes, advHealLive,
+        Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh),
+        c.canvas.width, c.canvas.height])].concat(
       ADJ_KEYS.filter(function(k){ return k !== "vignette"; })
         .map(function(k){ return Math.round(a[k] * 10) / 10; })).join("|");
     var cache = adjCache.canvas;
@@ -2705,13 +2859,16 @@
     if (adjCache.key !== key || cache.width < rw || cache.height < rh){
       cache.width = rw;
       cache.height = rh;
-      paintAdjusted(cache, state.photo, sx, sy, sw, sh, a);
+      paintAdjusted(cache, state.photo, sx, sy, sw, sh, a,
+        { dx:dx, dy:dy, dw:dw, dh:dh,
+          sceneW:c.canvas.width, sceneH:c.canvas.height });
       adjCache.key = key;
     }
     c.imageSmoothingEnabled = true;
     c.imageSmoothingQuality = "high";
-    c.drawImage(cache, dx, dy, dw, dh);
-    paintVignette(c, dx, dy, dw, dh, a.vignette);
+    if (photoTfActive()) drawPhotoTransformed(c, cache, dx, dy, dw, dh);
+    else c.drawImage(cache, dx, dy, dw, dh);
+    if (!state.adv.removeBg.on) paintVignette(c, dx, dy, dw, dh, a.vignette);
   }
 
   function drawBackground(c, w, h, opts){
@@ -2726,6 +2883,7 @@
         var dw = pw * s, dh = ph * s;
         drawPhoto(c, src.x, src.y, pw, ph, (w - dw) / 2, (h - dh) / 2, dw, dh, opts);
       } else {
+        if (photoTfActive() && !state.adv.removeBg.on) drawBackdrop(c, w, h);
         /* cover: crop-fill, never distort */
         var cs = Math.max(w / pw, h / ph);
         var sw = w / cs, sh = h / cs;
@@ -2809,16 +2967,19 @@
       var y = L.top + L.lineH*i + L.lineH/2;
       if (layer.outline){
         c.strokeStyle = layer.outlineColor;
-        c.lineWidth = Math.max(3*scale, px*0.14);
+        c.lineWidth = Math.max(1.5*scale, px * (layer.outlineWidth == null ? 14 : layer.outlineWidth) / 100);
         c.strokeText(L.lines[i], x, y);
       }
       if (layer.shadow){
         var strength = Math.max(0, Math.min(100,
           layer.shadowStrength == null ? 60 : layer.shadowStrength)) / 100;
-        c.shadowColor = "rgba(4,24,50," + (0.25 + 0.55 * strength).toFixed(3) + ")";
-        c.shadowBlur = Math.max(1, px * 0.35 * strength);
+        c.shadowColor = hexToRgba(layer.shadowColor || "#041832",
+          0.25 + 0.55 * strength);
+        c.shadowBlur = layer.shadowBlurPx == null
+          ? Math.max(1, px * 0.35 * strength) : layer.shadowBlurPx * scale;
         c.shadowOffsetX = 0;
-        c.shadowOffsetY = px * 0.12 * strength;
+        c.shadowOffsetY = layer.shadowDist == null
+          ? px * 0.12 * strength : layer.shadowDist * scale;
       }
       c.fillStyle = layer.color;
       c.fillText(L.lines[i], x, y);
@@ -2909,6 +3070,8 @@
       !!layer.underline, layer.letterSpacing || 0, layer.lineHeight || 1.62,
       !!layer.shadow, layer.shadowStrength == null ? 60 : layer.shadowStrength,
       layer.align, layer.color, layer.outline, layer.outlineColor,
+      layer.shadowColor, layer.shadowDist, layer.shadowBlurPx,
+      layer.outlineWidth,
       !!layer.band, bandColorOf(layer), bandOpacityOf(layer),
       bandPadOf(layer), bandRadiusOf(layer),
       w, h, footH, Math.round(L.box.x), Math.round(L.box.y),
@@ -2980,6 +3143,11 @@
   }
 
   function drawLayer(c, layer, w, h, footH, record){
+    if (layer.hidden){
+      if (record){ layer._box = null; layer._quad = null;
+                    layer._bbox = null; layer._curveBox = null; }
+      return;
+    }
     var L = layoutLayer(c, layer, w, h, footH);
     if (!L){
       if (record){ layer._box = null; layer._quad = null; layer._bbox = null; }
@@ -2987,13 +3155,21 @@
     }
     if (record){
       layer._box = L.box;
-      layer._quad = quadCorners(layer, L.box, 0);
+      layer._curveBox = curveActive(layer) ? curveLocalBox(layer, L) : null;
+      layer._quad = layer._curveBox
+        ? rectQuad(layer, layer._curveBox, 0) : quadCorners(layer, L.box, 0);
       layer._bbox = quadBBox(layer._quad);
     }
     c.save();
     c.globalAlpha = Math.max(0.05, Math.min(1,
       (layer.opacity == null ? 100 : layer.opacity) / 100));
-    if (warpActive(layer)){
+    if (curveActive(layer)){
+      var Mc = affineMatrix(layer);
+      c.translate(L.cx, L.cy);
+      c.transform(Mc.a, Mc.b, Mc.c, Mc.d, 0, 0);
+      c.translate(-L.cx, -L.cy);
+      drawCurvedLayer(c, layer, L, w, h, footH);
+    } else if (warpActive(layer)){
       drawWarpedLayer(c, layer, L, w, h, footH);
     } else {
       var M = affineMatrix(layer);
@@ -3162,13 +3338,23 @@
      + 4 side handles (normal/skew) + rotate handle above the top edge.
      Corner colour shows the mode: white = resize, teal = skew,
      gold = perspective warp (each corner moves on its own). */
+  function rectQuad(layer, b, pad){
+    var M = affineMatrix(layer);
+    var cx = layer._box ? layer._box.x + layer._box.w/2 : b.x + b.w/2;
+    var cy = layer._box ? layer._box.y + layer._box.h/2 : b.y + b.h/2;
+    var e = pad || 0;
+    return [{x:b.x-e,y:b.y-e},{x:b.x+b.w+e,y:b.y-e},
+            {x:b.x+b.w+e,y:b.y+b.h+e},{x:b.x-e,y:b.y+b.h+e}]
+      .map(function(pt){ return affinePoint(M, cx, cy, pt.x, pt.y); });
+  }
   function drawSelection(c, w){
     var layer = selectedLayer();
     if (!layer || !layer._box) return;
     var b = layer._box, scale = w / 1080;
     var hr0 = handleRadius();
     var pad = Math.max(14 * scale, hr0 * 0.62);
-    var quad = quadCorners(layer, b, pad);
+    var quad = layer._curveBox ? rectQuad(layer, layer._curveBox, pad)
+                               : quadCorners(layer, b, pad);
     var cx = b.x + b.w/2, cy = b.y + b.h/2;
     var center = affinePoint(affineMatrix(layer), cx, cy, cx, cy);
     var mode = tfModeOf(layer);
@@ -3222,6 +3408,11 @@
     if (!b) return false;
     var cx = b.x + b.w/2, cy = b.y + b.h/2;
     var q = inverseAffinePoint(affineMatrix(layer), cx, cy, p.x, p.y);
+    if (layer._curveBox){
+      var cb = layer._curveBox, cp = pad || 0;
+      return q.x >= cb.x-cp && q.x <= cb.x+cb.w+cp &&
+             q.y >= cb.y-cp && q.y <= cb.y+cb.h+cp;
+    }
     var quad = localQuad(layer, b, 0);
     if (pad){
       var gx = 0, gy = 0;
@@ -3238,12 +3429,14 @@
   function drawScene(c, w, h, opts){
     c.clearRect(0, 0, w, h);
     if (opts.whiteBg){ c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h); }
-    drawBackground(c, w, h, opts);
+    if (!opts.noBg) drawBackground(c, w, h, opts);
+    else if (state.bgMode === "photo" && state.photo) drawBackground(c, w, h, opts);
     var footH = footerHeight(w);
     drawFooter(c, w, h, footH);
     drawLogos(c, w, h, opts.record);
     state.layers.forEach(function(layer){ drawLayer(c, layer, w, h, footH, opts.record); });
     if (opts.selection){
+      drawGridOverlay(c, w, h);
       if (state.focus === "logo") drawLogoSelection(c, w);
       else drawSelection(c, w);
       if (typeof activeGuides !== "undefined" && activeGuides.length){
@@ -3298,6 +3491,410 @@
       ? "ထုတ်ယူမည့်ပုံ အရှည်ဆုံးဘက် 4096 px ထိ ကန့်သတ်ထားသောကြောင့် " +
         ex.w + " × " + ex.h + " px ဖြစ်မည်။"
       : "";
+  }
+
+
+  /* ================= Advance: state + photo/text engine =================
+     Everything here is client-side canvas: HSL, point curves, film
+     grain/fade, tilt-shift style bokeh, solid-colour background
+     removal, a clone/heal brush, photo transform and curved text.
+     No AI model, no upload — the UI says so where that limits things. */
+  function defaultAdv(){
+    var hsl = {};
+    ["red","orange","yellow","green","aqua","blue","purple","magenta"]
+      .forEach(function(k){ hsl[k] = { h:0, s:0, l:0 }; });
+    return {
+      hsl: hsl,
+      curves: { rgb:[[0,0],[255,255]], r:[[0,0],[255,255]],
+                g:[[0,0],[255,255]], b:[[0,0],[255,255]] },
+      bokeh: 0, bokehFocus: 46, bokehMode: "center",
+      removeBg: { on:false, color:"#ffffff", tol:34, soft:18 },
+      healStrokes: [], healSize: 6,
+      tf: { rotate:0, flipX:false, flipY:false, skewX:0, skewY:0,
+            perspH:0, perspV:0, radius:0 },
+      grid: false,
+      autoStrength: 100, autoBase: null, autoTarget: null,
+      exportW: 0, exportH: 0, jpegQ: 92, transparentPng: false
+    };
+  }
+  function cloneAdv(a){
+    try { return JSON.parse(JSON.stringify(a || defaultAdv())); }
+    catch(e){ return defaultAdv(); }
+  }
+  function normalizeAdv(a){
+    var d = defaultAdv();
+    if (!a || typeof a !== "object") return d;
+    var out = cloneAdv(a);
+    for (var k in d) if (out[k] == null) out[k] = d[k];
+    ["red","orange","yellow","green","aqua","blue","purple","magenta"]
+      .forEach(function(c){ if (!out.hsl[c]) out.hsl[c] = { h:0, s:0, l:0 }; });
+    ["rgb","r","g","b"].forEach(function(c){
+      if (!Array.isArray(out.curves[c]) || out.curves[c].length < 2)
+        out.curves[c] = [[0,0],[255,255]];
+    });
+    if (!Array.isArray(out.healStrokes)) out.healStrokes = [];
+    return out;
+  }
+  var HSL_COLORS = [
+    { k:"red",     name:"အနီ",      deg:0,   css:"#e0342c" },
+    { k:"orange",  name:"လိမ္မော်",  deg:30,  css:"#ef7d1a" },
+    { k:"yellow",  name:"အဝါ",      deg:60,  css:"#f2c416" },
+    { k:"green",   name:"အစိမ်း",   deg:120, css:"#2da44e" },
+    { k:"aqua",    name:"စိမ်းပြာ", deg:180, css:"#12a5a0" },
+    { k:"blue",    name:"အပြာ",     deg:240, css:"#2470d8" },
+    { k:"purple",  name:"ခရမ်း",    deg:272, css:"#7c3aed" },
+    { k:"magenta", name:"ပန်းခရမ်း", deg:308, css:"#d6338a" }
+  ];
+  function hslActive(){
+    return HSL_COLORS.some(function(c){
+      var v = state.adv.hsl[c.k]; return v && (v.h || v.s || v.l);
+    });
+  }
+  function curveIsIdentity(pts){
+    return pts.length === 2 && pts[0][0] === 0 && pts[0][1] === 0 &&
+           pts[1][0] === 255 && pts[1][1] === 255;
+  }
+  function curvesActive(){
+    return ["rgb","r","g","b"].some(function(c){
+      return !curveIsIdentity(state.adv.curves[c]);
+    });
+  }
+  function photoTfActive(){
+    var t = state.adv.tf;
+    return !!(t.rotate || t.flipX || t.flipY || t.skewX || t.skewY ||
+              t.perspH || t.perspV || t.radius);
+  }
+  var advHealLive = null; /* stroke being painted right now */
+  function advPhotoActive(){
+    return hslActive() || curvesActive() || state.adv.bokeh > 0 ||
+      state.adv.removeBg.on || state.adv.healStrokes.length > 0 || !!advHealLive;
+  }
+  /* smooth curve -> 256-entry LUT (Catmull-Rom through the points) */
+  function curveLUT(pts){
+    var p = pts.slice().sort(function(a,b){ return a[0] - b[0]; });
+    var lut = new Uint8ClampedArray(256), i, x;
+    for (x = 0; x < 256; x++){
+      if (x <= p[0][0]){ lut[x] = p[0][1]; continue; }
+      if (x >= p[p.length-1][0]){ lut[x] = p[p.length-1][1]; continue; }
+      i = 0;
+      while (i < p.length - 2 && p[i+1][0] < x) i++;
+      var p0 = p[Math.max(0, i-1)], p1 = p[i], p2 = p[i+1],
+          p3 = p[Math.min(p.length-1, i+2)];
+      var t = (x - p1[0]) / Math.max(1, p2[0] - p1[0]);
+      var t2 = t*t, t3 = t2*t;
+      /* tangents scaled by segment widths so uneven points stay calm */
+      var m1 = (p2[1]-p0[1]) / Math.max(1, p2[0]-p0[0]) * (p2[0]-p1[0]);
+      var m2 = (p3[1]-p1[1]) / Math.max(1, p3[0]-p1[0]) * (p2[0]-p1[0]);
+      lut[x] = (2*t3-3*t2+1)*p1[1] + (t3-2*t2+t)*m1 +
+               (-2*t3+3*t2)*p2[1] + (t3-t2)*m2;
+    }
+    return lut;
+  }
+  function applyHslCurves(octx, w, h, grain, fade){
+    var doHsl = hslActive(), doCurves = curvesActive();
+    if (!doHsl && !doCurves && !grain && !fade) return;
+    var img = octx.getImageData(0, 0, w, h), d = img.data;
+    var luts = null;
+    if (doCurves){
+      var base = curveLUT(state.adv.curves.rgb);
+      luts = ["r","g","b"].map(function(c){
+        var ch = curveLUT(state.adv.curves[c]), out = new Uint8ClampedArray(256);
+        for (var i = 0; i < 256; i++) out[i] = ch[base[i]];
+        return out;
+      });
+    }
+    var bands = doHsl ? HSL_COLORS.map(function(c){
+      return { deg:c.deg, v:state.adv.hsl[c.k] };
+    }).filter(function(b){ return b.v.h || b.v.s || b.v.l; }) : [];
+    var fadeF = (fade || 0) / 100, grainAmt = (grain || 0) / 100 * 34;
+    for (var px = 0, i = 0; i < d.length; i += 4, px++){
+      var r = d[i], g = d[i+1], b = d[i+2];
+      if (bands.length){
+        var mx = Math.max(r,g,b), mn = Math.min(r,g,b), dl = mx - mn;
+        if (dl > 4){
+          var l = (mx + mn) / 510;
+          var s = dl / (255 - Math.abs(mx + mn - 255) || 1);
+          var hue;
+          if (mx === r) hue = ((g - b) / dl) % 6;
+          else if (mx === g) hue = (b - r) / dl + 2;
+          else hue = (r - g) / dl + 4;
+          hue *= 60; if (hue < 0) hue += 360;
+          var dh = 0, ds = 0, dl2 = 0, touched = false;
+          for (var j = 0; j < bands.length; j++){
+            var dist = Math.abs(hue - bands[j].deg);
+            if (dist > 180) dist = 360 - dist;
+            if (dist >= 62) continue;
+            var wt = 1 - dist / 62; wt = wt * wt * (3 - 2 * wt);
+            dh += bands[j].v.h * wt; ds += bands[j].v.s * wt;
+            dl2 += bands[j].v.l * wt; touched = true;
+          }
+          if (touched){
+            hue = (hue + dh * 0.55 + 360) % 360;
+            s = Math.max(0, Math.min(1, s * (1 + ds / 100) + ds / 100 * 0.12));
+            l = Math.max(0, Math.min(1,
+              l + dl2 / 100 * (dl2 > 0 ? (1 - l) * 0.55 : l * 0.55)));
+            var c2 = (1 - Math.abs(2*l - 1)) * s;
+            var x2 = c2 * (1 - Math.abs((hue / 60) % 2 - 1));
+            var m = l - c2 / 2, seg = Math.floor(hue / 60) % 6;
+            var rgb = [[c2,x2,0],[x2,c2,0],[0,c2,x2],
+                       [0,x2,c2],[x2,0,c2],[c2,0,x2]][seg];
+            r = (rgb[0] + m) * 255; g = (rgb[1] + m) * 255; b = (rgb[2] + m) * 255;
+          }
+        }
+      }
+      if (luts){
+        r = luts[0][Math.max(0, Math.min(255, Math.round(r)))];
+        g = luts[1][Math.max(0, Math.min(255, Math.round(g)))];
+        b = luts[2][Math.max(0, Math.min(255, Math.round(b)))];
+      }
+      if (fadeF){
+        r = r * (1 - fadeF * 0.32) + 255 * fadeF * 0.14;
+        g = g * (1 - fadeF * 0.32) + 255 * fadeF * 0.13;
+        b = b * (1 - fadeF * 0.32) + 255 * fadeF * 0.16;
+      }
+      if (grainAmt){
+        /* deterministic grain: same speckle every repaint, stronger in mids */
+        var n = Math.sin(px * 127.1 + (px % w) * 311.7) * 43758.5453;
+        n = (n - Math.floor(n) - 0.5) * 2;
+        var lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+        var gn = n * grainAmt * (1 - Math.abs(lum - 0.5) * 1.1);
+        r += gn; g += gn; b += gn;
+      }
+      d[i] = r; d[i+1] = g; d[i+2] = b;
+    }
+    octx.putImageData(img, 0, 0);
+  }
+  function applyBokeh(target){
+    var amt = state.adv.bokeh;
+    if (!amt) return;
+    var w = target.width, h = target.height, c = target.getContext("2d");
+    var sharp = document.createElement("canvas");
+    sharp.width = w; sharp.height = h;
+    sharp.getContext("2d").drawImage(target, 0, 0);
+    var blurred = blurredCopy(target, 2 + amt / 100 * 16);
+    c.clearRect(0, 0, w, h);
+    c.drawImage(blurred, 0, 0);
+    /* sharp centre (or band) back on top through a soft mask */
+    var mask = document.createElement("canvas");
+    mask.width = w; mask.height = h;
+    var mc = mask.getContext("2d");
+    mc.drawImage(sharp, 0, 0);
+    mc.globalCompositeOperation = "destination-in";
+    var focus = Math.max(8, Math.min(92, state.adv.bokehFocus)) / 100, gr;
+    if (state.adv.bokehMode === "band"){
+      var half = focus / 2, soft = 0.16;
+      gr = mc.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(Math.max(0, 0.5 - half - soft), "rgba(0,0,0,0)");
+      gr.addColorStop(Math.max(0, 0.5 - half), "rgba(0,0,0,1)");
+      gr.addColorStop(Math.min(1, 0.5 + half), "rgba(0,0,0,1)");
+      gr.addColorStop(Math.min(1, 0.5 + half + soft), "rgba(0,0,0,0)");
+    } else {
+      var R = Math.max(w, h) * 0.72;
+      gr = mc.createRadialGradient(w/2, h/2, R * focus * 0.55, w/2, h/2, R * (focus * 0.55 + 0.34));
+      gr.addColorStop(0, "rgba(0,0,0,1)");
+      gr.addColorStop(1, "rgba(0,0,0,0)");
+    }
+    mc.fillStyle = gr;
+    mc.fillRect(0, 0, w, h);
+    c.drawImage(mask, 0, 0);
+  }
+  function applyRemoveBg(octx, w, h){
+    var rb = state.adv.removeBg;
+    if (!rb.on) return;
+    var m = /^#?([0-9a-f]{6})$/i.exec(rb.color || "");
+    if (!m) return;
+    var n = parseInt(m[1], 16), cr = (n>>16)&255, cg = (n>>8)&255, cb = n&255;
+    var tol = rb.tol / 100 * 260, soft = Math.max(1, rb.soft / 100 * 160);
+    var img = octx.getImageData(0, 0, w, h), d = img.data;
+    for (var i = 0; i < d.length; i += 4){
+      var dr = d[i]-cr, dg = d[i+1]-cg, db = d[i+2]-cb;
+      var dist = Math.sqrt(dr*dr*0.3 + dg*dg*0.59 + db*db*0.11) * 1.7;
+      if (dist <= tol) d[i+3] = 0;
+      else if (dist < tol + soft)
+        d[i+3] = d[i+3] * (dist - tol) / soft;
+    }
+    octx.putImageData(img, 0, 0);
+  }
+  /* Clone/heal: each dab copies a soft-edged patch from beside the
+     stroke (offset by ~2.4 brush widths), from a snapshot taken before
+     any stroke, so small spots/wires on fairly even areas disappear. */
+  function applyHeal(target, map){
+    var strokes = state.adv.healStrokes.slice();
+    if (advHealLive) strokes.push(advHealLive);
+    if (!strokes.length || !map) return;
+    var w = target.width, h = target.height, c = target.getContext("2d");
+    var snap = document.createElement("canvas");
+    snap.width = w; snap.height = h;
+    snap.getContext("2d").drawImage(target, 0, 0);
+    function dab(x, y, r){
+      var off = r * 2.4;
+      var sx = x - off >= r ? x - off : x + off;
+      sx = Math.max(r, Math.min(w - r, sx));
+      var sy = Math.max(r, Math.min(h - r, y));
+      var size = Math.max(2, Math.round(r * 2));
+      var t = document.createElement("canvas");
+      t.width = size; t.height = size;
+      var tc = t.getContext("2d");
+      tc.drawImage(snap, sx - r, sy - r, r*2, r*2, 0, 0, size, size);
+      tc.globalCompositeOperation = "destination-in";
+      var gr = tc.createRadialGradient(size/2, size/2, size*0.28, size/2, size/2, size/2);
+      gr.addColorStop(0, "rgba(0,0,0,1)");
+      gr.addColorStop(1, "rgba(0,0,0,0)");
+      tc.fillStyle = gr;
+      tc.fillRect(0, 0, size, size);
+      c.drawImage(t, x - r, y - r);
+    }
+    strokes.forEach(function(st){
+      var r = Math.max(3, st.size / 100 * map.sceneW / map.dw * w);
+      var pts = st.pts.map(function(pt){
+        return { x: (pt[0] * map.sceneW - map.dx) / map.dw * w,
+                 y: (pt[1] * map.sceneH - map.dy) / map.dh * h };
+      });
+      pts.forEach(function(pt, i){
+        if (i === 0){ dab(pt.x, pt.y, r); return; }
+        var a = pts[i-1], dist = Math.hypot(pt.x-a.x, pt.y-a.y);
+        var steps = Math.max(1, Math.ceil(dist / Math.max(2, r / 3)));
+        for (var j = 1; j <= steps; j++)
+          dab(a.x + (pt.x-a.x)*j/steps, a.y + (pt.y-a.y)*j/steps, r);
+      });
+    });
+  }
+  /* photo destination transform: rotate / flip / skew, rounded corners,
+     perspective trapezoid (triangle-subdivided, like text warp) */
+  function drawPhotoTransformed(c, img, dx, dy, dw, dh){
+    var t = state.adv.tf;
+    c.save();
+    c.imageSmoothingEnabled = true;
+    try { c.imageSmoothingQuality = "high"; } catch(e){}
+    c.translate(dx + dw/2, dy + dh/2);
+    if (t.rotate) c.rotate(t.rotate * Math.PI / 180);
+    c.scale(t.flipX ? -1 : 1, t.flipY ? -1 : 1);
+    if (t.skewX || t.skewY)
+      c.transform(1, Math.tan(t.skewY * Math.PI/180),
+                  Math.tan(t.skewX * Math.PI/180), 1, 0, 0);
+    c.translate(-dw/2, -dh/2);
+    if (t.radius){
+      roundRect(c, 0, 0, dw, dh, t.radius / 100 * Math.min(dw, dh) / 2);
+      c.clip();
+    }
+    if (t.perspH || t.perspV){
+      var ix = t.perspH / 100 * dw * 0.42;  /* + = top narrower */
+      var iy = t.perspV / 100 * dh * 0.42;  /* + = left shorter */
+      var quad = [
+        { x: Math.max(0, ix), y: Math.max(0, iy) },
+        { x: dw - Math.max(0, ix), y: Math.max(0, -iy) },
+        { x: dw - Math.max(0, -ix), y: dh - Math.max(0, -iy) },
+        { x: Math.max(0, -ix), y: dh - Math.max(0, iy) }
+      ];
+      var iw = img.width, ih = img.height, N = 12, grid = [], i, j;
+      for (j = 0; j <= N; j++){
+        grid[j] = [];
+        for (i = 0; i <= N; i++){
+          var u = i/N, v = j/N;
+          grid[j][i] = {
+            x: (1-u)*(1-v)*quad[0].x + u*(1-v)*quad[1].x + u*v*quad[2].x + (1-u)*v*quad[3].x,
+            y: (1-u)*(1-v)*quad[0].y + u*(1-v)*quad[1].y + u*v*quad[2].y + (1-u)*v*quad[3].y
+          };
+        }
+      }
+      for (j = 0; j < N; j++) for (i = 0; i < N; i++){
+        var s00 = { x:i/N*iw, y:j/N*ih }, s10 = { x:(i+1)/N*iw, y:j/N*ih };
+        var s11 = { x:(i+1)/N*iw, y:(j+1)/N*ih }, s01 = { x:i/N*iw, y:(j+1)/N*ih };
+        drawWarpTriangle(c, img, s00, s10, s11, grid[j][i], grid[j][i+1], grid[j+1][i+1]);
+        drawWarpTriangle(c, img, s00, s11, s01, grid[j][i], grid[j+1][i+1], grid[j+1][i]);
+      }
+    } else {
+      c.drawImage(img, 0, 0, dw, dh);
+    }
+    c.restore();
+  }
+
+  /* ---- curved text ----
+     The whole straight layer is painted once (so Burmese shaping,
+     band, shadow and outline stay exact), then bent in thin slices
+     along an arc or a full circle. Never split per-character. */
+  function curveModeOf(l){
+    return ["up","down","circle"].indexOf(l.curveMode) >= 0 ? l.curveMode : "none";
+  }
+  function curveActive(l){ return curveModeOf(l) !== "none" && (l.curveAmount || 0) > 0; }
+  function curveGeom(layer, L){
+    var mode = curveModeOf(layer);
+    var amt = Math.max(5, Math.min(100, layer.curveAmount || 55));
+    var W = Math.max(20, L.box.w);
+    var span = mode === "circle" ? amt / 100 * Math.PI * 2
+                                 : amt / 100 * Math.PI; /* 100 = semicircle */
+    var R = W / Math.max(0.12, span);
+    var cx = L.box.x + L.box.w/2, cy = L.box.y + L.box.h/2;
+    return { mode:mode, R:R, cx:cx, cy:cy, span:span };
+  }
+  function curvePoint(G, s){ /* s = px along the text from its centre */
+    var th = s / G.R;
+    if (G.mode === "circle")
+      return { x: G.cx + G.R * Math.sin(th), y: G.cy - G.R * Math.cos(th), rot: th };
+    if (G.mode === "down")
+      return { x: G.cx + G.R * Math.sin(th),
+               y: G.cy - G.R * (1 - Math.cos(th)) + 0, rot: -th, down:true };
+    return { x: G.cx + G.R * Math.sin(th),
+             y: G.cy + G.R * (1 - Math.cos(th)), rot: th };
+  }
+  function curveLocalBox(layer, L){
+    var G = curveGeom(layer, L);
+    var half = L.box.w/2, hh = L.box.h/2;
+    var xs = [], ys = [];
+    for (var i = 0; i <= 24; i++){
+      var s = -half + L.box.w * i / 24;
+      var pt = curvePoint(G, s);
+      [-hh, hh].forEach(function(off){
+        xs.push(pt.x - Math.sin(pt.rot) * off);
+        ys.push(pt.y + Math.cos(pt.rot) * off);
+      });
+    }
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    return { x:x0, y:y0, w:Math.max(10, x1-x0), h:Math.max(10, y1-y0) };
+  }
+  function drawCurvedLayer(c, layer, L, w, h, footH){
+    var src = warpSourceCanvas(layer, L, w, h, footH);
+    var m = src.margin, img = src.canvas;
+    var Wloc = L.box.w + m*2, Hloc = L.box.h + m*2;
+    var ss = img.width / Wloc;
+    var G = curveGeom(layer, L);
+    var step = Math.max(2, Wloc / 240);
+    c.save();
+    c.imageSmoothingEnabled = true;
+    try { c.imageSmoothingQuality = "high"; } catch(e){}
+    for (var x = 0; x < Wloc; x += step){
+      var sliceW = Math.min(step + 1.6, Wloc - x);
+      var s = (x + step/2) - Wloc/2;
+      var pt = curvePoint(G, s);
+      c.save();
+      c.translate(pt.x, pt.y);
+      c.rotate(pt.rot);
+      c.drawImage(img, x*ss, 0, sliceW*ss, img.height,
+                  -step/2 - 0.8, -Hloc/2, sliceW, Hloc);
+      c.restore();
+    }
+    c.restore();
+  }
+  function drawGridOverlay(c, w, h){
+    if (!state.adv.grid) return;
+    c.save();
+    c.lineWidth = Math.max(1.2, w / 720);
+    [1/3, 2/3].forEach(function(f){
+      c.strokeStyle = "rgba(255,255,255,0.55)";
+      c.beginPath(); c.moveTo(w*f, 0); c.lineTo(w*f, h);
+      c.moveTo(0, h*f); c.lineTo(w, h*f); c.stroke();
+      c.strokeStyle = "rgba(4,30,66,0.35)";
+      c.beginPath(); c.moveTo(w*f+2, 0); c.lineTo(w*f+2, h);
+      c.moveTo(0, h*f+2); c.lineTo(w, h*f+2); c.stroke();
+    });
+    c.strokeStyle = "#f5b921";
+    c.setLineDash([Math.max(6, w/140), Math.max(5, w/180)]);
+    c.beginPath();
+    c.moveTo(w/2, 0); c.lineTo(w/2, h);
+    c.moveTo(0, h/2); c.lineTo(w, h/2);
+    c.stroke();
+    c.restore();
   }
 
   /* ---------------- fonts ---------------- */
@@ -3683,7 +4280,9 @@
       var prev = document.createElement("span");
       var text = layerPreview(layer);
       prev.className = "layer-preview" + (text ? "" : " empty");
-      prev.textContent = text || "(စာသား မရှိသေး)";
+      prev.textContent = (layer.name ? layer.name + " · " : "") +
+        (text || "(စာသား မရှိသေး)") + (layer.hidden ? " (ဖျောက်ထား)" : "") +
+        (layer.locked ? " (သော့ခတ်)" : "");
       prev.style.fontFamily = fontStack(layer.font);
       prev.style.fontStyle = layer.italic ? "italic" : "";
       prev.style.textDecoration = layer.underline ? "underline" : "";
@@ -3762,6 +4361,8 @@
     syncBandUI();
     syncTfUI();
     if (typeof syncIosBar === "function") syncIosBar();
+    if (typeof syncCurveUI === "function") syncCurveUI();
+    if (typeof syncAdvanceUI === "function") syncAdvanceUI();
   }
 
   function selectLayer(id){
@@ -4322,7 +4923,33 @@
     { id:"soft",        name:"နူးညံ့",        en:"Soft",
       adj:{ brightness:10, contrast:-14, saturation:-10, temperature:8, sharpness:-28, vignette:10, brilliance:10 } },
     { id:"clear",       name:"ကြည်လင်",       en:"Clear",
-      adj:{ brightness:4, contrast:20, saturation:12, sharpness:48, definition:26 } }
+      adj:{ brightness:4, contrast:20, saturation:12, sharpness:48, definition:26 } },
+    /* Advance sets: high-contrast mono + film looks, generic names.
+       grain/fade ride along in adj and scale with intensity. */
+    { id:"monoContrast",name:"မည်း ပြင်း",    en:"Mono Contrast", adv:true,
+      adj:{ saturation:-100, contrast:52, blackPoint:38, shadows:-26, highlights:-10, brightness:-2, sharpness:22, definition:18, vignette:18, grain:22 } },
+    { id:"monoFilm",    name:"မည်း ဖလင်",    en:"Mono Film", adv:true,
+      adj:{ saturation:-100, contrast:18, blackPoint:-10, brightness:5, highlights:-16, shadows:10, grain:46, fade:26, vignette:14 } },
+    { id:"monoSoft",    name:"မည်း နူး",     en:"Mono Soft", adv:true,
+      adj:{ saturation:-100, contrast:-8, brightness:9, blackPoint:-26, brilliance:14, sharpness:-14, fade:18 } },
+    { id:"street",      name:"လမ်းပေါ်",      en:"Street", adv:true,
+      adj:{ contrast:40, saturation:-34, blackPoint:30, shadows:-18, definition:30, sharpness:24, vignette:26, grain:16 } },
+    { id:"filmWarm",    name:"ဖလင် နွေး",     en:"Film Warm", adv:true,
+      adj:{ temperature:34, tint:6, saturation:-8, vibrance:16, contrast:8, highlights:-22, shadows:12, blackPoint:-12, grain:30, fade:20 } },
+    { id:"filmClassic", name:"ဖလင် ဂန္ထဝင်",  en:"Film Classic", adv:true,
+      adj:{ temperature:16, saturation:-18, contrast:14, highlights:-18, shadows:8, blackPoint:-8, grain:36, fade:28, vignette:12 } },
+    { id:"filmGreen",   name:"ဖလင် စိမ်း",    en:"Film Green", adv:true,
+      adj:{ tint:-26, temperature:-8, saturation:-6, vibrance:20, contrast:10, highlights:-20, shadows:10, grain:26, fade:16 } },
+    { id:"filmCool",    name:"ဖလင် အေး",     en:"Film Cool", adv:true,
+      adj:{ temperature:-32, tint:-6, saturation:-14, contrast:16, shadows:-6, highlights:-12, grain:28, fade:14 } },
+    { id:"filmFade",    name:"ဖလင် ဖျော့",    en:"Film Fade", adv:true,
+      adj:{ contrast:-22, saturation:-26, brightness:8, blackPoint:-30, temperature:12, grain:40, fade:58, vignette:10 } },
+    { id:"golden",      name:"နေဝင်ရွှေ",      en:"Golden Hour", adv:true,
+      adj:{ temperature:46, tint:10, vibrance:30, saturation:10, brilliance:16, highlights:-24, shadows:14, contrast:6, grain:10 } },
+    { id:"cinema",      name:"ရုပ်ရှင်",       en:"Cinema", adv:true,
+      adj:{ temperature:-14, tint:-12, saturation:-20, contrast:26, blackPoint:14, highlights:-26, shadows:-8, vignette:30, grain:18, fade:10 } },
+    { id:"portrait",    name:"လူပုံ နူး",     en:"Portrait Soft", adv:true,
+      adj:{ brilliance:20, shadows:16, highlights:-14, contrast:-10, saturation:-6, temperature:10, noiseReduction:30, sharpness:-10, fade:8 } }
   ];
   function filterDef(id){
     for (var i = 0; i < FILTERS.length; i++)
@@ -4368,7 +4995,7 @@
   ];
 
   var presetGrid = $("presetGrid");
-  FILTERS.forEach(function(p){
+  FILTERS.filter(function(p){ return !p.adv; }).forEach(function(p){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "preset-chip";
@@ -4457,20 +5084,58 @@
     if (!state.photo) return;
     if (state.autoAdjust){
       state.autoAdjust = false;
-      state.adjust = autoPrevAdjust ? normalizeAdjust(autoPrevAdjust) : zeroAdjust();
+      state.adjust = state.adv.autoBase
+        ? normalizeAdjust(state.adv.autoBase)
+        : (autoPrevAdjust ? normalizeAdjust(autoPrevAdjust) : zeroAdjust());
       autoPrevAdjust = null;
+      state.adv.autoBase = null; state.adv.autoTarget = null;
       setStatus("Auto ပိတ်ပြီးပါပြီ — အရင် ညှိထားမှုများ ပြန်ရောက်သည်။", true);
     } else {
       autoPrevAdjust = normalizeAdjust(state.adjust);
-      state.adjust = computeAutoAdjust();
+      state.adv.autoBase = normalizeAdjust(state.adjust);
+      state.adv.autoTarget = computeAutoAdjust();
+      state.adv.autoStrength = 100;
+      state.adjust = normalizeAdjust(state.adv.autoTarget);
       state.autoAdjust = true;
-      setStatus("Auto ဖွင့်ပြီးပါပြီ — အောက်က Adjust များဖြင့် ထပ်ညှိနိုင်သည်။", true);
+      setStatus("Auto ဖွင့်ပြီးပါပြီ — အောက်က အား bar ဖြင့် အနည်းအများ ဆွဲညှိပါ။", true);
     }
     adjInteracting = false;
     syncAdjustUI();
     draw();
   });
   adjSlidersBox.appendChild(autoRowEl);
+  /* iPhone-style Auto strength: 0 = before Auto, 100 = full Auto */
+  var autoBarEl = document.createElement("div");
+  autoBarEl.className = "auto-strength";
+  autoBarEl.id = "autoStrengthRow";
+  autoBarEl.hidden = true;
+  autoBarEl.innerHTML =
+    '<label class="label" for="autoStrength">Auto အား ' +
+    '<span class="sub">(Strength) — 0 ဆိုလျှင် Auto မလုပ်ခင်အတိုင်း၊ 100 ဆိုလျှင် အပြည့်</span></label>' +
+    '<div class="slider-row"><input type="range" id="autoStrength" min="0" max="100" step="1" value="100" />' +
+    '<span class="slider-val" id="autoStrengthVal">100</span></div>';
+  adjSlidersBox.appendChild(autoBarEl);
+  function applyAutoStrength(v){
+    if (!state.adv.autoTarget) return;
+    var base = normalizeAdjust(state.adv.autoBase || zeroAdjust());
+    var target = normalizeAdjust(state.adv.autoTarget), t = v / 100, out = zeroAdjust();
+    ADJ_KEYS.forEach(function(k){
+      out[k] = Math.round(base[k] + (target[k] - base[k]) * t);
+    });
+    state.adjust = out;
+    state.adv.autoStrength = v;
+  }
+  autoBarEl.querySelector("input").addEventListener("input", function(e){
+    applyAutoStrength(Number(e.target.value));
+    $("autoStrengthVal").textContent = e.target.value;
+    adjInteracting = true;
+    syncAdjustUI();
+    scheduleDraw();
+  });
+  autoBarEl.querySelector("input").addEventListener("change", function(){
+    adjInteracting = false;
+    draw();
+  });
 
   var adjListEl = document.createElement("div");
   adjListEl.className = "adj-list";
@@ -4590,6 +5255,14 @@
     autoRowEl.setAttribute("aria-pressed", state.autoAdjust ? "true" : "false");
     autoRowEl.querySelector(".adj-auto-state").textContent =
       state.autoAdjust ? "ဖွင့်" : "ပိတ်";
+    var ab = $("autoStrengthRow");
+    if (ab){
+      ab.hidden = !(state.autoAdjust && state.adv.autoTarget);
+      var ai = $("autoStrength");
+      if (ai && document.activeElement !== ai) ai.value = state.adv.autoStrength;
+      if ($("autoStrengthVal")) $("autoStrengthVal").textContent = state.adv.autoStrength;
+    }
+    if (typeof syncAdvFilterUI === "function") syncAdvFilterUI();
     ADJ_DEFS.forEach(function(def){
       var row = adjRows[def.key], v = state.adjust[def.key] || 0;
       row.val.textContent = adjValText(v);
@@ -4620,6 +5293,7 @@
     autoPrevAdjust = null;
     state.filterId = "original";
     state.filterIntensity = 100;
+    state.adv.autoBase = null; state.adv.autoTarget = null;
     adjInteracting = false;
     if (showOriginal) setShowOriginal(false);
     if (!silent){
@@ -4760,12 +5434,15 @@
       srcImg = placeholderScene();
       sx = 0; sy = 0; sw = srcImg.width; sh = srcImg.height;
     }
-    Array.prototype.forEach.call(presetGrid.children, function(chip, i){
+    Array.prototype.forEach.call(presetGrid.children, function(chip){
+      var f = filterDef(chip.dataset.preset); if (!f) return;
       var thumb = chip.querySelector("canvas");
-      paintAdjusted(thumb, srcImg, sx, sy, sw, sh, FILTERS[i].adj);
+      paintAdjusted(thumb, srcImg, sx, sy, sw, sh, f.adj);
       paintVignette(thumb.getContext("2d"), 0, 0, thumb.width, thumb.height,
-                    FILTERS[i].adj.vignette || 0);
+                    f.adj.vignette || 0);
     });
+    if (typeof renderAdvFilterThumbs === "function")
+      renderAdvFilterThumbs(srcImg, sx, sy, sw, sh);
   }
 
   /* ---------------- mode / size / photo ---------------- */
@@ -5422,7 +6099,7 @@
   function hitHandle(p){
     if (state.focus === "text"){
       var layer = selectedLayer();
-      if (layer && layer._handles){
+      if (layer && layer._handles && !layer.locked && !layer.hidden){
         var hd = layer._handles, rr = hd.r * 1.6;
         if (Math.hypot(p.x - hd.rotate.x, p.y - hd.rotate.y) <= rr)
           return { kind:"rotate-layer", obj:layer, cx:hd.cx, cy:hd.cy };
@@ -5589,7 +6266,7 @@
     var hit = null;
     for (var i = state.layers.length - 1; i >= 0; i--){
       var b = state.layers[i]._box;
-      if (!b) continue;
+      if (!b || state.layers[i].locked || state.layers[i].hidden) continue;
       if (pointInLayer(state.layers[i], p, pad)){ hit = state.layers[i]; break; }
     }
     if (!hit){
@@ -5779,7 +6456,7 @@
     var pad = Math.max(30, cv.width * 0.05);
     for (var i = state.layers.length - 1; i >= 0; i--){
       var b = state.layers[i]._box;
-      if (!b) continue;
+      if (!b || state.layers[i].locked || state.layers[i].hidden) continue;
       if (pointInLayer(state.layers[i], p, pad))
         return { kind:"layer", obj:state.layers[i] };
     }
@@ -5851,7 +6528,8 @@
       var jpegWhite = type === "image/jpeg" && state.bgMode === "none";
       showOriginal = false; /* export always carries the adjustments */
       drawScene(out.getContext("2d"), ex.w, ex.h,
-        { selection: false, record: false, whiteBg: jpegWhite, fullRes: true });
+        { selection: false, record: false, whiteBg: jpegWhite, fullRes: true,
+          noBg: type === "image/png" && state.adv.transparentPng });
       draw();
       if (!out.toBlob){
         btn.disabled = false;
@@ -5873,7 +6551,7 @@
           (ex.clamped ? " (အရှည်ဆုံးဘက် 4096 px ထိ ကန့်သတ်ထားသည်)" : "") +
           (jpegWhite ? " — JPEG က အလင်းဖောက် မရသဖြင့် နောက်ခံ အဖြူဖြင့် သိမ်းထားသည်။ အလင်းဖောက် လိုလျှင် PNG သိမ်းပါ။" : "") +
           (type === "image/png" && state.bgMode === "none" ? " — နောက်ခံ အလင်းဖောက် (transparent) ဖြစ်သည်။" : ""), true);
-      }, type, 0.92);
+      }, type, Math.max(0.4, Math.min(1, state.adv.jpegQ / 100)));
     });
   }
   $("dlPng").addEventListener("click", function(){ exportImage("image/png", "png", $("dlPng")); });
@@ -6051,7 +6729,7 @@
       adjust: normalizeAdjust(state.adjust),
       autoAdjust: !!state.autoAdjust,
       filterId: state.filterId, filterIntensity: state.filterIntensity,
-      preset: state.filterId,
+      preset: state.filterId, adv: cloneAdv(state.adv),
       layers: state.layers.map(function(l){
         return { id:l.id, text:l.text, font:l.font, size:l.size, bold:l.bold,
                  italic:!!l.italic, underline:!!l.underline,
@@ -6068,6 +6746,13 @@
                  warp:cloneWarp(l.warp), tfMode:tfModeOf(l),
                  rotation:l.rotation || 0,
                  opacity:l.opacity == null ? 100 : l.opacity,
+                 name:l.name || "", hidden:!!l.hidden, locked:!!l.locked,
+                 curveMode:l.curveMode || "none",
+                 curveAmount:l.curveAmount == null ? 55 : l.curveAmount,
+                 shadowColor:l.shadowColor || "#041832",
+                 shadowDist:l.shadowDist == null ? null : l.shadowDist,
+                 shadowBlurPx:l.shadowBlurPx == null ? null : l.shadowBlurPx,
+                 outlineWidth:l.outlineWidth == null ? 14 : l.outlineWidth,
                  cx:l.cx, cy:l.cy };
       }),
       selectedId: state.selectedId, target: state.target, focus: state.focus,
@@ -6147,6 +6832,7 @@
       ? fid : "original";
     state.filterIntensity = typeof s.filterIntensity === "number"
       ? s.filterIntensity : 100;
+    state.adv = normalizeAdv(s.adv);
     state.layers = s.layers.map(function(l){
       var layer = makeLayer({ text:l.text, font:l.font, size:l.size, bold:l.bold,
         italic:!!l.italic, underline:!!l.underline,
@@ -6163,6 +6849,13 @@
         warp:cloneWarp(l.warp), tfMode:tfModeOf(l),
         rotation:l.rotation || 0,
         opacity:l.opacity == null ? 100 : l.opacity,
+        name:l.name || "", hidden:!!l.hidden, locked:!!l.locked,
+        curveMode:l.curveMode || "none",
+        curveAmount:l.curveAmount == null ? 55 : l.curveAmount,
+        shadowColor:l.shadowColor || "#041832",
+        shadowDist:l.shadowDist == null ? null : l.shadowDist,
+        shadowBlurPx:l.shadowBlurPx == null ? null : l.shadowBlurPx,
+        outlineWidth:l.outlineWidth == null ? 14 : l.outlineWidth,
         cx:l.cx, cy:l.cy });
       layer.id = l.id;
       if (layer.id > layerSeq) layerSeq = layer.id;
@@ -6213,6 +6906,8 @@
       else renderPopup(true);
     }
     if (typeof syncIosBar === "function") syncIosBar();
+    if (typeof syncAdvanceUI === "function") syncAdvanceUI();
+    if (typeof syncCurveUI === "function") syncCurveUI();
   }
   function doUndo(){
     if (cropEdit) return;
@@ -7451,7 +8146,7 @@
     s.adjust = zeroAdjust();
     s.autoAdjust = false;
     s.filterId = "original"; s.filterIntensity = 100;
-    s.preset = "original";
+    s.preset = "original"; s.adv = defaultAdv();
     s.layers = [{ id:1, text:"အလုပ်သမားအခွင့်အရေး", font:"Pyidaungsu",
                   size:78, bold:true, italic:false, underline:false,
                   letterSpacing:0, lineHeight:1.62,
@@ -7635,6 +8330,947 @@
   if ("serviceWorker" in navigator && window.STUM_SW_URL){
     navigator.serviceWorker.register(window.STUM_SW_URL).catch(function(){});
   }
+
+
+  /* ================= Advance panel UI ================= */
+  var advBuilt = false, advSyncers = [], advTool = null;
+  var hslSel = "red", curveChan = "rgb", curveSelPt = -1;
+  var advFilterGrid = null, curveCanvas = null, curveHist = null, curveHistKey = "";
+  function aEl(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function advLabel(parent, text, sub){
+    var l = aEl("span", "label", text);
+    if (sub) l.appendChild(aEl("span", "sub", " " + sub));
+    parent.appendChild(l);
+    return l;
+  }
+  function advNote(parent, text, cls){
+    var n = aEl("p", cls || "adv-note", text);
+    parent.appendChild(n);
+    return n;
+  }
+  function advSlider(parent, o){
+    var lab = advLabel(parent, o.label, o.sub);
+    var row = aEl("div", "slider-row");
+    var input = document.createElement("input");
+    input.type = "range"; input.min = o.min; input.max = o.max;
+    input.step = o.step || 1;
+    if (o.id) input.id = o.id;
+    input.setAttribute("aria-label", o.label);
+    var val = aEl("span", "slider-val", "");
+    var fmt = o.fmt || function(v){ return String(Math.round(v)); };
+    input.addEventListener("input", function(){
+      o.set(Number(input.value));
+      val.textContent = fmt(Number(input.value));
+      adjInteracting = true;
+      scheduleDraw();
+    });
+    input.addEventListener("change", function(){
+      adjInteracting = false;
+      draw();
+      if (o.after) o.after();
+    });
+    row.appendChild(input); row.appendChild(val);
+    parent.appendChild(row);
+    advSyncers.push(function(){
+      if (document.activeElement === input) return;
+      var v = o.get();
+      input.value = v; val.textContent = fmt(Number(v));
+      if (o.showWhen){ var on = o.showWhen(); lab.hidden = !on; row.hidden = !on; }
+    });
+    return input;
+  }
+  function advToggle(parent, label, sub, get, set){
+    var lab = aEl("label", "toggle");
+    var text = aEl("span", null, label);
+    if (sub) text.appendChild(aEl("small", null, sub));
+    var sw = aEl("span", "switch");
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.setAttribute("aria-label", label);
+    input.addEventListener("change", function(){ set(input.checked); draw(); });
+    sw.appendChild(input); sw.appendChild(document.createElement("i"));
+    lab.appendChild(text); lab.appendChild(sw);
+    parent.appendChild(lab);
+    advSyncers.push(function(){ input.checked = !!get(); });
+    return input;
+  }
+  function advBtn(parent, text, onClick, cls){
+    var b = aEl("button", "adv-btn" + (cls ? " " + cls : ""), text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    parent.appendChild(b);
+    return b;
+  }
+  function advBtnRow(parent){
+    var r = aEl("div", "adv-btn-row");
+    parent.appendChild(r);
+    return r;
+  }
+  function advNum(parent, label, get, set){
+    var box = aEl("label", "num-box");
+    box.appendChild(aEl("span", null, label));
+    var input = document.createElement("input");
+    input.type = "number"; input.inputMode = "numeric";
+    input.setAttribute("aria-label", label);
+    input.addEventListener("change", function(){
+      var v = Number(input.value);
+      if (isFinite(v)) set(v);
+      draw();
+    });
+    box.appendChild(input);
+    parent.appendChild(box);
+    advSyncers.push(function(){
+      if (document.activeElement !== input) input.value = get();
+    });
+    return input;
+  }
+  function advSeg(parent, options, get, set, label){
+    var seg = aEl("div", "seg small");
+    seg.setAttribute("role", "group");
+    if (label) seg.setAttribute("aria-label", label);
+    options.forEach(function(o){
+      var b = aEl("button", null, o.label);
+      b.type = "button"; b.dataset.v = o.v;
+      b.addEventListener("click", function(){ set(o.v); syncAdvanceUI(); draw(); });
+      seg.appendChild(b);
+    });
+    parent.appendChild(seg);
+    advSyncers.push(function(){
+      Array.prototype.forEach.call(seg.children, function(b){
+        b.setAttribute("aria-pressed", b.dataset.v === String(get()) ? "true" : "false");
+      });
+    });
+    return seg;
+  }
+  function syncAdvanceUI(){
+    if (!advBuilt) return;
+    advSyncers.forEach(function(f){ try { f(); } catch(e){} });
+    renderAdvLayers();
+    drawCurveEditor();
+    syncAdvFilterUI();
+  }
+  function setAdvTool(tool){
+    advTool = tool;
+    document.body.classList.toggle("adv-tool", !!tool);
+    var bar = $("advToolBar");
+    bar.innerHTML = "";
+    if (!tool){ syncAdvanceUI(); return; }
+    var wrap = aEl("div", "adv-tool-bar");
+    wrap.appendChild(aEl("span", null, tool === "heal"
+      ? "Clone brush ဖွင့်ထားသည် — ဖျက်ချင်သော အသေးလေးပေါ် လက်ဖြင့် ပွတ်ပါ။"
+      : "နောက်ခံအရောင် ရွေးနေသည် — ပုံပေါ်က နောက်ခံနေရာကို တစ်ချက်ထိပါ။"));
+    var done = aEl("button", null, "ပြီးပြီ");
+    done.type = "button";
+    done.addEventListener("click", function(){ setAdvTool(null); draw(); });
+    wrap.appendChild(done);
+    bar.appendChild(wrap);
+    syncAdvanceUI();
+  }
+
+  /* ---- curved text controls (normal panel + Advance share state) ---- */
+  function setCurveMode(mode){
+    var l = selectedLayer();
+    l.curveMode = mode;
+    if (mode === "circle" && (l.curveAmount || 0) < 70) l.curveAmount = 100;
+    if ((mode === "up" || mode === "down") && (l.curveAmount || 0) > 92)
+      l.curveAmount = 55;
+    syncCurveUI(); syncAdvanceUI(); draw();
+  }
+  function syncCurveUI(){
+    var l = selectedLayer(); if (!l) return;
+    var modes = $("curveModes"); if (!modes) return;
+    Array.prototype.forEach.call(modes.children, function(b){
+      b.setAttribute("aria-pressed",
+        b.dataset.curve === curveModeOf(l) ? "true" : "false");
+    });
+    $("curveAmountRow").hidden = curveModeOf(l) === "none";
+    if (document.activeElement !== $("curveAmount"))
+      $("curveAmount").value = l.curveAmount || 55;
+    $("curveAmountVal").textContent = l.curveAmount || 55;
+    $("curveAmountSub").textContent = curveModeOf(l) === "circle"
+      ? "— ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်" : "— ဆွဲလေ ကွေးလေ၊ ၁၀၀ က ဝက်ဝိုင်း";
+  }
+  $("curveModes").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    setCurveMode(b.dataset.curve);
+  });
+  $("curveAmount").addEventListener("input", function(){
+    selectedLayer().curveAmount = Number($("curveAmount").value);
+    $("curveAmountVal").textContent = $("curveAmount").value;
+    scheduleDraw();
+  });
+  $("curveAmount").addEventListener("change", function(){ syncAdvanceUI(); draw(); });
+
+  /* ---- Advance layer list ---- */
+  function renderAdvLayers(){
+    var box = $("advLayerList"); if (!box) return;
+    box.innerHTML = "";
+    /* top layer first, like photo editors */
+    state.layers.slice().reverse().forEach(function(layer){
+      var i = state.layers.indexOf(layer);
+      var row = aEl("div", "adv-layer-row" +
+        (layer.id === state.selectedId ? " selected" : ""));
+      var main = aEl("button", "adv-layer-main");
+      main.type = "button";
+      main.textContent = layer.name || ("အလွှာ " + myNum(i+1));
+      var small = aEl("small", null,
+        (layerPreview(layer) || "(စာသား မရှိသေး)") +
+        (curveActive(layer) ? " · အကွေး" : ""));
+      main.appendChild(small);
+      main.addEventListener("click", function(){ selectLayer(layer.id); });
+      row.appendChild(main);
+      function ico(txt, title, pressed, disabled, fn){
+        var b = aEl("button", "adv-ico-btn", txt);
+        b.type = "button"; b.title = title;
+        b.setAttribute("aria-label", title);
+        if (pressed != null) b.setAttribute("aria-pressed", pressed ? "true" : "false");
+        b.disabled = !!disabled;
+        b.addEventListener("click", fn);
+        row.appendChild(b);
+        return b;
+      }
+      ico("↑", "အပေါ်တင်ရန်", null, i === state.layers.length - 1, function(){
+        state.layers.splice(i, 1); state.layers.splice(i+1, 0, layer);
+        renderLayerList(); syncAdvanceUI(); draw();
+      });
+      ico("↓", "အောက်ချရန်", null, i === 0, function(){
+        state.layers.splice(i, 1); state.layers.splice(i-1, 0, layer);
+        renderLayerList(); syncAdvanceUI(); draw();
+      });
+      var eye = ico("", layer.hidden ? "ပြန်ပြရန်" : "ဖျောက်ရန်", layer.hidden, false, function(){
+        layer.hidden = !layer.hidden;
+        renderLayerList(); syncAdvanceUI(); draw();
+      });
+      eye.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/>' +
+        (layer.hidden ? '<path d="M4 4l16 16"/>' : "") + '</svg>';
+      var lock = ico("", layer.locked ? "သော့ဖွင့်ရန်" : "သော့ခတ်ရန်", layer.locked, false, function(){
+        layer.locked = !layer.locked;
+        renderLayerList(); syncAdvanceUI(); draw();
+        setStatus(layer.locked
+          ? "သော့ခတ်ပြီးပါပြီ — ပုံပေါ်တွင် ထိရွှေ့လို့ မရတော့ပါ။"
+          : "သော့ဖွင့်ပြီးပါပြီ။", true);
+      });
+      lock.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      var dup = ico("", "အလွှာ ပွားရန်", null, state.layers.length >= MAX_LAYERS, function(){
+        var props = cloneLayerProps(layer);
+        props.locked = false; props.hidden = false;
+        props.cx = Math.min(0.92, layer.cx + 0.035);
+        props.cy = Math.min(0.92, layer.cy + 0.035);
+        if (props.name) props.name += " (မိတ္တူ)";
+        var copy = makeLayer(props);
+        state.layers.splice(i+1, 0, copy);
+        selectLayer(copy.id);
+      });
+      dup.innerHTML = ICON_COPY;
+      box.appendChild(row);
+    });
+  }
+  function alignSelected(where){
+    var l = selectedLayer(); if (!l || l.locked) return;
+    var b = l._bbox;
+    var hw = b ? b.w / state.sizeW / 2 : 0.15;
+    var hh = b ? b.h / state.sizeH / 2 : 0.08;
+    var foot = footerHeight(state.sizeW) / state.sizeH, m = 0.035;
+    if (where === "left") l.cx = Math.min(0.97, hw + m);
+    else if (where === "centerH") l.cx = 0.5;
+    else if (where === "right") l.cx = Math.max(0.03, 1 - hw - m);
+    else if (where === "top") l.cy = Math.min(0.97, hh + m);
+    else if (where === "middle") l.cy = (1 - foot) / 2;
+    else if (where === "bottom") l.cy = Math.max(0.03, 1 - foot - hh - m);
+    syncAdvanceUI(); draw();
+  }
+
+  function buildAdvance(){
+    var nav = $("advNav"), groups = $("advGroups");
+    var defs = [
+      ["layers","Layer"],["text","စာသား"],["photo","ပုံ"],["hsl","HSL"],
+      ["curves","Curve"],["filters","Filter"],["effects","အထူး"],["export","Export"]
+    ];
+    var panes = {};
+    defs.forEach(function(d, idx){
+      var b = aEl("button", null, d[1]);
+      b.type = "button"; b.dataset.adv = d[0];
+      b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(nav.children, function(x){
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        defs.forEach(function(x){ panes[x[0]].hidden = x[0] !== d[0]; });
+        syncAdvanceUI();
+      });
+      nav.appendChild(b);
+      var pane = aEl("div", "adv-group");
+      pane.id = "adv-" + d[0];
+      pane.hidden = idx !== 0;
+      groups.appendChild(pane);
+      panes[d[0]] = pane;
+    });
+    function photoNote(pane){
+      var n = advNote(pane,
+        "ဓာတ်ပုံ တင်ပြီးမှ ဤအခန်းက အလုပ်လုပ်မည် — ပုံ/နောက်ခံ panel တွင် အရင်တင်ပါ။",
+        "adv-warn");
+      advSyncers.push(function(){ n.hidden = !!state.photo; });
+      return n;
+    }
+    var L = function(){ return selectedLayer(); };
+
+    /* ---------- Layer ---------- */
+    var g = panes.layers;
+    advLabel(g, "အလွှာများ", "— အပေါ်ဆုံးက အပေါ်တွင် · ↑↓ အစီအစဉ်၊ မျက်စိ ဖျောက်/ပြ၊ သော့၊ ပွား");
+    var ll = aEl("div"); ll.id = "advLayerList"; g.appendChild(ll);
+    advLabel(g, "ရွေးထားသော အလွှာ အမည်", "— မပေးလည်းရသည်");
+    var nameInput = document.createElement("input");
+    nameInput.type = "text"; nameInput.id = "advLayerName";
+    nameInput.placeholder = "ဥပမာ — ခေါင်းစဉ်";
+    nameInput.setAttribute("aria-label", "အလွှာ အမည်");
+    nameInput.addEventListener("input", function(){
+      L().name = nameInput.value; renderLayerList();
+    });
+    nameInput.addEventListener("change", function(){ renderAdvLayers(); });
+    g.appendChild(nameInput);
+    advSyncers.push(function(){
+      if (document.activeElement !== nameInput) nameInput.value = L().name || "";
+    });
+    advLabel(g, "ချိန်ညှိရန်", "(Grid / Snap / Align)");
+    advToggle(g, "Grid ပြရန်", "သုံးပိုင်းမျဉ်းနှင့် အလယ်မျဉ်း — သိမ်းထုတ်သောပုံတွင် မပါပါ",
+      function(){ return state.adv.grid; },
+      function(v){ state.adv.grid = v; });
+    advToggle(g, "Snap ကပ်ပေးရန်", "ဆွဲရွှေ့ချိန် အလယ်/အစွန်းသို့ ကပ်ပေးသည်",
+      function(){ return snapOn; },
+      function(v){
+        snapOn = v;
+        $("snapToggle").setAttribute("aria-pressed", v ? "true" : "false");
+      });
+    var alignGrid = aEl("div", "adv-align"); g.appendChild(alignGrid);
+    [["left","⇤ ဘယ်"],["centerH","↔ အလယ်"],["right","ညာ ⇥"],
+     ["top","⤒ အပေါ်"],["middle","↕ အလယ်"],["bottom","⤓ အောက်"]]
+      .forEach(function(a){
+        advBtn(alignGrid, a[1], function(){ alignSelected(a[0]); });
+      });
+    advLabel(g, "ဂဏန်းဖြင့် ထားရန်", "— ရွေးထားသော စာသားအလွှာ");
+    var numGrid = aEl("div", "adv-num-grid"); g.appendChild(numGrid);
+    advNum(numGrid, "အရွယ်", function(){ return L().size; }, function(v){
+      L().size = Math.max(20, Math.min(220, Math.round(v))); syncLayerControls();
+    });
+    advNum(numGrid, "လှည့် °", function(){ return Math.round(L().rotation || 0); },
+      function(v){ L().rotation = Math.max(-180, Math.min(180, v)); syncLayerControls(); });
+    advNum(numGrid, "X %", function(){ return Math.round(L().cx * 1000) / 10; },
+      function(v){ L().cx = Math.max(0, Math.min(1, v / 100)); });
+    advNum(numGrid, "Y %", function(){ return Math.round(L().cy * 1000) / 10; },
+      function(v){ L().cy = Math.max(0, Math.min(1, v / 100)); });
+
+    /* ---------- Text detail ---------- */
+    g = panes.text;
+    advLabel(g, "စာတန်း အကွေး / အဝိုင်း", "(Curved Text) — ပုံမှန် စာသား panel တွင်လည်း ရှိသည်");
+    advSeg(g, [
+      { v:"none", label:"အဖြောင့်" }, { v:"up", label:"အပေါ်ကွေး ∩" },
+      { v:"down", label:"အောက်ကွေး ∪" }, { v:"circle", label:"အဝိုင်းပတ် ○" }
+    ], function(){ return curveModeOf(L()); },
+       function(v){ setCurveMode(v); }, "စာတန်း အကွေးပုံစံ");
+    advSlider(g, { label:"အကွေးပမာဏ", min:5, max:100, id:"advCurveAmount",
+      get:function(){ return L().curveAmount || 55; },
+      set:function(v){ L().curveAmount = v; syncCurveUI(); },
+      showWhen:function(){ return curveModeOf(L()) !== "none"; } });
+    advLabel(g, "အရိပ် အသေးစိတ်", "(Shadow)");
+    advToggle(g, "အရိပ် ထည့်ရန်", "",
+      function(){ return L().shadow; },
+      function(v){ L().shadow = v; syncLayerControls(); });
+    advSlider(g, { label:"အရိပ် အကွာအဝေး", sub:"(Distance)", min:-40, max:70,
+      get:function(){ return L().shadowDist == null ? 10 : L().shadowDist; },
+      set:function(v){ L().shadowDist = v; L().shadow = true; } });
+    advSlider(g, { label:"အရိပ် အဖျော့", sub:"(Blur)", min:0, max:90,
+      get:function(){ return L().shadowBlurPx == null ? 18 : L().shadowBlurPx; },
+      set:function(v){ L().shadowBlurPx = v; L().shadow = true; } });
+    advSlider(g, { label:"အရိပ် ပြင်းအား", min:0, max:100,
+      get:function(){ return L().shadowStrength == null ? 60 : L().shadowStrength; },
+      set:function(v){ L().shadowStrength = v; },
+      fmt:function(v){ return v + "%"; } });
+    var shRow = aEl("div", "custom-row"); g.appendChild(shRow);
+    var shLab = aEl("label", "custom-color");
+    var shColor = document.createElement("input");
+    shColor.type = "color"; shColor.value = "#041832";
+    shColor.setAttribute("aria-label", "အရိပ်အရောင် ရွေးရန်");
+    shColor.addEventListener("input", function(){
+      L().shadowColor = shColor.value; L().shadow = true; scheduleDraw();
+    });
+    shLab.appendChild(shColor);
+    shLab.appendChild(document.createTextNode("အရိပ်အရောင်"));
+    shRow.appendChild(shLab);
+    advSyncers.push(function(){
+      if (document.activeElement !== shColor)
+        shColor.value = L().shadowColor || "#041832";
+    });
+    advLabel(g, "အနားကွပ် / အကွာအဝေး", "(Stroke / Spacing)");
+    advToggle(g, "စာလုံး အနားကွပ်", "အရောင်ကို ပုံမှန် စာသား panel တွင် ရွေးပါ",
+      function(){ return L().outline; },
+      function(v){ L().outline = v; syncLayerControls(); });
+    advSlider(g, { label:"အနားကွပ် အထူ", sub:"(Stroke Width)", min:2, max:42,
+      get:function(){ return L().outlineWidth == null ? 14 : L().outlineWidth; },
+      set:function(v){ L().outlineWidth = v; L().outline = true; } });
+    advSlider(g, { label:"စာလုံးအကွာအဝေး", sub:"(Letter Spacing)", min:-4, max:40,
+      get:function(){ return L().letterSpacing || 0; },
+      set:function(v){ L().letterSpacing = v; },
+      fmt:function(v){ return v + " px"; } });
+    advSlider(g, { label:"စာကြောင်းအကွာအဝေး", sub:"(Line Spacing)", min:100, max:240, step:2,
+      get:function(){ return Math.round((L().lineHeight || 1.62) * 100); },
+      set:function(v){ L().lineHeight = v / 100; },
+      fmt:function(v){ return v + "%"; } });
+    advSlider(g, { label:"စာနောက်ခံ အဖျော့", sub:"(Text BG Opacity)", min:0, max:100,
+      get:function(){ return bandOpacityOf(L()); },
+      set:function(v){ L().bandOpacity = v; L().band = true; },
+      fmt:function(v){ return v + "%"; } });
+
+    /* ---------- Photo transform / precise crop ---------- */
+    g = panes.photo;
+    photoNote(g);
+    advLabel(g, "Crop အတိအကျ", "— မူရင်းပုံ px ဖြင့် · အတည်ပြုလျှင် canvas က Crop အရွယ် ဖြစ်မည်");
+    var cropGrid = aEl("div", "adv-num-grid"); g.appendChild(cropGrid);
+    function cropNow(){
+      return state.crop || { x:0, y:0, w:state.photoNatW, h:state.photoNatH };
+    }
+    var cropInputs = {};
+    [["x","X"],["y","Y"],["w","အကျယ်"],["h","အမြင့်"]].forEach(function(f){
+      cropInputs[f[0]] = advNum(cropGrid, f[1],
+        function(){ return cropNow()[f[0]]; }, function(){});
+    });
+    var cropBtns = advBtnRow(g);
+    advBtn(cropBtns, "Crop အတည်ပြု", function(){
+      if (!state.photo){ setStatus("ဓာတ်ပုံ အရင်တင်ပါ။"); return; }
+      var x = Math.max(0, Math.min(state.photoNatW-1, Math.round(Number(cropInputs.x.value) || 0)));
+      var y = Math.max(0, Math.min(state.photoNatH-1, Math.round(Number(cropInputs.y.value) || 0)));
+      var w = Math.max(10, Math.min(state.photoNatW-x, Math.round(Number(cropInputs.w.value) || state.photoNatW)));
+      var h = Math.max(10, Math.min(state.photoNatH-y, Math.round(Number(cropInputs.h.value) || state.photoNatH)));
+      state.crop = (x===0 && y===0 && w===state.photoNatW && h===state.photoNatH)
+        ? null : { x:x, y:y, w:w, h:h };
+      var capped = cappedDims(w, h);
+      setCanvasSize(capped.w, capped.h, state.crop ? "crop" : "original");
+      syncPhotoUI(); syncAdvanceUI(); draw();
+      setStatus("Crop " + w + " × " + h + " px ထားပြီးပါပြီ။", true);
+    });
+    advBtn(cropBtns, "လက်ဖြင့် Crop", function(){ if (state.photo) openCrop(); });
+    advBtn(cropBtns, "Crop ဖြုတ်ရန်", function(){
+      state.crop = null; syncPhotoUI(); syncAdvanceUI(); draw();
+    });
+    advLabel(g, "ပုံ လှည့် / မှန်ပြန်", "(Rotate / Flip) — စာသား မပါပါ၊ ဓာတ်ပုံသာ");
+    advSlider(g, { label:"လှည့်ရန်", min:-180, max:180, id:"advPhotoRotate",
+      get:function(){ return state.adv.tf.rotate; },
+      set:function(v){ state.adv.tf.rotate = v; },
+      fmt:function(v){ return v + "°"; } });
+    var tfBtns = advBtnRow(g);
+    advBtn(tfBtns, "↺ 90°", function(){
+      state.adv.tf.rotate = ((state.adv.tf.rotate - 90 + 540) % 360) - 180;
+      syncAdvanceUI(); draw();
+    });
+    advBtn(tfBtns, "↻ 90°", function(){
+      state.adv.tf.rotate = ((state.adv.tf.rotate + 90 + 540) % 360) - 180;
+      syncAdvanceUI(); draw();
+    });
+    var flipXBtn = advBtn(tfBtns, "⇋ ဘယ်ညာ မှန်ပြန်", function(){
+      state.adv.tf.flipX = !state.adv.tf.flipX; syncAdvanceUI(); draw();
+    });
+    var flipYBtn = advBtn(tfBtns, "⇵ အထက်အောက်", function(){
+      state.adv.tf.flipY = !state.adv.tf.flipY; syncAdvanceUI(); draw();
+    });
+    advSyncers.push(function(){
+      flipXBtn.setAttribute("aria-pressed", state.adv.tf.flipX ? "true" : "false");
+      flipYBtn.setAttribute("aria-pressed", state.adv.tf.flipY ? "true" : "false");
+    });
+    advLabel(g, "စောင်း / Perspective / ထောင့်ဝိုင်း", "");
+    advSlider(g, { label:"ဘေးစောင်း", sub:"(Skew X)", min:-45, max:45,
+      get:function(){ return state.adv.tf.skewX; },
+      set:function(v){ state.adv.tf.skewX = v; }, fmt:function(v){ return v + "°"; } });
+    advSlider(g, { label:"အထက်အောက် စောင်း", sub:"(Skew Y)", min:-45, max:45,
+      get:function(){ return state.adv.tf.skewY; },
+      set:function(v){ state.adv.tf.skewY = v; }, fmt:function(v){ return v + "°"; } });
+    advSlider(g, { label:"Perspective အပေါ်အောက်", sub:"— + ဆိုလျှင် အပေါ်ကျဉ်း", min:-80, max:80,
+      get:function(){ return state.adv.tf.perspH; },
+      set:function(v){ state.adv.tf.perspH = v; } });
+    advSlider(g, { label:"Perspective ဘယ်ညာ", sub:"— + ဆိုလျှင် ဘယ်ဘက် တို", min:-80, max:80,
+      get:function(){ return state.adv.tf.perspV; },
+      set:function(v){ state.adv.tf.perspV = v; } });
+    advSlider(g, { label:"ထောင့်အဝိုင်း", sub:"(Corner Radius)", min:0, max:100,
+      get:function(){ return state.adv.tf.radius; },
+      set:function(v){ state.adv.tf.radius = v; }, fmt:function(v){ return v + "%"; } });
+    advBtn(advBtnRow(g), "ပုံပုံသွင်း မူရင်းပြန်ထား", function(){
+      state.adv.tf = defaultAdv().tf; syncAdvanceUI(); draw();
+    });
+
+    /* ---------- HSL ---------- */
+    g = panes.hsl;
+    photoNote(g);
+    advLabel(g, "HSL — အရောင်တစ်ခုချင်း", "— အရောင်အဝိုင်း ရွေးပြီး Hue / Saturation / Lightness ညှိပါ · ရွှေကွင်းက ပြင်ထားသော အရောင်");
+    var dots = aEl("div", "hsl-dots"); dots.id = "hslDots"; g.appendChild(dots);
+    HSL_COLORS.forEach(function(c){
+      var b = aEl("button", "hsl-dot");
+      b.type = "button"; b.dataset.k = c.k;
+      b.style.background = c.css;
+      b.title = c.name;
+      b.setAttribute("aria-label", c.name + " အရောင် ညှိရန်");
+      b.addEventListener("click", function(){ hslSel = c.k; syncAdvanceUI(); });
+      dots.appendChild(b);
+    });
+    var hslName = advNote(g, "");
+    hslName.id = "hslName";
+    advSyncers.push(function(){
+      Array.prototype.forEach.call(dots.children, function(b){
+        var v = state.adv.hsl[b.dataset.k];
+        b.setAttribute("aria-pressed", b.dataset.k === hslSel ? "true" : "false");
+        b.classList.toggle("edited", !!(v && (v.h || v.s || v.l)));
+      });
+      var c = HSL_COLORS.filter(function(x){ return x.k === hslSel; })[0];
+      hslName.textContent = "ရွေးထားသည် — " + (c ? c.name : "");
+    });
+    [["h","Hue — အရောင်သွေး ရွှေ့ရန်"],["s","Saturation — အရောင်ပြင်းအား"],
+     ["l","Lightness — အလင်းအမှောင်"]].forEach(function(f){
+      advSlider(g, { label:f[1], min:-100, max:100, id:"hsl-" + f[0],
+        get:function(){ return state.adv.hsl[hslSel][f[0]]; },
+        set:function(v){ state.adv.hsl[hslSel][f[0]] = v; },
+        fmt:function(v){ return v > 0 ? "+" + v : String(v); },
+        after:function(){ syncAdvanceUI(); } });
+    });
+    var hslBtns = advBtnRow(g);
+    advBtn(hslBtns, "ဤအရောင် မူရင်း", function(){
+      state.adv.hsl[hslSel] = { h:0, s:0, l:0 }; syncAdvanceUI(); draw();
+    });
+    advBtn(hslBtns, "HSL အားလုံး မူရင်း", function(){
+      state.adv.hsl = defaultAdv().hsl; syncAdvanceUI(); draw();
+    });
+
+    /* ---------- Curves ---------- */
+    g = panes.curves;
+    photoNote(g);
+    advLabel(g, "Curve", "— မျဉ်းပေါ် ထိလျှင် အမှတ်အသစ်၊ အမှတ်ကို ဖိဆွဲ၍ ညှိပါ · နောက်ခံက ပုံ histogram");
+    var chans = aEl("div", "curve-chans"); g.appendChild(chans);
+    [["rgb","RGB",""],["r","အနီ R","ch-r"],["g","အစိမ်း G","ch-g"],["b","အပြာ B","ch-b"]]
+      .forEach(function(c){
+        var b = aEl("button", c[2], c[1]);
+        b.type = "button"; b.dataset.chan = c[0];
+        b.addEventListener("click", function(){
+          curveChan = c[0]; curveSelPt = -1; syncAdvanceUI();
+        });
+        chans.appendChild(b);
+      });
+    advSyncers.push(function(){
+      Array.prototype.forEach.call(chans.children, function(b){
+        b.setAttribute("aria-pressed",
+          b.dataset.chan === curveChan ? "true" : "false");
+      });
+    });
+    var cwrap = aEl("div", "curve-wrap"); g.appendChild(cwrap);
+    curveCanvas = document.createElement("canvas");
+    curveCanvas.id = "curveCanvas";
+    curveCanvas.width = 560; curveCanvas.height = 560;
+    curveCanvas.setAttribute("aria-label",
+      "Curve editor — မျဉ်းပေါ် ထိပြီး အမှတ်ထည့်၊ ဖိဆွဲ၍ ညှိပါ");
+    cwrap.appendChild(curveCanvas);
+    var curveBtns = advBtnRow(g);
+    advBtn(curveBtns, "S-Curve", function(){
+      state.adv.curves[curveChan] = [[0,0],[64,42],[128,128],[192,214],[255,255]];
+      syncAdvanceUI(); draw();
+    });
+    advBtn(curveBtns, "ဖလင် ဖျော့ Curve", function(){
+      state.adv.curves[curveChan] = [[0,34],[80,86],[170,178],[255,238]];
+      syncAdvanceUI(); draw();
+    });
+    advBtn(curveBtns, "ရွေးထားသော အမှတ် ဖျက်", function(){
+      var pts = state.adv.curves[curveChan];
+      if (curveSelPt > 0 && curveSelPt < pts.length - 1){
+        pts.splice(curveSelPt, 1); curveSelPt = -1;
+        syncAdvanceUI(); draw();
+      } else setStatus("အလယ်အမှတ်တစ်ခုကို အရင်ထိပြီး ရွေးပါ — ထောင့်အမှတ် နှစ်ခု ဖျက်မရပါ။");
+    });
+    advBtn(curveBtns, "ဤ Curve မူရင်း", function(){
+      state.adv.curves[curveChan] = [[0,0],[255,255]];
+      curveSelPt = -1; syncAdvanceUI(); draw();
+    });
+    advBtn(curveBtns, "Curve အားလုံး မူရင်း", function(){
+      state.adv.curves = defaultAdv().curves;
+      curveSelPt = -1; syncAdvanceUI(); draw();
+    });
+    advNote(g, "ဘယ်အောက်က အမှောင်ပိုင်း၊ ညာအပေါ်က အလင်းပိုင်း။ မျဉ်းကို အပေါ်ဆွဲလျှင် လင်းလာမည်၊ အောက်ဆွဲလျှင် မှောင်လာမည်။ R / G / B က အရောင်တစ်ခုချင်း သပ်သပ်။");
+
+    /* ---------- Filters (film / mono sets) ---------- */
+    g = panes.filters;
+    photoNote(g);
+    advLabel(g, "Mono / Film Filter", "— အမည်း contrast ပြင်း၊ film ဆန်ဆန် အရောင်ချိန် + grain · ကိုယ့်ပုံအစစ်ဖြင့် အစမ်းမြင်ရသည်");
+    advFilterGrid = aEl("div", "preset-grid");
+    advFilterGrid.id = "advFilterGrid";
+    advFilterGrid.setAttribute("role", "group");
+    advFilterGrid.setAttribute("aria-label", "Mono နှင့် Film filter ရွေးရန်");
+    g.appendChild(advFilterGrid);
+    FILTERS.filter(function(f){ return f.adv || f.id === "original"; })
+      .forEach(function(f){
+        var b = aEl("button", "preset-chip");
+        b.type = "button"; b.dataset.preset = f.id;
+        b.setAttribute("aria-label", "Filter " + f.name + " (" + f.en + ")");
+        var thumb = document.createElement("canvas");
+        thumb.width = 192; thumb.height = 144;
+        thumb.setAttribute("aria-hidden", "true");
+        b.appendChild(thumb);
+        b.appendChild(aEl("strong", null, f.name));
+        b.appendChild(aEl("small", null, f.en));
+        b.addEventListener("click", function(){
+          if (!state.photo){ setStatus("ဓာတ်ပုံ အရင်တင်ပါ။"); return; }
+          state.filterId = f.id; state.filterIntensity = 100;
+          adjInteracting = false;
+          syncAdjustUI(); syncAdvanceUI(); draw();
+          setStatus(f.id === "original"
+            ? "Filter မူရင်း ပြန်ထားပြီးပါပြီ။"
+            : "Filter “" + f.name + " (" + f.en + ")” — အားကို အောက်တွင် ညှိနိုင်သည်။", true);
+        });
+        advFilterGrid.appendChild(b);
+      });
+    advSlider(g, { label:"Filter ပြင်းအား", sub:"(Intensity)", min:0, max:100,
+      id:"advFilterIntensity",
+      get:function(){ return state.filterIntensity; },
+      set:function(v){ state.filterIntensity = v; syncAdjustUI(); },
+      showWhen:function(){ return state.filterId !== "original"; } });
+    advNote(g, "iPhone ပုံစံ Filter ၁၃ ခုက ပုံမှန် “ပုံပြင်ရန်” panel တွင် အတိုင်းပဲ ရှိသည်။ Filter တစ်ခုသာ တစ်ပြိုင်နက် သုံးနိုင်ပြီး HSL / Curve / Adjust များနှင့် ပေါင်းသုံးနိုင်သည်။");
+    advLabel(g, "Auto", "— ပုံကို စစ်ပြီး အလိုအလျောက် ညှိ၊ ပြီးမှ အား ဆွဲညှိပါ");
+    advBtn(advBtnRow(g), "Auto ဖွင့် / ပိတ်", function(){
+      autoRowEl.click(); syncAdvanceUI();
+    });
+    advSlider(g, { label:"Auto အား", sub:"(Strength) — 0 က Auto မလုပ်ခင်၊ 100 က အပြည့်",
+      min:0, max:100, id:"advAutoStrength",
+      get:function(){ return state.adv.autoStrength; },
+      set:function(v){ applyAutoStrength(v); syncAdjustUI(); },
+      showWhen:function(){ return !!(state.autoAdjust && state.adv.autoTarget); } });
+
+    /* ---------- Bokeh / remove BG / heal ---------- */
+    g = panes.effects;
+    photoNote(g);
+    advLabel(g, "Bokeh — အလယ်ရှင်း အစွန်းဝါး", "(Tilt-shift ပုံစံ)");
+    advSeg(g, [
+      { v:"center", label:"အလယ် အဝိုင်း" }, { v:"band", label:"အလျားလိုက် တန်း" }
+    ], function(){ return state.adv.bokehMode; },
+       function(v){ state.adv.bokehMode = v; }, "Bokeh ပုံစံ");
+    advSlider(g, { label:"ဝါးအား", sub:"— 0 ဆိုလျှင် ပိတ်", min:0, max:100, id:"advBokeh",
+      get:function(){ return state.adv.bokeh; },
+      set:function(v){ state.adv.bokeh = v; } });
+    advSlider(g, { label:"ရှင်းသော နေရာ အရွယ်", min:10, max:90,
+      get:function(){ return state.adv.bokehFocus; },
+      set:function(v){ state.adv.bokehFocus = v; }, fmt:function(v){ return v + "%"; } });
+    advNote(g, "ရိုးရိုးရှင်းရှင်း ပြောရလျှင် — ဒါက AI က လူ/အရာဝတ္ထုကို ခွဲပြီး နောက်ခံပဲ ဝါးပေးတာ မဟုတ်ပါ။ အလယ်ကို ရှင်းထားပြီး အစွန်းကို ဝါးပေးသော tilt-shift နည်းသာ ဖြစ်သည်၊ လူက အစွန်းမှာ ရှိနေလျှင် လူပါ ဝါးမည်။", "adv-warn");
+
+    advLabel(g, "နောက်ခံ ဖြတ်ရန်", "(Remove BG) — အရောင်တစ်ခု နောက်ခံအတွက်သာ");
+    advToggle(g, "နောက်ခံ ဖြတ်ထားရန်", "ဖြတ်ပြီးနေရာက အလင်းဖောက် (transparent) ဖြစ်မည်",
+      function(){ return state.adv.removeBg.on; },
+      function(v){ state.adv.removeBg.on = v; });
+    var bgBtns = advBtnRow(g);
+    var pickBtn = advBtn(bgBtns, "ပုံပေါ်က နောက်ခံအရောင် ထိရွေးရန်", function(){
+      if (!state.photo){ setStatus("ဓာတ်ပုံ အရင်တင်ပါ။"); return; }
+      setAdvTool(advTool === "pick" ? null : "pick");
+    });
+    advSyncers.push(function(){
+      pickBtn.setAttribute("aria-pressed", advTool === "pick" ? "true" : "false");
+    });
+    var rbRow = aEl("div", "custom-row"); g.appendChild(rbRow);
+    var rbLab = aEl("label", "custom-color");
+    var rbColor = document.createElement("input");
+    rbColor.type = "color"; rbColor.value = "#ffffff"; rbColor.id = "advBgColor";
+    rbColor.setAttribute("aria-label", "ဖြတ်မည့် နောက်ခံအရောင်");
+    rbColor.addEventListener("input", function(){
+      state.adv.removeBg.color = rbColor.value;
+      state.adv.removeBg.on = true; scheduleDraw();
+    });
+    rbLab.appendChild(rbColor);
+    rbLab.appendChild(document.createTextNode("ဖြတ်မည့် အရောင်"));
+    rbRow.appendChild(rbLab);
+    advSyncers.push(function(){
+      if (document.activeElement !== rbColor)
+        rbColor.value = state.adv.removeBg.color || "#ffffff";
+    });
+    advSlider(g, { label:"အရောင် ခွင့်ပြုအကွာ", sub:"(Tolerance) — တိုးလေ ပိုဖြတ်လေ",
+      min:2, max:90, id:"advBgTol",
+      get:function(){ return state.adv.removeBg.tol; },
+      set:function(v){ state.adv.removeBg.tol = v; } });
+    advSlider(g, { label:"အစွန်းအပျော့", sub:"(Feather)", min:0, max:70,
+      get:function(){ return state.adv.removeBg.soft; },
+      set:function(v){ state.adv.removeBg.soft = v; } });
+    advNote(g, "ကန့်သတ်ချက် — အဖြူနံရံ၊ ကောင်းကင် စသော အရောင်တစ်ခု နောက်ခံဆို ကောင်းကောင်း ဖြတ်နိုင်သည်။ နောက်ခံ ရှုပ်သော လူပုံကို AI လို ဖြတ်ပေးတာ မဟုတ်ပါ၊ အရောင်တူသော အဝတ်အစားပါ ပါသွားနိုင်သည်။ အလင်းဖောက် လိုလျှင် PNG သိမ်းပါ။", "adv-warn");
+
+    advLabel(g, "အသေးလေး ဖျက်ရန်", "(Clone / Heal brush)");
+    var healBtns = advBtnRow(g);
+    var healBtn = advBtn(healBtns, "Brush ဖွင့်ပြီး ပုံပေါ် ပွတ်ရန်", function(){
+      if (!state.photo){ setStatus("ဓာတ်ပုံ အရင်တင်ပါ။"); return; }
+      setAdvTool(advTool === "heal" ? null : "heal");
+    });
+    advBtn(healBtns, "နောက်ဆုံး ပွတ်ချက် ပြန်ဖြုတ်", function(){
+      state.adv.healStrokes.pop(); syncAdvanceUI(); draw();
+    });
+    advBtn(healBtns, "ပွတ်ထားသမျှ ရှင်း", function(){
+      state.adv.healStrokes = []; syncAdvanceUI(); draw();
+    }, "danger");
+    advSyncers.push(function(){
+      healBtn.setAttribute("aria-pressed", advTool === "heal" ? "true" : "false");
+    });
+    advSlider(g, { label:"Brush အရွယ်", min:2, max:18, id:"advHealSize",
+      get:function(){ return state.adv.healSize; },
+      set:function(v){ state.adv.healSize = v; },
+      fmt:function(v){ return v + "%"; } });
+    var healCount = advNote(g, "");
+    advSyncers.push(function(){
+      healCount.textContent = "ပွတ်ထားသော အချက် " +
+        myNum(state.adv.healStrokes.length) + " ခု — မူရင်းပုံ မပျက်ပါ၊ ↩ Undo လည်း ရသည်။";
+    });
+    advNote(g, "ကန့်သတ်ချက် — ဖုန်အစက်၊ ဝါယာကြိုး၊ အသေးလေးများကို အနီးအနားက အရောင်ကူးပြီး ဖုံးပေးသော brush သာ ဖြစ်သည်။ လူတစ်ယောက်/အရာကြီးကြီး ဖျက်ပေးသော AI မဟုတ်ပါ၊ မျက်နှာပြင် ညီသော နေရာမှာ အကောင်းဆုံး။", "adv-warn");
+
+    /* ---------- Export ---------- */
+    g = panes.export;
+    advLabel(g, "ထုတ်မည့် အရွယ် အတိအကျ", "— px ဖြင့် · 0 ထားလျှင် ပုံမှန် 1×/2×/3× အတိုင်း");
+    var exGrid = aEl("div", "adv-num-grid"); g.appendChild(exGrid);
+    advNum(exGrid, "အကျယ် px", function(){ return state.adv.exportW || 0; },
+      function(v){ state.adv.exportW = Math.max(0, Math.min(4096, Math.round(v))); });
+    advNum(exGrid, "အမြင့် px", function(){ return state.adv.exportH || 0; },
+      function(v){ state.adv.exportH = Math.max(0, Math.min(4096, Math.round(v))); });
+    var exBtns = advBtnRow(g);
+    advBtn(exBtns, "လက်ရှိ canvas အရွယ် ဖြည့်", function(){
+      state.adv.exportW = state.sizeW; state.adv.exportH = state.sizeH;
+      syncAdvanceUI(); draw();
+    });
+    advBtn(exBtns, "Facebook 2048", function(){
+      var k = 2048 / Math.max(state.sizeW, state.sizeH);
+      state.adv.exportW = Math.round(state.sizeW * k);
+      state.adv.exportH = Math.round(state.sizeH * k);
+      syncAdvanceUI(); draw();
+    });
+    advBtn(exBtns, "အတိအကျ မသုံးတော့ဘူး", function(){
+      state.adv.exportW = 0; state.adv.exportH = 0;
+      syncAdvanceUI(); draw();
+    });
+    var exNote = advNote(g, "");
+    advSyncers.push(function(){
+      var ex = exportDims();
+      exNote.textContent = "သိမ်းလျှင် " + ex.w + " × " + ex.h + " px ထွက်မည်" +
+        (ex.exact ? " (အတိအကျ ထားထားသည်)။" : "။") +
+        " အချိုး မတူသော အရွယ် ပေးလျှင် ပုံ ဆန့်သွားနိုင်သည်။";
+    });
+    advSlider(g, { label:"JPEG အရည်အသွေး", sub:"(Quality) — မြင့်လေ file ကြီးလေ",
+      min:50, max:100, id:"advJpegQ",
+      get:function(){ return state.adv.jpegQ; },
+      set:function(v){ state.adv.jpegQ = v; }, fmt:function(v){ return v + "%"; } });
+    advToggle(g, "PNG အလင်းဖောက် နောက်ခံ",
+      "အရောင်/gradient နောက်ခံကို မထည့်ပါ — ဓာတ်ပုံ ရှိလျှင် ပုံက ပါပြီး ဖြတ်ထားသောနေရာသာ အလင်းဖောက် ဖြစ်မည်",
+      function(){ return state.adv.transparentPng; },
+      function(v){ state.adv.transparentPng = v; });
+    var dlBtns = advBtnRow(g);
+    var pngBtn = advBtn(dlBtns, "PNG သိမ်းရန်", function(){
+      exportImage("image/png", "png", pngBtn);
+    });
+    var jpgBtn = advBtn(dlBtns, "JPEG သိမ်းရန်", function(){
+      exportImage("image/jpeg", "jpg", jpgBtn);
+    });
+    advNote(g, "ဤနေရာက အရွယ်/အရည်အသွေးက အောက်ခြေက သိမ်းရန် ခလုတ်အတွက်ပါ သက်ရောက်သည်။");
+
+    advBuilt = true;
+    bindCurveEditor();
+  }
+
+  function syncAdvFilterUI(){
+    if (!advFilterGrid) return;
+    Array.prototype.forEach.call(advFilterGrid.children, function(chip){
+      chip.setAttribute("aria-pressed",
+        chip.dataset.preset === state.filterId ? "true" : "false");
+    });
+  }
+  function renderAdvFilterThumbs(srcImg, sx, sy, sw, sh){
+    if (!advFilterGrid) return;
+    Array.prototype.forEach.call(advFilterGrid.children, function(chip){
+      var f = filterDef(chip.dataset.preset); if (!f) return;
+      var thumb = chip.querySelector("canvas");
+      paintAdjusted(thumb, srcImg, sx, sy, sw, sh, f.adj);
+      paintVignette(thumb.getContext("2d"), 0, 0, thumb.width, thumb.height,
+                    f.adj.vignette || 0);
+    });
+  }
+
+  /* ---- curve editor ---- */
+  function curveHistogram(){
+    var key = state.photo ? state.photoSeq + "|" + JSON.stringify(state.crop) : "";
+    if (key === curveHistKey) return curveHist;
+    curveHistKey = key; curveHist = null;
+    if (!state.photo) return null;
+    var src = state.crop || { x:0, y:0, w:state.photoNatW, h:state.photoNatH };
+    var t = document.createElement("canvas");
+    t.width = 160; t.height = 160;
+    var c = t.getContext("2d");
+    c.drawImage(state.photo, src.x, src.y, src.w, src.h, 0, 0, 160, 160);
+    var d;
+    try { d = c.getImageData(0, 0, 160, 160).data; } catch(e){ return null; }
+    var hist = new Array(256).fill(0), mx = 1;
+    for (var i = 0; i < d.length; i += 4){
+      var y = Math.round(0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]);
+      hist[Math.max(0, Math.min(255, y))]++;
+    }
+    hist.forEach(function(v){ mx = Math.max(mx, v); });
+    curveHist = { hist:hist, mx:mx };
+    return curveHist;
+  }
+  function drawCurveEditor(){
+    if (!curveCanvas) return;
+    var c = curveCanvas.getContext("2d");
+    var W = curveCanvas.width, H = curveCanvas.height, pad = 34;
+    var iw = W - pad*2, ih = H - pad*2;
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = "#16263d"; c.fillRect(0, 0, W, H);
+    var hist = curveHistogram();
+    if (hist){
+      c.fillStyle = "rgba(160,190,230,0.34)";
+      c.beginPath(); c.moveTo(pad, pad + ih);
+      for (var x = 0; x < 256; x++)
+        c.lineTo(pad + x/255*iw, pad + ih - Math.sqrt(hist.hist[x]/hist.mx) * ih * 0.92);
+      c.lineTo(pad + iw, pad + ih); c.closePath(); c.fill();
+    }
+    c.strokeStyle = "rgba(255,255,255,0.16)"; c.lineWidth = 1.5;
+    [0, .25, .5, .75, 1].forEach(function(f){
+      c.beginPath();
+      c.moveTo(pad + iw*f, pad); c.lineTo(pad + iw*f, pad + ih);
+      c.moveTo(pad, pad + ih*f); c.lineTo(pad + iw, pad + ih*f);
+      c.stroke();
+    });
+    c.strokeStyle = "rgba(255,255,255,0.35)";
+    c.setLineDash([6, 7]);
+    c.beginPath(); c.moveTo(pad, pad + ih); c.lineTo(pad + iw, pad); c.stroke();
+    c.setLineDash([]);
+    var colors = { rgb:"#ffffff", r:"#ff6b60", g:"#4ade80", b:"#5ea8ff" };
+    ["rgb","r","g","b"].forEach(function(chan){
+      if (chan === curveChan || curveIsIdentity(state.adv.curves[chan])) return;
+      var lut = curveLUT(state.adv.curves[chan]);
+      c.strokeStyle = colors[chan]; c.globalAlpha = 0.4; c.lineWidth = 2.5;
+      c.beginPath();
+      for (var i = 0; i < 256; i += 4){
+        var px = pad + i/255*iw, py = pad + ih - lut[i]/255*ih;
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.stroke(); c.globalAlpha = 1;
+    });
+    var lut2 = curveLUT(state.adv.curves[curveChan]);
+    c.strokeStyle = colors[curveChan]; c.lineWidth = 5; c.lineJoin = "round";
+    c.beginPath();
+    for (var j = 0; j < 256; j += 2){
+      var qx = pad + j/255*iw, qy = pad + ih - lut2[j]/255*ih;
+      if (j === 0) c.moveTo(qx, qy); else c.lineTo(qx, qy);
+    }
+    c.stroke();
+    state.adv.curves[curveChan].forEach(function(pt, i){
+      var px = pad + pt[0]/255*iw, py = pad + ih - pt[1]/255*ih;
+      c.beginPath(); c.arc(px, py, i === curveSelPt ? 17 : 13, 0, Math.PI*2);
+      c.fillStyle = i === curveSelPt ? "#f5b921" : "#ffffff"; c.fill();
+      c.lineWidth = 4; c.strokeStyle = colors[curveChan] === "#ffffff" ? "#1473d6" : colors[curveChan];
+      c.stroke();
+    });
+  }
+  function bindCurveEditor(){
+    if (!curveCanvas) return;
+    var dragging = -1;
+    function ptOf(e){
+      var r = curveCanvas.getBoundingClientRect();
+      var pad = 34 / curveCanvas.width * r.width;
+      var x = (e.clientX - r.left - pad) / (r.width - pad*2) * 255;
+      var y = 255 - (e.clientY - r.top - pad) / (r.height - pad*2) * 255;
+      return { x: Math.max(0, Math.min(255, x)), y: Math.max(0, Math.min(255, y)),
+               scale: 255 / Math.max(1, r.width) };
+    }
+    curveCanvas.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      var p = ptOf(e), pts = state.adv.curves[curveChan];
+      var best = -1, bestD = 30 * p.scale;
+      pts.forEach(function(pt, i){
+        var d = Math.hypot(pt[0]-p.x, pt[1]-p.y);
+        if (d < bestD){ bestD = d; best = i; }
+      });
+      if (best < 0){
+        if (pts.length >= 10){ setStatus("Curve အမှတ် အများဆုံး ၁၀ ခုပဲ။"); return; }
+        var nx = Math.max(4, Math.min(251, Math.round(p.x)));
+        if (pts.some(function(pt){ return Math.abs(pt[0]-nx) < 6; })) return;
+        pts.push([nx, Math.round(p.y)]);
+        pts.sort(function(a,b){ return a[0]-b[0]; });
+        best = pts.findIndex(function(pt){ return pt[0] === nx; });
+      }
+      dragging = best; curveSelPt = best;
+      adjInteracting = true;
+      if (curveCanvas.setPointerCapture){
+        try { curveCanvas.setPointerCapture(e.pointerId); } catch(_){}
+      }
+      drawCurveEditor(); scheduleDraw();
+    });
+    curveCanvas.addEventListener("pointermove", function(e){
+      if (dragging < 0) return;
+      e.preventDefault();
+      var p = ptOf(e), pts = state.adv.curves[curveChan];
+      var pt = pts[dragging]; if (!pt) return;
+      pt[1] = Math.round(p.y);
+      if (dragging > 0 && dragging < pts.length - 1)
+        pt[0] = Math.round(Math.max(pts[dragging-1][0] + 4,
+                          Math.min(pts[dragging+1][0] - 4, p.x)));
+      drawCurveEditor(); scheduleDraw();
+    });
+    function end(){
+      if (dragging < 0) return;
+      dragging = -1; adjInteracting = false;
+      drawCurveEditor(); draw(); commitHistory();
+    }
+    curveCanvas.addEventListener("pointerup", end);
+    curveCanvas.addEventListener("pointercancel", end);
+  }
+
+  /* ---- canvas tools: clone brush + background colour pick ----
+     Capture phase on document so the normal tap/drag handlers on the
+     canvas never see these presses while a tool is on. */
+  document.addEventListener("pointerdown", function(e){
+    if (!advTool || e.target !== cv) return;
+    e.stopPropagation(); e.preventDefault();
+    var p = canvasPoint(e);
+    if (advTool === "pick"){
+      try {
+        var d = ctx.getImageData(
+          Math.max(0, Math.min(cv.width-1, Math.round(p.x))),
+          Math.max(0, Math.min(cv.height-1, Math.round(p.y))), 1, 1).data;
+        state.adv.removeBg.color = "#" + [d[0],d[1],d[2]].map(function(v){
+          return ("0" + v.toString(16)).slice(-2);
+        }).join("");
+        state.adv.removeBg.on = true;
+        setStatus("နောက်ခံအရောင် " + state.adv.removeBg.color.toUpperCase() +
+          " ဖြတ်ထားသည် — Tolerance ဖြင့် ညှိပါ။", true);
+      } catch(_){}
+      setAdvTool(null); draw(); commitHistory();
+      return;
+    }
+    advHealLive = { size: state.adv.healSize,
+                    pts: [[p.x / cv.width, p.y / cv.height]] };
+    adjInteracting = true;
+    draw();
+  }, true);
+  document.addEventListener("pointermove", function(e){
+    if (!advTool || advTool !== "heal" || !advHealLive) return;
+    e.stopPropagation(); e.preventDefault();
+    var p = canvasPoint(e);
+    var last = advHealLive.pts[advHealLive.pts.length - 1];
+    if (Math.hypot(p.x/cv.width - last[0], p.y/cv.height - last[1]) > 0.004){
+      advHealLive.pts.push([p.x / cv.width, p.y / cv.height]);
+      scheduleDraw();
+    }
+  }, true);
+  function endAdvTool(){
+    if (!advHealLive) return;
+    state.adv.healStrokes.push(advHealLive);
+    advHealLive = null; adjInteracting = false;
+    draw(); syncAdvanceUI(); commitHistory();
+  }
+  document.addEventListener("pointerup", function(e){
+    if (advTool === "heal" && advHealLive){ e.stopPropagation(); endAdvTool(); }
+  }, true);
+  document.addEventListener("pointercancel", endAdvTool, true);
+
+  buildAdvance();
+  $("advanceTab").addEventListener("click", function(){ syncAdvanceUI(); });
+  syncAdvanceUI();
+
 
   histCurrent = captureSnapshot();
   updateHistoryButtons();
