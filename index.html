@@ -1507,6 +1507,147 @@
     .save-btn{padding:0 9px;gap:4px}
     .save-btn svg{width:17px;height:17px}
   }
+
+  /* ================= Stage toolbar (off-canvas controls) =================
+     Undo/Redo, Snap, zoom/pan and full preview live in a toolbar
+     ABOVE the canvas, never over the image corners, so a logo or
+     text in any corner stays fully visible while editing. */
+  .stage-toolbar{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+    margin:0 0 10px;
+  }
+  .stage-toolbar .history-bar{position:static;flex:0 0 auto}
+  .stage-toolbar .snap-toggle{position:static;flex:0 0 auto;
+    background:var(--chip);color:var(--muted);border-color:var(--line-2);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .stage-toolbar .snap-toggle[aria-pressed="true"]{
+    color:#fff;border-color:rgba(245,185,33,.8);
+    background:linear-gradient(120deg,rgba(4,30,66,.92),rgba(10,77,158,.92))}
+  .zoom-group{
+    display:inline-flex;align-items:stretch;flex:0 0 auto;overflow:hidden;
+    border-radius:999px;border:1.5px solid var(--line-2);background:var(--chip);
+  }
+  .zoom-group button{
+    appearance:none;border:0;background:transparent;cursor:pointer;color:var(--ink);
+    font-family:inherit;font-weight:700;font-size:1rem;line-height:1.4;
+    min-width:40px;min-height:44px;padding:6px 8px;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .zoom-group button + button{border-left:1px solid var(--line-2)}
+  .zoom-group button:hover{background:var(--sky)}
+  .zoom-group #zoomFit{min-width:58px;font-size:.85rem;color:var(--blue);
+    font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){.zoom-group #zoomFit{color:#bcd7f7}}
+  .tool-btn{
+    appearance:none;cursor:pointer;flex:0 0 auto;font-family:inherit;font-weight:700;
+    font-size:.88rem;line-height:1.4;color:var(--muted);background:var(--chip);
+    border:1.5px solid var(--line-2);border-radius:999px;
+    padding:8px 14px;min-height:44px;
+    display:inline-flex;align-items:center;gap:6px;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .tool-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .tool-btn[aria-pressed="true"]{
+    background:linear-gradient(120deg,rgba(4,30,66,.92),rgba(10,77,158,.92));
+    border-color:rgba(245,185,33,.8);color:#fff}
+  body.pan-mode #cv{cursor:grab}
+  body.pan-mode #cv.dragging{cursor:grabbing}
+  .stage-toolbar .preview-toggle{
+    display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:.92rem;line-height:1.4;color:#fff;
+    background:linear-gradient(150deg,var(--blue-2),var(--navy));
+    border:1.5px solid rgba(245,185,33,.75);border-radius:999px;
+    padding:8px 16px;min-height:44px;
+    box-shadow:0 6px 16px rgba(10,77,158,.35);
+  }
+  .stage-toolbar .preview-toggle svg{width:17px;height:17px;stroke:#ffd968;flex:0 0 auto}
+  .stage-toolbar .preview-toggle .pv-short{display:none}
+  .stage-toolbar .dims{margin-left:auto}
+  body.cropping .stage-toolbar{display:none}
+  .canvas-box{overflow:hidden}
+  #cv{will-change:transform}
+
+  /* user guide: hidden by default on every layout, behind the (?)
+     button in the brand bar; the guide text itself is unchanged */
+  .hint-btn{
+    appearance:none;cursor:pointer;flex:0 0 auto;margin-left:auto;
+    width:42px;height:42px;min-height:42px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);
+    color:#fff;font-family:inherit;font-weight:700;font-size:1.05rem;line-height:1;
+    position:relative;z-index:1;
+  }
+  body.hint-open .hint-btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+  @media (min-width:940px){
+    .stage-top{display:none}
+    body.hint-open .stage-top{
+      display:block;margin:0 0 10px;padding:12px 14px;border-radius:14px;
+      background:var(--sky);border:1px solid var(--line-2)}
+    body.hint-open .stage-top .hint{font-size:.88rem;line-height:1.8}
+  }
+
+  /* ================= Full preview =================
+     The design exactly as exported, filling the screen. The close
+     bar sits outside the image, so nothing covers the design. */
+  .full-preview{
+    position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;
+    background:#04101f;
+  }
+  .full-preview[hidden]{display:none}
+  .full-preview-bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:12px;
+    padding:calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+    background:linear-gradient(100deg,rgba(4,30,66,.98),rgba(10,77,158,.95));
+    border-bottom:2px solid rgba(245,185,33,.55);color:#fff;
+  }
+  .full-preview-bar .fp-title{flex:1;min-width:0;font-weight:700;line-height:1.45;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .full-preview-bar .fp-title small{display:block;font-weight:400;color:#bcd9fb;
+    font-size:.8rem;font-variant-numeric:tabular-nums}
+  .fp-close{
+    appearance:none;cursor:pointer;flex:0 0 auto;font-family:inherit;font-weight:700;
+    font-size:.95rem;line-height:1.4;color:#041e42;background:var(--gold);
+    border:0;border-radius:999px;padding:9px 18px;min-height:44px;
+    box-shadow:0 6px 16px rgba(0,0,0,.35);
+  }
+  .full-preview-stage{
+    flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+    padding:10px 10px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .full-preview-stage canvas{
+    display:block;width:auto;height:auto;max-width:100%;max-height:100%;
+    object-fit:contain;cursor:default;touch-action:auto;
+    box-shadow:0 18px 60px rgba(0,0,0,.55);
+  }
+  .full-preview-stage.transparent canvas{
+    background:repeating-conic-gradient(#b3c3d9 0% 25%,#ffffff 0% 50%) 0 0/22px 22px;
+  }
+  body.preview-open{overflow:hidden}
+
+  /* zero text layers is a valid state */
+  .layer-empty{
+    color:var(--muted);font-size:.92rem;line-height:1.7;text-align:center;
+    background:var(--field);border:1.5px dashed var(--line-2);border-radius:14px;
+    padding:16px 14px;margin:0;
+  }
+  .adv-layer-empty{color:var(--muted);font-size:.9rem;line-height:1.7;margin:8px 2px 0}
+
+  @media (max-width:939px){
+    .brand h1{overflow:hidden;text-overflow:ellipsis}
+    .stage-toolbar{gap:4px;margin:0 0 6px;padding:0}
+    .stage-toolbar .history-bar{gap:4px}
+    .stage-toolbar .history-bar button{width:34px;height:38px;min-height:38px}
+    .stage-toolbar .snap-toggle{height:38px;min-height:38px;padding:0 7px;font-size:.72rem}
+    .zoom-group button{min-width:29px;min-height:38px;padding:4px 3px;font-size:.92rem}
+    .zoom-group #zoomFit{min-width:44px;font-size:.74rem}
+    .tool-btn{min-height:38px;padding:6px 8px;font-size:.8rem}
+    .tool-btn .tool-label{display:none}
+    .stage-toolbar .preview-toggle{min-height:38px;padding:6px 9px;font-size:.76rem;gap:5px}
+    .stage-toolbar .preview-toggle svg{width:14px;height:14px}
+    .stage-toolbar .preview-toggle .pv-full{display:none}
+    .stage-toolbar .preview-toggle .pv-short{display:inline}
+    .stage-toolbar .dims{display:none}
+  }
 </style>
 </head>
 <body>
@@ -1530,25 +1671,32 @@
 
     <!-- ============ Preview ============ -->
     <div class="stage">
-      <div class="stage-top">
+      <div class="stage-top" id="stageGuide">
         <p class="hint">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
-          <span>စာသားကို <strong>ထိလျှင် စာသား panel + အမြန်ပြင် bar</strong> တန်းရောက်မည် · <strong>ထပ်ထိလျှင် စာရေးရန်</strong> · <strong>ပုံကို ထိလျှင် ပုံပြင်ရန် panel</strong> · logo ထိလျှင် Logo panel · အောက်ခြေထိလျှင် အောက်ခြေ panel · ဖိဆွဲလျှင် ရွှေ့မည် (panel မပြောင်းပါ) · ထောင့်လက်ကိုင်ဆွဲလျှင် အရွယ်၊ ဘေးလက်ကိုင်ဆွဲလျှင် အကျယ်/အမြင့် ချဲ့ကျုံ့၊ အပေါ်အဝိုင်းဆွဲလျှင် လှည့်မည် · Skew / Perspective ဖွင့်လျှင် ထောင့်ဆွဲ၍ စောင်း/ပုံသွင်းနိုင်သည်</span>
+          <span>စာသားကို <strong>ထိလျှင် စာသား panel + အမြန်ပြင် bar</strong> တန်းရောက်မည် · <strong>ထပ်ထိလျှင် စာရေးရန်</strong> · <strong>ပုံကို ထိလျှင် ပုံပြင်ရန် panel</strong> · logo ထိလျှင် Logo panel · အောက်ခြေထိလျှင် အောက်ခြေ panel · ဖိဆွဲလျှင် ရွှေ့မည် (panel မပြောင်းပါ) · ထောင့်လက်ကိုင်ဆွဲလျှင် အရွယ်၊ ဘေးလက်ကိုင်ဆွဲလျှင် အကျယ်/အမြင့် ချဲ့ကျုံ့၊ အပေါ်အဝိုင်းဆွဲလျှင် လှည့်မည် · Skew / Perspective ဖွင့်လျှင် ထောင့်ဆွဲ၍ စောင်း/ပုံသွင်းနိုင်သည် · <strong>Zoom</strong> — − / + ခလုတ်၊ လက်နှစ်ချောင်း ချဲ့/ကျုံ့ (နေရာလွတ်ပေါ်တွင်)၊ mouse wheel · <strong>ရွှေ့ကြည့်ရန်</strong> — ✋ ခလုတ်ဖွင့်ပြီး ဖိဆွဲပါ (သို့မဟုတ် Zoom ချဲ့ထားချိန် နေရာလွတ်ကို ဖိဆွဲပါ)၊ % ကို နှိပ်လျှင် အမြင် မူရင်းပြန်ဖြစ်မည် · <strong>အပြည့်ကြည့်ရန်</strong> နှိပ်လျှင် သိမ်းထုတ်မည့်ပုံအတိုင်း အပြည့်မြင်ရမည်</span>
         </p>
-        <span class="dims" id="dims">1080 × 1080 px</span>
-        <button type="button" class="preview-toggle" id="previewToggle" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
-          <span id="previewToggleText">ကြီးကြည့်ရန်</span>
-        </button>
       </div>
-      <div class="canvas-box" id="canvasBox">
-        <canvas id="cv" width="1080" height="1080" aria-label="ပြင်နေသော ပုံ အစမ်းမြင်ကွင်း"></canvas>
+      <div class="stage-toolbar" id="stageToolbar">
         <div class="history-bar" role="group" aria-label="Undo / Redo">
           <button type="button" id="undoBtn" disabled title="နောက်တစ်ဆင့် ပြန်သွားရန် (Ctrl+Z)" aria-label="Undo — နောက်တစ်ဆင့် ပြန်သွားရန်"><span class="arr" aria-hidden="true">↩</span>Undo</button>
           <button type="button" id="redoBtn" disabled title="ရှေ့တစ်ဆင့် ပြန်သွားရန် (Ctrl+Shift+Z)" aria-label="Redo — ရှေ့တစ်ဆင့် ပြန်သွားရန်">Redo<span class="arr" aria-hidden="true">↪</span></button>
         </div>
         <button type="button" class="snap-toggle" id="snapToggle" aria-pressed="true" title="ဆွဲရွှေ့ချိန် အလယ်/အစွန်းသို့ ကပ်ပေးရန်">Snap ကပ်</button>
-        <button type="button" class="zoom-reset" id="zoomReset" hidden>အမြင် မူရင်းပြန်ထား</button>
+        <div class="zoom-group" role="group" aria-label="အမြင် Zoom ချဲ့/ကျုံ့">
+          <button type="button" id="zoomOut" title="Zoom ကျုံ့ရန်" aria-label="Zoom ကျုံ့ရန်">−</button>
+          <button type="button" id="zoomFit" title="အမြင် မူရင်းပြန်ထားရန် (Fit)" aria-label="အမြင် မူရင်းပြန်ထားရန်"><span id="zoomPct">100%</span></button>
+          <button type="button" id="zoomIn" title="Zoom ချဲ့ရန်" aria-label="Zoom ချဲ့ရန်">+</button>
+        </div>
+        <button type="button" class="tool-btn" id="panToggle" aria-pressed="false" title="ဖိဆွဲ၍ အမြင် ရွှေ့ကြည့်ရန် (Pan)" aria-label="ရွှေ့ကြည့်ရန် Pan ဖွင့်/ပိတ်"><span aria-hidden="true">✋</span><span class="tool-label">ရွှေ့ကြည့်</span></button>
+        <button type="button" class="preview-toggle" id="previewToggle" aria-haspopup="dialog" title="သိမ်းထုတ်မည့်ပုံအတိုင်း အပြည့်ကြည့်ရန်">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+          <span class="pv-full">အပြည့်ကြည့်ရန် · Preview</span><span class="pv-short">အပြည့်ကြည့်</span>
+        </button>
+        <span class="dims" id="dims">1080 × 1080 px</span>
+      </div>
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="cv" width="1080" height="1080" aria-label="ပြင်နေသော ပုံ အစမ်းမြင်ကွင်း"></canvas>
       </div>
       <div class="crop-box" id="cropBox" hidden>
         <div class="crop-stage">
@@ -1805,6 +1953,7 @@
           စာသားထပ်ထည့်
         </button>
 
+        <div id="textControls">
         <label class="label" for="text"><span id="textLabel">အလွှာ ၁ စာသား</span> <span class="sub">— စာကြောင်းခွဲရန် Enter နှိပ်ပါ၊ စာရှည်လျှင် အရွယ် အလိုအလျောက် ကျုံ့ပေးသည်</span></label>
         <textarea id="text" rows="3" spellcheck="false">အလုပ်သမားအခွင့်အရေး</textarea>
 
@@ -2004,6 +2153,7 @@
         </div>
 
         <button type="button" class="btn-ghost" id="recenter">ရွေးထားသော စာသားကို အလယ်သို့ ပြန်ပို့ရန်</button>
+        </div>
       </section>
 
       <section class="card" aria-labelledby="hAdj">
@@ -2137,6 +2287,17 @@
   </div>
 </main>
 
+<!-- ============ Full preview (exactly as exported) ============ -->
+<div class="full-preview" id="fullPreview" hidden role="dialog" aria-modal="true" aria-labelledby="fpTitle">
+  <div class="full-preview-bar">
+    <span class="fp-title"><span id="fpTitle">အပြည့်ကြည့်ရန် · Preview</span><small id="fpDims"></small></span>
+    <button type="button" class="fp-close" id="previewClose">✕ ပြန်ပြင်ရန်</button>
+  </div>
+  <div class="full-preview-stage" id="fullPreviewStage">
+    <canvas id="previewCv" width="1080" height="1080" aria-label="သိမ်းထုတ်မည့်ပုံ အပြည့်အစမ်းမြင်ကွင်း"></canvas>
+  </div>
+</div>
+
 <!-- ============ Popup editor (tap a layer / logo / footer / background) ============ -->
 <div class="pop-backdrop" id="popBackdrop" hidden></div>
 <section class="pop-sheet" id="popSheet" hidden role="dialog" aria-modal="false" aria-labelledby="popTitle" tabindex="-1">
@@ -2221,6 +2382,7 @@
     <button type="button" class="ios-btn" id="iosOutline" aria-pressed="false" aria-label="စာလုံး အနားကွပ် (Outline)" title="အနားကွပ်"><span class="outline-sample">က</span></button>
     <button type="button" class="ios-btn" id="iosShadow" aria-pressed="false" aria-label="စာသား အရိပ် (Shadow)" title="အရိပ်"><span class="shadow-sample">က</span></button>
     <button type="button" class="ios-btn ios-edit-btn" id="iosEditBtn" aria-label="စာသား ရေးရန်">✎ ရေး</button>
+    <button type="button" class="ios-btn" id="iosDelete" aria-label="ဤစာသားအလွှာ ဖျက်ရန်" title="အလွှာ ဖျက်ရန်"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg></button>
     <button type="button" class="ios-btn" id="iosMore" aria-label="အကုန်ပြင်ရန် popup ဖွင့်ရန်" title="အကုန်ပြင်ရန်">···</button>
   </div>
   <div class="ios-row ios-size-row">
@@ -2425,7 +2587,38 @@
   function selectedLayer(){
     for (var i = 0; i < state.layers.length; i++)
       if (state.layers[i].id === state.selectedId) return state.layers[i];
-    return state.layers[0];
+    return state.layers.length ? state.layers[0] : null;
+  }
+  /* Delete any text layer, including the last one: zero text layers
+     is a valid design (photo / logos / footer keep working, and the
+     စာသားထပ်ထည့် button brings a new layer back). The document
+     click history hook commits the deletion, so Undo restores it. */
+  function deleteTextLayer(id){
+    var idx = -1;
+    state.layers.forEach(function(l, i){ if (l.id === id) idx = i; });
+    if (idx < 0) return false;
+    state.layers.splice(idx, 1);
+    if (typeof popupState !== "undefined" && popupState &&
+        popupState.kind === "text" && popupState.id === id &&
+        typeof closePopup === "function") closePopup();
+    if (state.layers.length){
+      var next = state.layers[Math.min(idx, state.layers.length - 1)];
+      selectLayer(next.id);
+      setStatus("စာသားအလွှာ ဖျက်ပြီးပါပြီ။ ကျန်အလွှာ " +
+        myNum(state.layers.length) + " ခု။ ↩ Undo ဖြင့် ပြန်ယူနိုင်သည်။", true);
+    } else {
+      state.selectedId = null;
+      state.focus = "none";
+      if (typeof hideIosBar === "function") hideIosBar();
+      renderLayerList();
+      syncLayerControls();
+      syncColorUI();
+      if (typeof syncAdvanceUI === "function") syncAdvanceUI();
+      draw();
+      setStatus("စာသားအလွှာ အားလုံး ဖျက်ပြီးပါပြီ — စာသား မရှိတော့ပါ။ " +
+        "“စာသားထပ်ထည့်” ဖြင့် အသစ်ထည့်နိုင်သည်။ ↩ Undo ဖြင့် ပြန်ယူနိုင်သည်။", true);
+    }
+    return true;
   }
   function layerIndex(layer){ return state.layers.indexOf(layer); }
   function myNum(n){
@@ -3438,7 +3631,7 @@
     if (opts.selection){
       drawGridOverlay(c, w, h);
       if (state.focus === "logo") drawLogoSelection(c, w);
-      else drawSelection(c, w);
+      else if (state.focus === "text") drawSelection(c, w);
       if (typeof activeGuides !== "undefined" && activeGuides.length){
         var gscale = w / 1080;
         c.save();
@@ -3980,6 +4173,7 @@
     var del = e.target.closest(".font-del");
     if (del){ deleteCustomFont(del.dataset.family); return; }
     var b = e.target.closest(".font-btn"); if (!b) return;
+    if (!selectedLayer()) return;
     selectedLayer().font = b.dataset.family;
     syncLayerControls();
     renderLayerList();
@@ -4138,8 +4332,10 @@
           if (l.id === targetLayerId) target = l;
         });
         if (!target) target = selectedLayer();
-        target.font = added[0].family;
-        if (state.selectedId !== target.id) state.selectedId = target.id;
+        if (target){
+          target.font = added[0].family;
+          if (state.selectedId !== target.id) state.selectedId = target.id;
+        }
         refreshAfterFontChange();
         fontsReady([added[0].family]).then(draw);
         commitHistory(); /* applying the new font is one undoable step */
@@ -4239,7 +4435,7 @@
   }
 
   $("customFontBtn").addEventListener("click", function(){
-    pendingCustomFontLayerId = selectedLayer().id;
+    pendingCustomFontLayerId = selectedLayer() ? selectedLayer().id : null;
     $("customFontFile").click();
   });
   $("customFontFile").addEventListener("change", function(){
@@ -4263,6 +4459,12 @@
 
   function renderLayerList(){
     layerList.innerHTML = "";
+    if (!state.layers.length){
+      var empty = document.createElement("p");
+      empty.className = "layer-empty";
+      empty.textContent = "စာသားအလွှာ မရှိသေးပါ — အောက်က “စာသားထပ်ထည့်” ခလုတ်ဖြင့် အသစ်ထည့်ပါ။ ပုံ၊ logo နှင့် အောက်ခြေကို စာသားမပါဘဲလည်း သိမ်းထုတ်နိုင်သည်။";
+      layerList.appendChild(empty);
+    }
     state.layers.forEach(function(layer, i){
       var row = document.createElement("div");
       row.className = "layer-row" + (layer.id === state.selectedId ? " selected" : "");
@@ -4309,7 +4511,6 @@
       del.dataset.act = "del";
       del.title = "အလွှာ ဖျက်ရန်";
       del.setAttribute("aria-label", "အလွှာ " + myNum(i+1) + " ဖျက်ရန်");
-      del.disabled = state.layers.length <= 1;
       del.innerHTML = ICON_TRASH;
 
       row.appendChild(main);
@@ -4328,6 +4529,16 @@
 
   function syncLayerControls(){
     var layer = selectedLayer();
+    var tc = $("textControls");
+    if (tc) tc.hidden = !layer;
+    if (!layer){
+      $("text").value = "";
+      $("textLabel").textContent = "စာသားအလွှာ မရှိသေးပါ";
+      if (typeof syncIosBar === "function") syncIosBar();
+      if (typeof syncCurveUI === "function") syncCurveUI();
+      if (typeof syncAdvanceUI === "function") syncAdvanceUI();
+      return;
+    }
     $("text").value = layer.text;
     $("textLabel").textContent = "အလွှာ " + myNum(layerIndex(layer) + 1) + " စာသား";
     $("size").value = layer.size;
@@ -4399,14 +4610,7 @@
       selectLayer(copy.id);
       setStatus("အလွှာ " + myNum(idx+1) + " ကို ပွားယူပြီးပါပြီ။", true);
     } else if (btn.dataset.act === "del"){
-      if (state.layers.length <= 1){
-        setStatus("အနည်းဆုံး စာသားအလွှာ တစ်ခု ထားရမည်။");
-        return;
-      }
-      state.layers.splice(idx, 1);
-      var next = state.layers[Math.min(idx, state.layers.length - 1)];
-      selectLayer(next.id);
-      setStatus("အလွှာ ဖျက်ပြီးပါပြီ။ ကျန်အလွှာ " + myNum(state.layers.length) + " ခု။", true);
+      deleteTextLayer(id);
     }
   });
 
@@ -4634,7 +4838,7 @@
   function syncColorUI(){
     var layer = selectedLayer();
     /* the စာသားအရောင် box in the text section always mirrors the selected layer */
-    var textCur = layer.color.toLowerCase();
+    var textCur = layer ? layer.color.toLowerCase() : "#ffffff";
     Array.prototype.forEach.call(textPaletteBox.children, function(b){
       b.setAttribute("aria-pressed", b.dataset.color.toLowerCase() === textCur ? "true" : "false");
     });
@@ -4643,8 +4847,10 @@
       $("textHexInput").value = textCur.slice(1).toUpperCase();
     $("textColorDot").style.background = textCur;
     $("textColorValue").textContent = textCur.toUpperCase();
-    $("textColorNote").textContent = "ရွေးထားသော အလွှာ " + myNum(layerIndex(layer) + 1) +
-      " အတွက် — အလွှာတစ်ခုချင်း အရောင် သပ်သပ်ရွေးနိုင်သည်";
+    $("textColorNote").textContent = layer
+      ? "ရွေးထားသော အလွှာ " + myNum(layerIndex(layer) + 1) +
+        " အတွက် — အလွှာတစ်ခုချင်း အရောင် သပ်သပ်ရွေးနိုင်သည်"
+      : "စာသားအလွှာ မရှိသေးပါ — အသစ်ထည့်ပြီးမှ အရောင်ရွေးပါ";
     Array.prototype.forEach.call(gradBox.children, function(b){
       b.setAttribute("aria-pressed",
         Number(b.dataset.index) === state.gradient ? "true" : "false");
@@ -4661,7 +4867,7 @@
     $("bgColorValue").textContent = bgCur.toUpperCase();
     $("solidPreview").style.background = bgCur;
     /* outline colour (text panel) mirrors the selected layer */
-    var outCur = layer.outlineColor.toLowerCase();
+    var outCur = layer ? layer.outlineColor.toLowerCase() : "#04182f";
     Array.prototype.forEach.call(outlinePaletteBox.children, function(b){
       b.setAttribute("aria-pressed", b.dataset.color.toLowerCase() === outCur ? "true" : "false");
     });
@@ -4677,7 +4883,7 @@
 
   /* စာသားအရောင် box (text panel): edits the selected layer directly */
   function setTextColor(hex){
-    if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+    if (!/^#[0-9a-f]{6}$/i.test(hex) || !selectedLayer()) return;
     selectedLayer().color = hex.toLowerCase();
     renderLayerList();
     syncColorUI();
@@ -4697,7 +4903,7 @@
   $("textHexInput").addEventListener("blur", syncColorUI);
 
   function setOutlineColor(hex){
-    if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+    if (!/^#[0-9a-f]{6}$/i.test(hex) || !selectedLayer()) return;
     selectedLayer().outlineColor = hex.toLowerCase();
     syncColorUI();
     draw();
@@ -4731,6 +4937,7 @@
   function setBandColor(hex, turnOn){
     if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
     var layer = selectedLayer();
+    if (!layer) return;
     layer.bandColor = hex.toLowerCase();
     if (turnOn) ensureBandOn(layer);
     syncBandUI();
@@ -4809,6 +5016,7 @@
   }
   function setTfMode(mode, announce){
     var layer = selectedLayer();
+    if (!layer) return;
     layer.tfMode = mode;
     state.focus = "text";
     syncTfUI();
@@ -4817,6 +5025,7 @@
     if (announce) setStatus(TF_NOTES[mode], true);
   }
   function doResetTransform(){
+    if (!selectedLayer()) return;
     resetTransform(selectedLayer());
     syncTfUI();
     if (typeof syncIosBar === "function") syncIosBar();
@@ -4838,6 +5047,7 @@
    ["bandRadius", "bandRadius"]].forEach(function(pair){
     $(pair[0]).addEventListener("input", function(){
       var layer = selectedLayer();
+      if (!layer) return;
       ensureBandOn(layer);
       layer[pair[1]] = Number($(pair[0]).value);
       syncBandUI();
@@ -4851,6 +5061,7 @@
   [["tfScaleX", "scaleX", 100], ["tfScaleY", "scaleY", 100],
    ["tfSkewX", "skewX", 1], ["tfSkewY", "skewY", 1]].forEach(function(row){
     $(row[0]).addEventListener("input", function(){
+      if (!selectedLayer()) return;
       selectedLayer()[row[1]] = Number($(row[0]).value) / row[2];
       syncTfUI();
       draw();
@@ -5995,65 +6206,66 @@
 
   /* ---------------- layer controls ---------------- */
   $("text").addEventListener("input", function(){
-    selectedLayer().text = $("text").value;
+    (selectedLayer() || {}).text = $("text").value;
     renderLayerList();
     draw();
   });
   ["footer1","footer2"].forEach(function(id){ $(id).addEventListener("input", draw); });
   $("size").addEventListener("input", function(){
-    selectedLayer().size = Number($("size").value);
+    (selectedLayer() || {}).size = Number($("size").value);
     $("sizeVal").textContent = $("size").value;
     if (typeof syncIosBar === "function") syncIosBar();
     draw();
   });
   $("textOpacity").addEventListener("input", function(){
-    selectedLayer().opacity = Number($("textOpacity").value);
+    (selectedLayer() || {}).opacity = Number($("textOpacity").value);
     $("textOpacityVal").textContent = $("textOpacity").value + "%";
     if (typeof syncIosBar === "function") syncIosBar();
     draw();
   });
   $("textRotation").addEventListener("input", function(){
-    selectedLayer().rotation = Number($("textRotation").value);
+    (selectedLayer() || {}).rotation = Number($("textRotation").value);
     $("textRotationVal").textContent = $("textRotation").value + "°";
     draw();
   });
-  $("bold").addEventListener("change", function(){ selectedLayer().bold = $("bold").checked; draw(); });
+  $("bold").addEventListener("change", function(){ (selectedLayer() || {}).bold = $("bold").checked; draw(); });
   $("italic").addEventListener("change", function(){
-    selectedLayer().italic = $("italic").checked;
+    (selectedLayer() || {}).italic = $("italic").checked;
     renderLayerList();
     draw();
   });
   $("underline").addEventListener("change", function(){
-    selectedLayer().underline = $("underline").checked;
+    (selectedLayer() || {}).underline = $("underline").checked;
     renderLayerList();
     draw();
   });
-  $("shadow").addEventListener("change", function(){ selectedLayer().shadow = $("shadow").checked; draw(); });
+  $("shadow").addEventListener("change", function(){ (selectedLayer() || {}).shadow = $("shadow").checked; draw(); });
   $("letterSpacing").addEventListener("input", function(){
-    selectedLayer().letterSpacing = Number($("letterSpacing").value);
+    (selectedLayer() || {}).letterSpacing = Number($("letterSpacing").value);
     $("letterSpacingVal").textContent = $("letterSpacing").value + " px";
     draw();
   });
   $("lineHeight").addEventListener("input", function(){
-    selectedLayer().lineHeight = Number($("lineHeight").value) / 100;
+    (selectedLayer() || {}).lineHeight = Number($("lineHeight").value) / 100;
     $("lineHeightVal").textContent = $("lineHeight").value + "%";
     draw();
   });
   $("shadowStrength").addEventListener("input", function(){
     var layer = selectedLayer();
+    if (!layer) return;
     layer.shadowStrength = Number($("shadowStrength").value);
     if (!layer.shadow){ layer.shadow = true; $("shadow").checked = true; }
     $("shadowStrengthVal").textContent = $("shadowStrength").value + "%";
     draw();
   });
   $("band").addEventListener("change", function(){
-    selectedLayer().band = $("band").checked;
+    (selectedLayer() || {}).band = $("band").checked;
     syncBandUI();
     if (typeof syncIosBar === "function") syncIosBar();
     draw();
   });
   $("outline").addEventListener("change", function(){
-    selectedLayer().outline = $("outline").checked;
+    (selectedLayer() || {}).outline = $("outline").checked;
     syncColorUI();
     draw();
   });
@@ -6064,12 +6276,13 @@
   });
   $("alignChoices").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
-    selectedLayer().align = b.dataset.align;
+    (selectedLayer() || {}).align = b.dataset.align;
     syncLayerControls();
     draw();
   });
   $("recenter").addEventListener("click", function(){
     var layer = selectedLayer();
+    if (!layer) return;
     layer.cx = 0.5;
     layer.cy = ((state.sizeH - footerHeight(state.sizeW)) / 2) / state.sizeH;
     draw();
@@ -6086,9 +6299,45 @@
   var lastEmptyTap = null; /* for background double-tap */
   var snapOn = true;
   var activeGuides = [];
-  var previewZoom = 1;
+  /* view-only zoom/pan of the preview: a CSS transform on the canvas.
+     Export, layer positions (cx/cy) and hit-testing are unaffected —
+     canvasPoint() reads getBoundingClientRect(), which already
+     includes the transform, so dragging stays exact at any zoom. */
+  var previewZoom = 1, panX = 0, panY = 0, panMode = false;
   var pointers = new Map();
   var pinch = null;
+  function clampPan(){
+    if (previewZoom <= 1.001){ previewZoom = 1; panX = 0; panY = 0; return; }
+    var box = $("canvasBox");
+    var maxX = Math.max(0, (cv.offsetWidth * previewZoom - box.clientWidth) / 2) + 32;
+    var maxY = Math.max(0, (cv.offsetHeight * previewZoom - box.clientHeight) / 2) + 32;
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+  }
+  function applyView(){
+    clampPan();
+    cv.style.transform = previewZoom > 1.001
+      ? "translate(" + panX + "px," + panY + "px) scale(" + previewZoom + ")"
+      : "";
+    var pct = $("zoomPct");
+    if (pct) pct.textContent = Math.round(previewZoom * 100) + "%";
+  }
+  function viewCenter(){
+    var r = cv.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - panX, y: r.top + r.height / 2 - panY };
+  }
+  function setViewZoom(z, anchorX, anchorY){
+    z = Math.max(1, Math.min(4, z));
+    var c = viewCenter();
+    if (anchorX == null){ anchorX = c.x; anchorY = c.y; }
+    var ux = (anchorX - c.x - panX) / previewZoom;
+    var uy = (anchorY - c.y - panY) / previewZoom;
+    previewZoom = z;
+    panX = anchorX - c.x - z * ux;
+    panY = anchorY - c.y - z * uy;
+    applyView();
+  }
+  function resetView(){ previewZoom = 1; panX = 0; panY = 0; applyView(); }
   function canvasPoint(e){
     var r = cv.getBoundingClientRect();
     var scale = Math.min(r.width / cv.width, r.height / cv.height);
@@ -6212,6 +6461,14 @@
     pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
     if (pointers.size === 2){ startPinch(); e.preventDefault(); return; }
     if (pointers.size > 2) return;
+    if (panMode){
+      drag = { kind:"pan", moved:false, startX:e.clientX, startY:e.clientY,
+               lastX:e.clientX, lastY:e.clientY, startT:Date.now() };
+      cv.classList.add("dragging");
+      if (cv.setPointerCapture){ try { cv.setPointerCapture(e.pointerId); } catch(_){} }
+      e.preventDefault();
+      return;
+    }
     var p = canvasPoint(e);
     var handleHit = hitHandle(p);
     if (handleHit){
@@ -6271,6 +6528,7 @@
     }
     if (!hit){
       emptyTap = { x:p.x, y:p.y, startX:e.clientX, startY:e.clientY,
+                   lastX:e.clientX, lastY:e.clientY,
                    startT:Date.now(), moved:false };
       if (cv.setPointerCapture){ try { cv.setPointerCapture(e.pointerId); } catch(_){} }
       return;
@@ -6289,12 +6547,31 @@
     if (pointers.has(e.pointerId))
       pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
     if (pinch){ movePinch(); e.preventDefault(); return; }
+    if (drag && drag.kind === "pan"){
+      panX += e.clientX - drag.lastX;
+      panY += e.clientY - drag.lastY;
+      drag.lastX = e.clientX; drag.lastY = e.clientY;
+      if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 4)
+        drag.moved = true;
+      applyView();
+      e.preventDefault();
+      return;
+    }
     if (drag && (drag.kind === "resize-layer" || drag.kind === "rotate-layer" ||
                  drag.kind === "resize-logo" || drag.kind === "tf-corner" ||
                  drag.kind === "tf-side")){ handleDragMove(e); return; }
     if (emptyTap){
       if (Math.hypot(e.clientX - emptyTap.startX, e.clientY - emptyTap.startY) > 9)
         emptyTap.moved = true;
+      /* zoomed in: dragging empty area pans the view instead of
+         doing nothing; a still tap keeps its panel-switch meaning */
+      if (emptyTap.moved && previewZoom > 1.01){
+        panX += e.clientX - emptyTap.lastX;
+        panY += e.clientY - emptyTap.lastY;
+        applyView();
+        e.preventDefault();
+      }
+      emptyTap.lastX = e.clientX; emptyTap.lastY = e.clientY;
       return;
     }
     if (!drag) return;
@@ -6340,6 +6617,7 @@
     var d = drag;
     drag = null;
     activeGuides = [];
+    if (d.kind === "pan") return;
     if (d.kind === "resize-layer" || d.kind === "rotate-layer" ||
         d.kind === "resize-logo" || d.kind === "tf-corner" ||
         d.kind === "tf-side"){
@@ -6475,14 +6753,17 @@
     var pts = Array.from(pointers.values());
     var mid = { clientX:(pts[0].x + pts[1].x) / 2,
                 clientY:(pts[0].y + pts[1].y) / 2 };
-    var hit = hitAt(canvasPoint(mid));
+    var hit = (panMode || previewZoom > 1.01) ? null : hitAt(canvasPoint(mid));
     var dist = Math.max(1, pinchDist());
     if (hit){
       if (hit.kind === "logo") selectLogo(hit.obj.id);
       else selectLayer(hit.obj.id);
       pinch = { kind:hit.kind, obj:hit.obj, dist0:dist, size0:hit.obj.size };
     } else {
-      pinch = { kind:"zoom", dist0:dist, zoom0:previewZoom };
+      var c = viewCenter();
+      pinch = { kind:"zoom", dist0:dist, zoom0:previewZoom,
+                mid0:{ x:mid.clientX, y:mid.clientY },
+                pan0:{ x:panX, y:panY }, center:c };
     }
     draw();
   }
@@ -6500,16 +6781,107 @@
       syncLogoUI();
       draw();
     } else {
-      previewZoom = Math.max(1, Math.min(3, pinch.zoom0 * ratio));
-      cv.style.transform = previewZoom > 1.01 ? "scale(" + previewZoom + ")" : "";
-      $("zoomReset").hidden = previewZoom <= 1.01;
+      /* two-finger zoom + pan: the point under the starting
+         midpoint stays under the moving midpoint */
+      var pts = Array.from(pointers.values());
+      var midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+      previewZoom = Math.max(1, Math.min(4, pinch.zoom0 * ratio));
+      var ux = (pinch.mid0.x - pinch.center.x - pinch.pan0.x) / pinch.zoom0;
+      var uy = (pinch.mid0.y - pinch.center.y - pinch.pan0.y) / pinch.zoom0;
+      panX = midX - pinch.center.x - previewZoom * ux;
+      panY = midY - pinch.center.y - previewZoom * uy;
+      applyView();
     }
   }
-  $("zoomReset").addEventListener("click", function(){
-    previewZoom = 1;
-    cv.style.transform = "";
-    $("zoomReset").hidden = true;
+
+  /* zoom buttons / fit / pan toggle / wheel / double-click empty area */
+  $("zoomIn").addEventListener("click", function(){
+    setViewZoom(previewZoom * 1.3);
   });
+  $("zoomOut").addEventListener("click", function(){
+    setViewZoom(previewZoom / 1.3);
+  });
+  $("zoomFit").addEventListener("click", function(){
+    resetView();
+    setStatus("အမြင် မူရင်းအတိုင်း ပြန်ထားပြီးပါပြီ။", true);
+  });
+  $("panToggle").addEventListener("click", function(){
+    panMode = !panMode;
+    $("panToggle").setAttribute("aria-pressed", panMode ? "true" : "false");
+    document.body.classList.toggle("pan-mode", panMode);
+    setStatus(panMode
+      ? "ရွှေ့ကြည့်ရန် ဖွင့်ထားသည် — ပုံကို ဖိဆွဲ၍ အမြင် ရွှေ့ပါ။ စာသား/logo ရွှေ့ချင်လျှင် ဤခလုတ်ကို ပြန်ပိတ်ပါ။"
+      : "ရွှေ့ကြည့်ရန် ပိတ်ထားသည် — စာသား/logo ကို ဖိဆွဲ၍ ရွှေ့နိုင်သည်။", true);
+  });
+  cv.addEventListener("wheel", function(e){
+    if (cropEdit) return;
+    e.preventDefault();
+    var factor = Math.exp(-e.deltaY * 0.0016);
+    setViewZoom(previewZoom * factor, e.clientX, e.clientY);
+  }, { passive:false });
+  cv.addEventListener("dblclick", function(e){
+    if (cropEdit || panMode) return;
+    if (hitAt(canvasPoint(e))) return; /* double-tap on text = type */
+    if (previewZoom > 1.01) resetView();
+    else setViewZoom(2.5, e.clientX, e.clientY);
+  });
+  window.addEventListener("resize", applyView);
+  applyView();
+
+  /* ================= Full preview =================
+     Renders the scene exactly as export does (selection off, full
+     resolution) into a fullscreen overlay whose close bar sits
+     outside the image. Editing state is untouched. */
+  var previewOpen = false;
+  function renderFullPreview(){
+    var pcv = $("previewCv");
+    var ex = exportDims();
+    if (pcv.width !== ex.w || pcv.height !== ex.h){
+      pcv.width = ex.w; pcv.height = ex.h;
+    }
+    var wasOriginal = showOriginal;
+    showOriginal = false; /* export always carries the adjustments */
+    drawScene(pcv.getContext("2d"), ex.w, ex.h,
+      { selection:false, record:false, fullRes:true,
+        noBg: !!state.adv.transparentPng });
+    showOriginal = wasOriginal;
+    $("fullPreviewStage").classList.toggle("transparent",
+      state.bgMode === "none" || !!state.adv.transparentPng);
+    $("fpDims").textContent = ex.w + " × " + ex.h + " px" +
+      (state.bgMode === "none" ? " · နောက်ခံ အလင်းဖောက် (PNG)" : "");
+  }
+  function openFullPreview(){
+    if (cropEdit || previewOpen) return;
+    previewOpen = true;
+    renderFullPreview();
+    $("fullPreview").hidden = false;
+    document.body.classList.add("preview-open");
+    var families = state.layers.map(function(l){ return l.font; });
+    Promise.all([fontsReady(families), logosReady()]).then(function(){
+      if (previewOpen) renderFullPreview();
+    });
+    try { $("previewClose").focus({ preventScroll:true }); } catch(_){}
+  }
+  function closeFullPreview(){
+    if (!previewOpen) return;
+    previewOpen = false;
+    $("fullPreview").hidden = true;
+    document.body.classList.remove("preview-open");
+    draw(); /* selection handles back exactly as before */
+    try { $("previewToggle").focus({ preventScroll:true }); } catch(_){}
+  }
+  $("previewToggle").addEventListener("click", openFullPreview);
+  $("previewClose").addEventListener("click", closeFullPreview);
+  $("fullPreviewStage").addEventListener("click", function(e){
+    if (e.target === $("fullPreviewStage")) closeFullPreview();
+  });
+  document.addEventListener("keydown", function(e){
+    if (previewOpen && e.key === "Escape"){
+      e.preventDefault();
+      e.stopPropagation();
+      closeFullPreview();
+    }
+  }, true);
 
   /* ---------------- export ---------------- */
   function stamp(){
@@ -6568,12 +6940,11 @@
   (function(){
     var stage = document.querySelector(".stage");
     var brand = document.querySelector(".brand");
-    var stageTop = document.querySelector(".stage-top");
     var layout = document.querySelector(".layout");
     var controls = $("controls");
     var exportBar = document.querySelector(".export");
     var tabsNav = $("mobileTabs");
-    var dims = $("dims"), toggle = $("previewToggle"), hintBtn = $("hintBtn");
+    var dims = $("dims"), hintBtn = $("hintBtn");
     var saveSheet = $("saveSheet"), saveBackdrop = $("saveBackdrop");
     var tabs = Array.prototype.slice.call(tabsNav.querySelectorAll("button"));
     var sections = Array.prototype.slice.call(
@@ -6587,16 +6958,12 @@
     function applyLayoutMode(){
       if (phone.matches){
         brand.insertBefore(dims, hintBtn);
-        brand.appendChild(toggle);
         exportBar.insertBefore(tabsNav, exportBar.firstChild);
         $("snapToggle").textContent = "Snap";
       } else {
-        stageTop.appendChild(dims);
-        stageTop.appendChild(toggle);
+        $("stageToolbar").appendChild(dims);
         layout.insertBefore(tabsNav, controls);
         $("snapToggle").textContent = "Snap ကပ်";
-        document.body.classList.remove("hint-open");
-        hintBtn.setAttribute("aria-expanded", "false");
         closeSaveSheet();
       }
       draw();
@@ -6627,13 +6994,8 @@
       t.addEventListener("click", function(){ selectTab(i); });
     });
 
-    toggle.addEventListener("click", function(){
-      var expanded = stage.classList.toggle("expanded");
-      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-      $("previewToggleText").textContent = expanded ? "သေးကြည့်ရန်" : "ကြီးကြည့်ရန်";
-    });
-
-    /* usage hint behind the (?) button */
+    /* usage guide behind the (?) button on phone AND desktop:
+       hidden by default, never permanently on screen */
     hintBtn.addEventListener("click", function(e){
       e.stopPropagation();
       var open = document.body.classList.toggle("hint-open");
@@ -6863,9 +7225,10 @@
     });
     state.selectedId = s.selectedId;
     if (!state.layers.some(function(l){ return l.id === state.selectedId; }))
-      state.selectedId = state.layers[0].id;
+      state.selectedId = state.layers.length ? state.layers[0].id : null;
     state.target = s.target;
     state.focus = s.focus;
+    if (!state.layers.length && state.focus === "text") state.focus = "none";
     s.logos.forEach(function(sl){
       state.logos.forEach(function(logo){
         if (logo.id !== sl.id) return;
@@ -7447,16 +7810,7 @@
       setStatus("အလွှာ ပွားယူပြီးပါပြီ — အသစ်ကို ပြင်နေသည်။", true);
     }));
     actions.appendChild(pActionBtn("remove-btn", ICON_TRASH, "ဖျက်ရန်", function(){
-      if (state.layers.length <= 1){
-        setStatus("အနည်းဆုံး စာသားအလွှာ တစ်ခု ထားရမည်။");
-        return;
-      }
-      var idx = layerIndex(layer);
-      state.layers.splice(idx, 1);
-      var next = state.layers[Math.min(idx, state.layers.length - 1)];
-      closePopup();
-      selectLayer(next.id);
-      setStatus("အလွှာ ဖျက်ပြီးပါပြီ။ ↩ Undo ဖြင့် ပြန်ယူနိုင်သည်။", true);
+      deleteTextLayer(layer.id);
     }));
     popBody.appendChild(actions);
 
@@ -7826,6 +8180,7 @@
         b.appendChild(sample);
         b.appendChild(fname);
         b.addEventListener("click", function(){
+          if (!selectedLayer()) return;
           selectedLayer().font = f.family;
           syncLayerControls();
           renderLayerList();
@@ -7879,6 +8234,7 @@
      ["iosBandRadius", "bandRadius"]].forEach(function(pair){
       $(pair[0]).addEventListener("input", function(){
         var layer = selectedLayer();
+        if (!layer) return;
         ensureBandOn(layer);
         layer[pair[1]] = Number($(pair[0]).value);
         syncBandUI();
@@ -7889,23 +8245,33 @@
       setBandColor($("iosBandCustom").value, true);
     });
     $("iosSkewBtn").addEventListener("click", function(){
-      setTfMode(tfModeOf(selectedLayer()) === "skew" ? "normal" : "skew", true);
+      if (selectedLayer())
+        setTfMode(tfModeOf(selectedLayer()) === "skew" ? "normal" : "skew", true);
     });
     $("iosWarpBtn").addEventListener("click", function(){
-      setTfMode(tfModeOf(selectedLayer()) === "warp" ? "normal" : "warp", true);
+      if (selectedLayer())
+        setTfMode(tfModeOf(selectedLayer()) === "warp" ? "normal" : "warp", true);
     });
     $("iosTfReset").addEventListener("click", doResetTransform);
     $("iosClose").addEventListener("click", hideIosBar);
     $("iosMore").addEventListener("click", function(){
-      openPopup("text", selectedLayer().id);
+      if (selectedLayer()) openPopup("text", selectedLayer().id);
+    });
+    $("iosDelete").addEventListener("click", function(){
+      var layer = selectedLayer();
+      if (!layer) return;
+      if (iosEditingId !== null) endInlineEdit(false);
+      deleteTextLayer(layer.id);
+      if (state.layers.length) showIosBar();
     });
     $("iosEditBtn").addEventListener("click", function(){
-      startInlineEdit(selectedLayer());
+      if (selectedLayer()) startInlineEdit(selectedLayer());
     });
 
     function styleToggle(key, panelId, after){
       return function(){
         var layer = selectedLayer();
+        if (!layer) return;
         layer[key] = !layer[key];
         if (panelId) $(panelId).checked = layer[key];
         if (after) after(layer);
@@ -7923,12 +8289,14 @@
     $("iosShadow").addEventListener("click", styleToggle("shadow", "shadow"));
     $("iosAlign").addEventListener("click", function(){
       var layer = selectedLayer();
+      if (!layer) return;
       layer.align = layer.align === "left" ? "center"
         : layer.align === "center" ? "right" : "left";
       syncLayerControls();
       draw();
     });
     $("iosSize").addEventListener("input", function(){
+      if (!selectedLayer()) return;
       selectedLayer().size = Number($("iosSize").value);
       $("size").value = $("iosSize").value;
       $("sizeVal").textContent = $("iosSize").value;
@@ -7936,6 +8304,7 @@
       draw();
     });
     $("iosOpacity").addEventListener("input", function(){
+      if (!selectedLayer()) return;
       selectedLayer().opacity = Number($("iosOpacity").value);
       $("textOpacity").value = $("iosOpacity").value;
       $("textOpacityVal").textContent = $("iosOpacity").value + "%";
@@ -7955,6 +8324,7 @@
     });
     $("iosText").addEventListener("input", function(){
       var layer = selectedLayer();
+      if (!layer) return;
       layer.text = $("iosText").value;
       $("text").value = layer.text;
       renderLayerList();
@@ -8002,6 +8372,7 @@
   window.addEventListener("resize", updateKeyboardInset);
   function startInlineEdit(layer){
     if (!layer) layer = selectedLayer();
+    if (!layer) return;
     if (layer.id !== state.selectedId || state.focus !== "text")
       selectLayer(layer.id);
     iosBarOn = true;
@@ -8252,7 +8623,7 @@
     if (!raw) return false;
     var parsed = null;
     try { parsed = JSON.parse(raw); } catch(e){}
-    if (!parsed || !Array.isArray(parsed.layers) || !parsed.layers.length)
+    if (!parsed || !Array.isArray(parsed.layers))
       return false;
     var snap = defaultSnapshot();
     for (var k in parsed) snap[k] = parsed[k];
@@ -8475,6 +8846,7 @@
   /* ---- curved text controls (normal panel + Advance share state) ---- */
   function setCurveMode(mode){
     var l = selectedLayer();
+    if (!l) return;
     l.curveMode = mode;
     if (mode === "circle" && (l.curveAmount || 0) < 70) l.curveAmount = 100;
     if ((mode === "up" || mode === "down") && (l.curveAmount || 0) > 92)
@@ -8500,6 +8872,7 @@
     setCurveMode(b.dataset.curve);
   });
   $("curveAmount").addEventListener("input", function(){
+    if (!selectedLayer()) return;
     selectedLayer().curveAmount = Number($("curveAmount").value);
     $("curveAmountVal").textContent = $("curveAmount").value;
     scheduleDraw();
@@ -8510,6 +8883,10 @@
   function renderAdvLayers(){
     var box = $("advLayerList"); if (!box) return;
     box.innerHTML = "";
+    if (!state.layers.length){
+      box.appendChild(aEl("p", "adv-layer-empty",
+        "စာသားအလွှာ မရှိသေးပါ — စာသား panel တွင် “စာသားထပ်ထည့်” ဖြင့် အသစ်ထည့်ပါ။"));
+    }
     /* top layer first, like photo editors */
     state.layers.slice().reverse().forEach(function(layer){
       var i = state.layers.indexOf(layer);
@@ -8567,6 +8944,10 @@
         selectLayer(copy.id);
       });
       dup.innerHTML = ICON_COPY;
+      var del = ico("", "အလွှာ ဖျက်ရန်", null, false, function(){
+        deleteTextLayer(layer.id);
+      });
+      del.innerHTML = ICON_TRASH;
       box.appendChild(row);
     });
   }
@@ -8617,7 +8998,10 @@
       advSyncers.push(function(){ n.hidden = !!state.photo; });
       return n;
     }
-    var L = function(){ return selectedLayer(); };
+    /* with zero text layers the Advance text controls edit a dummy
+       that is never drawn or exported, instead of crashing */
+    var advDummyLayer = makeLayer({ text:"" });
+    var L = function(){ return selectedLayer() || advDummyLayer; };
 
     /* ---------- Layer ---------- */
     var g = panes.layers;
