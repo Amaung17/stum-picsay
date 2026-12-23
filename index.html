@@ -179,6 +179,11 @@
   .seg button[aria-pressed="true"]{background:var(--panel);color:var(--blue);box-shadow:0 2px 8px rgba(7,47,99,.14),inset 0 0 0 1px var(--line)}
   @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#bcd7f7}}
   .seg.small button{min-height:46px;font-size:.9rem;padding:8px 4px}
+  .seg.curve-modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.35;min-height:58px}
+  .seg.curve-modes svg{width:36px;height:21px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .ios-curve-row{gap:9px;padding:0 4px}
+  .ios-curve-lab{font-weight:700;color:var(--muted);font-size:.85rem;flex:0 0 auto;line-height:1.4}
+  .ios-curve-row input[type="range"]{height:44px}
 
   /* choice cards */
   .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -1694,7 +1699,7 @@
       <div class="stage-top" id="stageGuide">
         <p class="hint">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
-          <span>စာသားကို <strong>ထိလျှင် စာသား panel + အမြန်ပြင် bar</strong> တန်းရောက်မည် · <strong>ထပ်ထိလျှင် စာရေးရန်</strong> · <strong>ပုံကို ထိလျှင် ပုံပြင်ရန် panel</strong> · logo ထိလျှင် Logo panel · အောက်ခြေထိလျှင် အောက်ခြေ panel · ဖိဆွဲလျှင် ရွှေ့မည် (panel မပြောင်းပါ) · ထောင့်လက်ကိုင်ဆွဲလျှင် အရွယ်၊ ဘေးလက်ကိုင်ဆွဲလျှင် အကျယ်/အမြင့် ချဲ့ကျုံ့၊ အပေါ်အဝိုင်းဆွဲလျှင် လှည့်မည် · Skew / Warp / Perspective ဖွင့်လျှင် ထောင့်ဆွဲ၍ စောင်း/ပုံသွင်းနိုင်သည် (အကွေးစာသားနှင့်လည်း ပေါင်းသုံးနိုင်သည်) · <strong>Zoom</strong> — − / + ခလုတ်၊ လက်နှစ်ချောင်း ချဲ့/ကျုံ့ (နေရာလွတ်ပေါ်တွင်)၊ mouse wheel · <strong>ရွှေ့ကြည့်ရန်</strong> — ✋ ခလုတ်ဖွင့်ပြီး ဖိဆွဲပါ (သို့မဟုတ် Zoom ချဲ့ထားချိန် နေရာလွတ်ကို ဖိဆွဲပါ)၊ % ကို နှိပ်လျှင် အမြင် မူရင်းပြန်ဖြစ်မည် · <strong>အပြည့်ကြည့်ရန်</strong> နှိပ်လျှင် သိမ်းထုတ်မည့်ပုံအတိုင်း အပြည့်မြင်ရမည်</span>
+          <span>စာသားကို <strong>ထိလျှင် စာသား panel + အမြန်ပြင် bar</strong> တန်းရောက်မည် · <strong>ထပ်ထိလျှင် စာရေးရန်</strong> · <strong>ပုံကို ထိလျှင် ပုံပြင်ရန် panel</strong> · logo ထိလျှင် Logo panel · အောက်ခြေထိလျှင် အောက်ခြေ panel · ဖိဆွဲလျှင် ရွှေ့မည် (panel မပြောင်းပါ) · ထောင့်လက်ကိုင်ဆွဲလျှင် အရွယ်၊ ဘေးလက်ကိုင်ဆွဲလျှင် အကျယ်/အမြင့် ချဲ့ကျုံ့၊ အပေါ်အဝိုင်းဆွဲလျှင် လှည့်မည် · စာတန်းကွေး / Curve ဖြင့် စာတန်းကို ကော့/ကွေး/လှိုင်း/အဝိုင်းပတ် လုပ်နိုင်ပြီး Warp ဖွင့်လျှင် ထောင့်ဆွဲ၍ ပုံသွင်းနိုင်သည် (နှစ်ခုပေါင်းသုံးနိုင်သည်) · <strong>Zoom</strong> — − / + ခလုတ်၊ လက်နှစ်ချောင်း ချဲ့/ကျုံ့ (နေရာလွတ်ပေါ်တွင်)၊ mouse wheel · <strong>ရွှေ့ကြည့်ရန်</strong> — ✋ ခလုတ်ဖွင့်ပြီး ဖိဆွဲပါ (သို့မဟုတ် Zoom ချဲ့ထားချိန် နေရာလွတ်ကို ဖိဆွဲပါ)၊ % ကို နှိပ်လျှင် အမြင် မူရင်းပြန်ဖြစ်မည် · <strong>အပြည့်ကြည့်ရန်</strong> နှိပ်လျှင် သိမ်းထုတ်မည့်ပုံအတိုင်း အပြည့်မြင်ရမည်</span>
         </p>
       </div>
       <div class="stage-toolbar" id="stageToolbar">
@@ -2024,12 +2029,13 @@
         </div>
 
         <div class="band-box" id="curveBox">
-          <span class="label">စာတန်း အကွေး / အဝိုင်း <span class="sub">(Curved Text) — ရွေးထားသော အလွှာအတွက်၊ မြန်မာစာလုံးဆက် မပျက်အောင် စာတန်းတစ်ခုလုံးကို ကွေးပေးသည်</span></span>
-          <div class="seg small" id="curveModes" role="group" aria-label="စာတန်း အကွေးပုံစံ">
-            <button type="button" data-curve="none" aria-pressed="true">အဖြောင့်</button>
-            <button type="button" data-curve="up" aria-pressed="false">အပေါ်ကွေး ∩</button>
-            <button type="button" data-curve="down" aria-pressed="false">အောက်ကွေး ∪</button>
-            <button type="button" data-curve="circle" aria-pressed="false">အဝိုင်းပတ် ○</button>
+          <span class="label">စာတန်းကွေး / Curve <span class="sub">— စာတန်းကို ကော့ရန်၊ ကွေးရန်၊ လှိုင်းလုပ်ရန်၊ စက်ဝိုင်းပတ်ရန်။ ရွေးထားသော အလွှာအတွက်၊ မြန်မာစာလုံးဆက် မပျက်အောင် စာတန်းတစ်ခုလုံးကို ကွေးပေးသည်</span></span>
+          <div class="seg small curve-modes" id="curveModes" role="group" aria-label="စာတန်းကွေး ပုံစံ ရွေးရန်">
+            <button type="button" data-curve="none" aria-pressed="true"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M3 11h30"/></svg><span>အဖြောင့်</span></button>
+            <button type="button" data-curve="up" aria-pressed="false"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M3 19Q18 1 33 19"/></svg><span>အပေါ်ကော့</span></button>
+            <button type="button" data-curve="down" aria-pressed="false"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M3 3Q18 21 33 3"/></svg><span>အောက်ကွေး</span></button>
+            <button type="button" data-curve="wave" aria-pressed="false"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M2 11Q9.5 2 18 11T34 11"/></svg><span>လှိုင်း</span></button>
+            <button type="button" data-curve="circle" aria-pressed="false"><svg viewBox="0 0 36 22" aria-hidden="true"><circle cx="18" cy="11" r="8.5"/></svg><span>အဝိုင်းပတ်</span></button>
           </div>
           <div id="curveAmountRow" hidden>
             <label class="label slider-label" for="curveAmount">အကွေးပမာဏ <span class="sub" id="curveAmountSub">— ဆွဲလေ ကွေးလေ</span></label>
@@ -2038,7 +2044,14 @@
               <span class="slider-val" id="curveAmountVal">55</span>
             </div>
           </div>
-          <p class="tf-note">အဝိုင်းပတ် ဆိုလျှင် စာတန်းအလယ်က စက်ဝိုင်းအလယ် ဖြစ်မည် — ပမာဏ ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်။ Logo ကို အလယ်ထားပြီး အဝိုင်းစာ ပတ်လို့ကောင်းသည်။ Warp / Perspective နှင့်လည်း ပေါင်းသုံးနိုင်သည် — အကွေးစာသားကို ထောင့်ဆွဲ၍ ထပ်ပုံသွင်းနိုင်သည်။</p>
+          <div id="curveRadiusRow" hidden>
+            <label class="label slider-label" for="curveRadius">စက်ဝိုင်း အချင်းဝက် <span class="sub">(Radius) — ကြီးလေ စက်ဝိုင်းကြီးလေ၊ စာတန်း ပတ်မိတာ နည်းလေ</span></label>
+            <div class="slider-row">
+              <input type="range" id="curveRadius" min="40" max="300" step="5" value="100" />
+              <span class="slider-val" id="curveRadiusVal">100%</span>
+            </div>
+          </div>
+          <p class="tf-note">အဝိုင်းပတ် ဆိုလျှင် စာတန်းအလယ်က စက်ဝိုင်းအလယ် ဖြစ်မည် — ပမာဏ ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်။ Logo ကို အလယ်ထားပြီး အဝိုင်းစာ ပတ်လို့ကောင်းသည်။ ထောင့်ဆွဲပုံသွင်းတဲ့ Warp နဲ့ မတူပါ — Warp က အောက်က သီးခြား tool ဖြစ်ပြီး နှစ်ခုပေါင်းသုံးလို့လည်း ရသည်။</p>
         </div>
 
         <span class="label">စာညှိပုံ</span>
@@ -2133,11 +2146,10 @@
         </div>
 
         <div class="band-box" id="tfBox">
-          <span class="label">ပုံသွင်းရန် · Warp / Perspective <span class="sub">(Transform) — ပုံပေါ်က ထောင့်လက်ကိုင်များကို လက်ဖြင့် ဆွဲပါ၊ အကွေးစာသားနှင့်လည်း ပေါင်းသုံးနိုင်သည်</span></span>
-          <div class="seg small" id="tfMode" role="group" aria-label="Transform ပုံစံ ရွေးရန်">
+          <span class="label">Warp · ထောင့်ဆွဲပုံသွင်း <span class="sub">(Corner Warp) — ထောင့်လက်ကိုင် တစ်ခုချင်းကို လွတ်လပ်စွာ ဆွဲပါ၊ စောင်းတာရော perspective ပါ ဒီတစ်ခုတည်းနဲ့ ရသည်။ စာတန်းကွေးတာက အပေါ်က “စာတန်းကွေး / Curve” သီးခြားဖြစ်သည်</span></span>
+          <div class="seg small" id="tfMode" role="group" aria-label="Warp ပုံစံ ရွေးရန်">
             <button type="button" data-tf="normal" aria-pressed="true">ပုံမှန်</button>
-            <button type="button" data-tf="skew" aria-pressed="false">စောင်း Skew</button>
-            <button type="button" data-tf="warp" aria-pressed="false">Warp / Perspective</button>
+            <button type="button" data-tf="warp" aria-pressed="false">Warp — ထောင့်ဆွဲရန်</button>
           </div>
           <p class="tf-note" id="tfNote"></p>
           <label class="label slider-label" for="tfScaleX">အကျယ် ချဲ့ကျုံ့ <span class="sub">(Scale X) — ဘေးလက်ကိုင်လည်း ဆွဲနိုင်သည်</span></label>
@@ -2150,17 +2162,7 @@
             <input type="range" id="tfScaleY" min="10" max="1000" step="5" value="100" />
             <span class="slider-val" id="tfScaleYVal">100%</span>
           </div>
-          <label class="label slider-label" for="tfSkewX">ဘေးစောင်း <span class="sub">(Skew X)</span></label>
-          <div class="slider-row">
-            <input type="range" id="tfSkewX" min="-60" max="60" step="1" value="0" />
-            <span class="slider-val" id="tfSkewXVal">0°</span>
-          </div>
-          <label class="label slider-label" for="tfSkewY">အထက်အောက် စောင်း <span class="sub">(Skew Y)</span></label>
-          <div class="slider-row">
-            <input type="range" id="tfSkewY" min="-60" max="60" step="1" value="0" />
-            <span class="slider-val" id="tfSkewYVal">0°</span>
-          </div>
-          <button type="button" class="btn-ghost" id="tfReset">Transform မူရင်းပြန်ထား (အရွယ် · စောင်း · Warp / Perspective အကုန် ရှင်းမည်)</button>
+          <button type="button" class="btn-ghost" id="tfReset">Warp မူရင်းပြန်ထား (အရွယ် · Warp အကုန် ရှင်းမည်)</button>
         </div>
 
         <span class="label">အနားကွပ် အရောင် <span class="sub">— “စာလုံး အနားကွပ်” ဖွင့်ထားမှ ပေါ်မည်</span></span>
@@ -2420,8 +2422,18 @@
     <button type="button" class="ios-btn" id="iosBandBtn" aria-expanded="false" aria-pressed="false" aria-label="စာနောက်ခံ အရောင်နှင့် ပွင့်လင်းမှု ပြင်ရန်" title="စာနောက်ခံ"><span class="ios-band-dot" id="iosBandDot" aria-hidden="true"></span>နောက်ခံ</button>
     <input type="range" id="iosBandOpacity" min="0" max="100" step="1" value="66" aria-label="စာနောက်ခံ ထင်ရှားမှု (Transparency / Opacity)" />
     <span class="ios-size-val" id="iosBandOpacityVal">66%</span>
-    <button type="button" class="ios-btn ios-mode-btn" id="iosSkewBtn" aria-pressed="false" aria-label="စောင်း Skew ပုံစံ ဖွင့်/ပိတ်" title="ထောင့်ဆွဲ၍ စောင်းရန်">Skew</button>
-    <button type="button" class="ios-btn ios-mode-btn" id="iosWarpBtn" aria-pressed="false" aria-label="Warp / Perspective ပုံစံ ဖွင့်/ပိတ်" title="Warp / Perspective — ထောင့်တစ်ခုချင်း ဆွဲ၍ ပုံသွင်းရန်">Warp</button>
+    <button type="button" class="ios-btn ios-mode-btn" id="iosCurveBtn" aria-pressed="false" aria-label="စာတန်းကွေး ပုံစံ ပြောင်းရန် — အဖြောင့်၊ အပေါ်ကော့၊ အောက်ကွေး၊ လှိုင်း၊ အဝိုင်းပတ်" title="စာတန်းကွေး / Curve — နှိပ်တိုင်း ပုံစံပြောင်းမည်"><span id="iosCurveLabel">ကွေး</span></button>
+    <button type="button" class="ios-btn ios-mode-btn" id="iosWarpBtn" aria-pressed="false" aria-label="Warp ထောင့်ဆွဲပုံသွင်း ဖွင့်/ပိတ်" title="Warp — ထောင့်တစ်ခုချင်း ဆွဲ၍ ပုံသွင်းရန်">Warp</button>
+  </div>
+  <div class="ios-row ios-curve-row" id="iosCurveRow" hidden>
+    <span class="ios-curve-lab">ကွေးပမာဏ</span>
+    <input type="range" id="iosCurveAmount" min="5" max="100" step="1" value="55" aria-label="စာတန်းကွေး ပမာဏ" />
+    <span class="ios-size-val" id="iosCurveAmountVal">55</span>
+  </div>
+  <div class="ios-row ios-curve-row" id="iosCurveRadiusRow" hidden>
+    <span class="ios-curve-lab">အချင်းဝက်</span>
+    <input type="range" id="iosCurveRadius" min="40" max="300" step="5" value="100" aria-label="စက်ဝိုင်း အချင်းဝက် (Radius)" />
+    <span class="ios-size-val" id="iosCurveRadiusVal">100%</span>
   </div>
 </div>
 
@@ -2677,7 +2689,7 @@
       scaleX: 1, scaleY: 1, skewX: 0, skewY: 0, warp: null, tfMode: "normal",
       rotation: 0, opacity: 100, manualSize: false,
       name: "", hidden: false, locked: false,
-      curveMode: "none", curveAmount: 55,
+      curveMode: "none", curveAmount: 55, curveRadius: 100,
       shadowColor: "#041832", shadowDist: null, shadowBlurPx: null,
       outlineWidth: 14,
       cx: 0.5, cy: 0.5, _box: null
@@ -2809,14 +2821,18 @@
   function scaleYOf(l){ return Math.max(0.1, Math.min(10, l.scaleY || 1)); }
   function skewXOf(l){ return Math.max(-60, Math.min(60, l.skewX || 0)); }
   function skewYOf(l){ return Math.max(-60, Math.min(60, l.skewY || 0)); }
-  function tfModeOf(l){ return l.tfMode === "skew" || l.tfMode === "warp" ? l.tfMode : "normal"; }
+  /* One corner-drag tool only: Warp. A legacy draft saved in the old
+     separate Skew mode opens in Warp mode; its skew values are baked
+     into the warp corners on first draw (bakeSkewIntoWarp), so the
+     design renders exactly as saved. */
+  function tfModeOf(l){ return l.tfMode === "warp" || l.tfMode === "skew" ? "warp" : "normal"; }
   function normalizeWarp(w){
     if (!w || typeof w !== "object") return null;
     var out = {}, any = false;
     ["tl","tr","br","bl"].forEach(function(k){
       var v = w[k] || {};
-      var x = Math.max(-1.2, Math.min(1.2, Number(v.x) || 0));
-      var y = Math.max(-1.2, Math.min(1.2, Number(v.y) || 0));
+      var x = Math.max(-10, Math.min(10, Number(v.x) || 0));
+      var y = Math.max(-10, Math.min(10, Number(v.y) || 0));
       out[k] = { x:x, y:y };
       if (Math.abs(x) > 0.001 || Math.abs(y) > 0.001) any = true;
     });
@@ -2830,6 +2846,39 @@
     return out;
   }
   function warpActive(l){ return !!normalizeWarp(l.warp); }
+  /* Convert a legacy skew into equivalent Warp corner offsets, once,
+     using the layer's current box (the conversion is aspect-aware, so
+     it needs a real layout). Corner-for-corner the mapped quad is
+     identical to the old skewed quad, curved text included: the
+     reference box is the curved box when a curve is on, while warp
+     offsets stay in straight-box units as everywhere else. */
+  function bakeSkewIntoWarp(layer, L){
+    var kx = skewXOf(layer), ky = skewYOf(layer);
+    if (!kx && !ky) return;
+    var tx = Math.tan(kx * Math.PI / 180), ty = Math.tan(ky * Math.PI / 180);
+    var ref = (typeof curveActive === "function" && curveActive(layer))
+      ? curveLocalBox(layer, L) : L.box;
+    var cx = L.box.x + L.box.w/2, cy = L.box.y + L.box.h/2;
+    var old = normalizeWarp(layer.warp) ||
+      { tl:{x:0,y:0}, tr:{x:0,y:0}, br:{x:0,y:0}, bl:{x:0,y:0} };
+    var corners = [
+      { k:"tl", x:ref.x - cx, y:ref.y - cy },
+      { k:"tr", x:ref.x + ref.w - cx, y:ref.y - cy },
+      { k:"br", x:ref.x + ref.w - cx, y:ref.y + ref.h - cy },
+      { k:"bl", x:ref.x - cx, y:ref.y + ref.h - cy }
+    ];
+    var out = {};
+    corners.forEach(function(cn){
+      var ox = old[cn.k].x * L.box.w, oy = old[cn.k].y * L.box.h;
+      out[cn.k] = {
+        x: (tx * cn.y + ox + tx * oy) / Math.max(1, L.box.w),
+        y: (ty * cn.x + ty * ox + oy) / Math.max(1, L.box.h)
+      };
+    });
+    layer.warp = out;
+    layer.skewX = 0; layer.skewY = 0;
+    if (layer.tfMode === "skew") layer.tfMode = "warp";
+  }
   function resetTransform(l){
     l.scaleX = 1; l.scaleY = 1; l.skewX = 0; l.skewY = 0;
     l.warp = null; l.tfMode = "normal";
@@ -2853,6 +2902,7 @@
       name: src.name || "", hidden: !!src.hidden, locked: !!src.locked,
       curveMode: src.curveMode || "none",
       curveAmount: src.curveAmount == null ? 55 : src.curveAmount,
+      curveRadius: src.curveRadius == null ? 100 : src.curveRadius,
       shadowColor: src.shadowColor || "#041832",
       shadowDist: src.shadowDist == null ? null : src.shadowDist,
       shadowBlurPx: src.shadowBlurPx == null ? null : src.shadowBlurPx,
@@ -3471,6 +3521,7 @@
     var ss = Math.min(2, 3600 / Math.max(srcW, srcH));
     var key = warpCacheKey(layer, L, w, h, footH, m, ss,
       curveModeOf(layer) + ":" + (layer.curveAmount || 55) + ":" +
+      curveRadiusOf(layer) + ":" +
       Math.round(cb.x) + "," + Math.round(cb.y) + "," +
       Math.round(cb.w) + "," + Math.round(cb.h));
     if (layer._curveWarpCache && layer._curveWarpCache.key === key)
@@ -3532,6 +3583,7 @@
       if (record){ layer._box = null; layer._quad = null; layer._bbox = null; }
       return;
     }
+    bakeSkewIntoWarp(layer, L); /* legacy skew -> Warp corners, exact */
     if (record){
       layer._box = L.box;
       layer._curveBox = curveActive(layer) ? curveLocalBox(layer, L) : null;
@@ -3770,9 +3822,9 @@
   }
 
   /* selection outline follows the transformed quad; 4 corner handles
-     + 4 side handles (normal/skew) + rotate handle above the top edge.
-     Corner colour shows the mode: white = resize, teal = skew,
-     gold = perspective warp (each corner moves on its own). */
+     + 4 side handles (normal mode) + rotate handle above the top
+     edge. Corner colour shows the mode: white = resize, gold = Warp
+     (each corner moves on its own). */
   function rectQuad(layer, b, pad){
     var M = affineMatrix(layer);
     var cx = layer._box ? layer._box.x + layer._box.w/2 : b.x + b.w/2;
@@ -3875,8 +3927,7 @@
     var cornersH = quad.map(clampHandle);
     layer._handles = { corners:cornersH, sides:sides, rotate:rotateH,
                        r:hr, cx:center.x, cy:center.y, mode:mode };
-    var cornerFill = mode === "warp" ? "#f5b921"
-      : mode === "skew" ? "#14b8a6" : "#ffffff";
+    var cornerFill = mode === "warp" ? "#f5b921" : "#ffffff";
     if (mode !== "warp")
       sides.forEach(function(pt){ drawHandle(c, pt, hr*0.44, "side"); });
     cornersH.forEach(function(pt){ drawHandle(c, pt, hr*0.56, "dot", cornerFill); });
@@ -4295,8 +4346,13 @@
      band, shadow and outline stay exact), then bent in thin slices
      along an arc or a full circle. Never split per-character. */
   function curveModeOf(l){
-    return ["up","down","circle"].indexOf(l.curveMode) >= 0 ? l.curveMode : "none";
+    return ["up","down","wave","circle"].indexOf(l.curveMode) >= 0 ? l.curveMode : "none";
   }
+  function curveRadiusOf(l){
+    return Math.max(40, Math.min(300, l.curveRadius == null ? 100 : l.curveRadius));
+  }
+  var CURVE_NAMES = { none:"အဖြောင့်", up:"အပေါ်ကော့ ∩", down:"အောက်ကွေး ∪",
+                      wave:"လှိုင်း ~", circle:"အဝိုင်းပတ် ○" };
   function curveActive(l){ return curveModeOf(l) !== "none" && (l.curveAmount || 0) > 0; }
   function curveGeom(layer, L){
     var mode = curveModeOf(layer);
@@ -4305,16 +4361,28 @@
     var span = mode === "circle" ? amt / 100 * Math.PI * 2
                                  : amt / 100 * Math.PI; /* 100 = semicircle */
     var R = W / Math.max(0.12, span);
+    /* circle radius is its own control: it scales the circle around
+       the layer centre, so a bigger radius is a bigger ring (the text
+       then covers less of it) without touching the amount/span */
+    if (mode === "circle") R *= curveRadiusOf(layer) / 100;
     var cx = L.box.x + L.box.w/2, cy = L.box.y + L.box.h/2;
-    return { mode:mode, R:R, cx:cx, cy:cy, span:span };
+    /* wave amplitude follows the text size, so it reads at any size */
+    var amp = amt / 100 * Math.max(L.px * 1.0, L.box.h * 0.38);
+    return { mode:mode, R:R, cx:cx, cy:cy, span:span, amp:amp, W:W };
   }
   function curvePoint(G, s){ /* s = px along the text from its centre */
     var th = s / G.R;
     if (G.mode === "circle")
       return { x: G.cx + G.R * Math.sin(th), y: G.cy - G.R * Math.cos(th), rot: th };
+    if (G.mode === "wave"){
+      var ph = s / Math.max(20, G.W) * Math.PI * 2;
+      return { x: G.cx + s, y: G.cy - G.amp * Math.sin(ph),
+               rot: Math.atan(-G.amp * Math.cos(ph) * Math.PI * 2 /
+                              Math.max(20, G.W)) };
+    }
     if (G.mode === "down")
       return { x: G.cx + G.R * Math.sin(th),
-               y: G.cy - G.R * (1 - Math.cos(th)) + 0, rot: -th, down:true };
+               y: G.cy - G.R * (1 - Math.cos(th)), rot: -th, down:true };
     return { x: G.cx + G.R * Math.sin(th),
              y: G.cy + G.R * (1 - Math.cos(th)), rot: th };
   }
@@ -4332,7 +4400,9 @@
     }
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
     var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-    return { x:x0, y:y0, w:Math.max(10, x1-x0), h:Math.max(10, y1-y0) };
+    var pad = Math.max(18 * L.scale, L.px * 0.28);
+    return { x:x0-pad, y:y0-pad,
+             w:Math.max(10, x1-x0+pad*2), h:Math.max(10, y1-y0+pad*2) };
   }
   function drawCurvedLayer(c, layer, L, w, h, footH){
     var src = warpSourceCanvas(layer, L, w, h, footH);
@@ -4340,19 +4410,45 @@
     var Wloc = L.box.w + m*2, Hloc = L.box.h + m*2;
     var ss = img.width / Wloc;
     var G = curveGeom(layer, L);
-    var step = Math.max(2, Wloc / 240);
+    var step = Math.max(1.6, Math.min(7, Wloc / 420));
+    /* Arc modes clip each slice to its wedge sector around the arc
+       centre: neighbouring slices then partition the plane exactly,
+       so a translucent band or shadow never double-draws into
+       stripes where slices overlap, and no wedge gaps open on the
+       outer arc. Wave has no single centre, so it keeps a slim
+       overlap instead. */
+    var arcC = null;
+    if (G.mode === "up") arcC = { x:G.cx, y:G.cy + G.R };
+    else if (G.mode === "down") arcC = { x:G.cx, y:G.cy - G.R };
+    else if (G.mode === "circle") arcC = { x:G.cx, y:G.cy };
     c.save();
     c.imageSmoothingEnabled = true;
     try { c.imageSmoothingQuality = "high"; } catch(e){}
     for (var x = 0; x < Wloc; x += step){
-      var sliceW = Math.min(step + 1.6, Wloc - x);
       var s = (x + step/2) - Wloc/2;
       var pt = curvePoint(G, s);
       c.save();
-      c.translate(pt.x, pt.y);
-      c.rotate(pt.rot);
-      c.drawImage(img, x*ss, 0, sliceW*ss, img.height,
-                  -step/2 - 0.8, -Hloc/2, sliceW, Hloc);
+      if (arcC){
+        var th0 = (x - Wloc/2) / G.R, th1 = (x + step - Wloc/2) / G.R;
+        var ph0 = G.mode === "down" ? Math.PI/2 - th0 : th0 - Math.PI/2;
+        var ph1 = G.mode === "down" ? Math.PI/2 - th1 : th1 - Math.PI/2;
+        c.beginPath();
+        c.moveTo(arcC.x, arcC.y);
+        c.arc(arcC.x, arcC.y, G.R + Hloc, ph0, ph1, G.mode === "down");
+        c.closePath();
+        c.clip();
+        var sx0 = Math.max(0, x - 1.2), sx1 = Math.min(Wloc, x + step + 1.2);
+        c.translate(pt.x, pt.y);
+        c.rotate(pt.rot);
+        c.drawImage(img, sx0*ss, 0, (sx1-sx0)*ss, img.height,
+                    -step/2 + (sx0 - x), -Hloc/2, sx1 - sx0, Hloc);
+      } else {
+        var sliceW = Math.min(step + 0.7, Wloc - x);
+        c.translate(pt.x, pt.y);
+        c.rotate(pt.rot);
+        c.drawImage(img, x*ss, 0, sliceW*ss, img.height,
+                    -step/2 - 0.35, -Hloc/2, sliceW, Hloc);
+      }
       c.restore();
     }
     c.restore();
@@ -5279,8 +5375,7 @@
   }
   var TF_NOTES = {
     normal: "ပုံမှန် — ထောင့်လက်ကိုင်ဆွဲလျှင် အရွယ်အစား၊ ဘေးလက်ကိုင်ဆွဲလျှင် အကျယ်/အမြင့် သပ်သပ်ချဲ့ကျုံ့၊ အပေါ်အဝိုင်းဆွဲလျှင် လှည့်မည်။",
-    skew: "စောင်း Skew — အစိမ်းရောင် ထောင့်လက်ကိုင် သို့မဟုတ် ဘေးလက်ကိုင်ကို ဆွဲလျှင် စာသား စောင်းသွားမည်။",
-    warp: "Warp / Perspective — ရွှေရောင် ထောင့်လက်ကိုင် တစ်ခုချင်းကို လွတ်လပ်စွာ ဆွဲ၍ စာသားနှင့် နောက်ခံအကွက်ကို ပုံသွင်းနိုင်သည်။ အကွေးစာသားနှင့်လည်း ပေါင်းသုံးနိုင်သည်။"
+    warp: "Warp — ရွှေရောင် ထောင့်လက်ကိုင် တစ်ခုချင်းကို လွတ်လပ်စွာ ဆွဲပါ။ ထောင့်နှစ်ခု တူတူရွှေ့လျှင် စောင်းသလို၊ တစ်ခုတည်းရွှေ့လျှင် perspective လို ဖြစ်မည် — tool တစ်ခုတည်းပဲ။ စာတန်းကွေး / Curve နှင့်လည်း ပေါင်းသုံးနိုင်သည်။"
   };
   function syncTfUI(){
     var layer = selectedLayer();
@@ -5291,18 +5386,13 @@
     });
     $("tfNote").textContent = TF_NOTES[mode];
     var sx = Math.round(scaleXOf(layer) * 100), sy = Math.round(scaleYOf(layer) * 100);
-    var kx = Math.round(skewXOf(layer)), ky = Math.round(skewYOf(layer));
     [["tfScaleX", sx, "tfScaleXVal", sx + "%"],
-     ["tfScaleY", sy, "tfScaleYVal", sy + "%"],
-     ["tfSkewX", kx, "tfSkewXVal", kx + "°"],
-     ["tfSkewY", ky, "tfSkewYVal", ky + "°"]
+     ["tfScaleY", sy, "tfScaleYVal", sy + "%"]
     ].forEach(function(row){
       var el = $(row[0]);
       if (document.activeElement !== el) el.value = row[1];
       $(row[2]).textContent = row[3];
     });
-    if ($("iosSkewBtn"))
-      $("iosSkewBtn").setAttribute("aria-pressed", mode === "skew" ? "true" : "false");
     if ($("iosWarpBtn"))
       $("iosWarpBtn").setAttribute("aria-pressed", mode === "warp" ? "true" : "false");
   }
@@ -5322,7 +5412,7 @@
     syncTfUI();
     if (typeof syncIosBar === "function") syncIosBar();
     draw();
-    setStatus("Transform မူရင်းပြန်ထားပြီးပါပြီ — အရွယ်၊ စောင်းနှင့် Warp / Perspective ရှင်းသွားသည်။ ↩ Undo ဖြင့် ပြန်ယူနိုင်သည်။", true);
+    setStatus("Warp မူရင်းပြန်ထားပြီးပါပြီ — အရွယ်နှင့် Warp ရှင်းသွားသည်။ ↩ Undo ဖြင့် ပြန်ယူနိုင်သည်။", true);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-band]"),
     function(b){
@@ -5350,8 +5440,7 @@
     var b = e.target.closest("button"); if (!b) return;
     setTfMode(b.dataset.tf, true);
   });
-  [["tfScaleX", "scaleX", 100], ["tfScaleY", "scaleY", 100],
-   ["tfSkewX", "skewX", 1], ["tfSkewY", "skewY", 1]].forEach(function(row){
+  [["tfScaleX", "scaleX", 100], ["tfScaleY", "scaleY", 100]].forEach(function(row){
     $(row[0]).addEventListener("input", function(){
       if (!selectedLayer()) return;
       selectedLayer()[row[1]] = Number($(row[0]).value) / row[2];
@@ -6707,36 +6796,19 @@
       var layer = drag.obj, box = drag.box;
       var bcx = box.x + box.w/2, bcy = box.y + box.h/2;
       /* pointer in layer-local coords, frozen start transform so the
-         mapping stays stable while skew/warp change under the finger */
+         mapping stays stable while the warp changes under the finger */
       var local = inverseAffinePoint(drag.startMatrix, bcx, bcy, p.x, p.y);
       var dxl = local.x - drag.startLocal.x;
       var dyl = local.y - drag.startLocal.y;
-      var clampSkew = function(v){ return Math.max(-60, Math.min(60, v)); };
       if (drag.kind === "tf-corner" && drag.mode === "warp"){
         if (!layer.warp) layer.warp = { tl:{x:0,y:0}, tr:{x:0,y:0},
                                         br:{x:0,y:0}, bl:{x:0,y:0} };
-        var cl = function(v){ return Math.max(-1.2, Math.min(1.2, v)); };
+        var cl = function(v){ return Math.max(-10, Math.min(10, v)); };
         var sw = drag.startWarp[WARP_KEYS[drag.index]];
         layer.warp[WARP_KEYS[drag.index]] = {
           x: cl(sw.x + dxl / Math.max(1, box.w)),
           y: cl(sw.y + dyl / Math.max(1, box.h))
         };
-      } else if (drag.mode === "skew"){
-        /* corner or edge drag shears the layer: horizontal motion on
-           top/bottom shears X, vertical on left/right shears Y */
-        var ySign = drag.index === 0 || drag.index === 1 ? -1 : 1;
-        var xSign = drag.index === 0 || drag.index === 3 ? -1 : 1;
-        if (drag.kind === "tf-corner" || drag.index === 0 || drag.index === 2){
-          var tanX = Math.tan(drag.startSkewX * Math.PI/180) +
-            dxl / (ySign * Math.max(20, box.h/2));
-          layer.skewX = clampSkew(Math.atan(tanX) * 180/Math.PI);
-        }
-        if (drag.kind === "tf-corner" || drag.index === 1 || drag.index === 3){
-          var tanY = Math.tan(drag.startSkewY * Math.PI/180) +
-            dyl / (xSign * Math.max(20, box.w/2));
-          layer.skewY = clampSkew(Math.atan(tanY) * 180/Math.PI);
-        }
-        syncTfUI();
       } else if (drag.kind === "tf-side"){
         /* side handles stretch one axis only (scaleX / scaleY) */
         var raw = rotatePoint(p.x, p.y, bcx, bcy, -(layer.rotation || 0));
@@ -6782,8 +6854,6 @@
         var tlayer = handleHit.obj;
         drag.box = tlayer._box;
         drag.startMatrix = affineMatrix(tlayer);
-        drag.startSkewX = skewXOf(tlayer);
-        drag.startSkewY = skewYOf(tlayer);
         drag.startLocal = inverseAffinePoint(drag.startMatrix,
           drag.box.x + drag.box.w/2, drag.box.y + drag.box.h/2, p.x, p.y);
         drag.startWarp = cloneWarp(tlayer.warp) ||
@@ -7409,6 +7479,7 @@
                  name:l.name || "", hidden:!!l.hidden, locked:!!l.locked,
                  curveMode:l.curveMode || "none",
                  curveAmount:l.curveAmount == null ? 55 : l.curveAmount,
+                 curveRadius:l.curveRadius == null ? 100 : l.curveRadius,
                  shadowColor:l.shadowColor || "#041832",
                  shadowDist:l.shadowDist == null ? null : l.shadowDist,
                  shadowBlurPx:l.shadowBlurPx == null ? null : l.shadowBlurPx,
@@ -7512,6 +7583,7 @@
         name:l.name || "", hidden:!!l.hidden, locked:!!l.locked,
         curveMode:l.curveMode || "none",
         curveAmount:l.curveAmount == null ? 55 : l.curveAmount,
+        curveRadius:l.curveRadius == null ? 100 : l.curveRadius,
         shadowColor:l.shadowColor || "#041832",
         shadowDist:l.shadowDist == null ? null : l.shadowDist,
         shadowBlurPx:l.shadowBlurPx == null ? null : l.shadowBlurPx,
@@ -7938,6 +8010,31 @@
         draw();
       }));
 
+    popBody.appendChild(pLabel("စာတန်းကွေး / Curve",
+      "— စာတန်းကို ကော့၊ ကွေး၊ လှိုင်း၊ စက်ဝိုင်းပတ် လုပ်ရန်"));
+    popBody.appendChild(pSeg(
+      [{ v:"none", label:"အဖြောင့်" }, { v:"up", label:"အပေါ်ကော့ ∩" },
+       { v:"down", label:"အောက်ကွေး ∪" }, { v:"wave", label:"လှိုင်း ~" },
+       { v:"circle", label:"အဝိုင်းပတ် ○" }],
+      curveModeOf(layer),
+      function(v){ setCurveMode(v); renderPopup(true); }));
+    if (curveModeOf(layer) !== "none"){
+      popBody.appendChild(pLabel("အကွေးပမာဏ",
+        curveModeOf(layer) === "circle" ? "— ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်"
+                                        : "— ဆွဲလေ ကွေးလေ"));
+      popBody.appendChild(pSlider(5, 100, Math.round(layer.curveAmount || 55),
+        function(v){ return String(v); },
+        function(v){ layer.curveAmount = v; syncCurveUI(); scheduleDraw(); }));
+    }
+    if (curveModeOf(layer) === "circle"){
+      popBody.appendChild(pLabel("စက်ဝိုင်း အချင်းဝက်",
+        "(Radius) — ကြီးလေ စက်ဝိုင်းကြီးလေ"));
+      popBody.appendChild(pSlider(40, 300, Math.round(curveRadiusOf(layer)),
+        function(v){ return v + "%"; },
+        function(v){ layer.curveRadius = v; syncCurveUI(); scheduleDraw(); }, 5));
+    }
+
+
     popBody.appendChild(pLabel("စာသားအရောင်", "(Font Color)"));
     popBody.appendChild(pSwatches(layer.color, function(hex){ setTextColor(hex); }));
     popBody.appendChild(pPicker(layer.color, "စိတ်ကြိုက်အရောင်",
@@ -8042,11 +8139,10 @@
         draw();
       }));
 
-    popBody.appendChild(pLabel("ပုံသွင်းရန် · Warp / Perspective",
-      "(Transform) — ပုံပေါ်က ထောင့်လက်ကိုင်များကို ဆွဲပါ၊ အကွေးစာသားနှင့်လည်း ပေါင်းသုံးနိုင်သည်"));
+    popBody.appendChild(pLabel("Warp · ထောင့်ဆွဲပုံသွင်း",
+      "(Corner Warp) — ထောင့်လက်ကိုင် တစ်ခုချင်းကို ဆွဲပါ၊ စောင်းတာရော perspective ပါ ဒီတစ်ခုတည်းနဲ့ ရသည်"));
     popBody.appendChild(pSeg(
-      [{ v:"normal", label:"ပုံမှန်" }, { v:"skew", label:"စောင်း Skew" },
-       { v:"warp", label:"Warp / Perspective" }],
+      [{ v:"normal", label:"ပုံမှန်" }, { v:"warp", label:"Warp — ထောင့်ဆွဲရန်" }],
       tfModeOf(layer),
       function(v){ setTfMode(v, false); }));
     popBody.appendChild(pLabel("အကျယ် ချဲ့ကျုံ့", "(Scale X)"));
@@ -8057,16 +8153,8 @@
     popBody.appendChild(pSlider(10, 1000, Math.round(scaleYOf(layer) * 100),
       function(v){ return v + "%"; },
       function(v){ layer.scaleY = v / 100; syncTfUI(); draw(); }));
-    popBody.appendChild(pLabel("ဘေးစောင်း", "(Skew X)"));
-    popBody.appendChild(pSlider(-60, 60, Math.round(skewXOf(layer)),
-      function(v){ return v + "°"; },
-      function(v){ layer.skewX = v; syncTfUI(); draw(); }));
-    popBody.appendChild(pLabel("အထက်အောက် စောင်း", "(Skew Y)"));
-    popBody.appendChild(pSlider(-60, 60, Math.round(skewYOf(layer)),
-      function(v){ return v + "°"; },
-      function(v){ layer.skewY = v; syncTfUI(); draw(); }));
     var tfResetBtn = pEl("button", "btn-ghost",
-      "Transform မူရင်းပြန်ထား (အရွယ် · စောင်း · Warp / Perspective ရှင်းမည်)");
+      "Warp မူရင်းပြန်ထား (အရွယ် · Warp ရှင်းမည်)");
     tfResetBtn.type = "button";
     tfResetBtn.addEventListener("click", function(){
       doResetTransform();
@@ -8490,6 +8578,7 @@
       $("iosText").value = layer.text;
     syncBandUI();
     syncTfUI();
+    if (typeof syncCurveUI === "function") syncCurveUI();
   }
   function buildIosFontSheet(){
     if (!iosFontGridEl) return;
@@ -8585,10 +8674,26 @@
     $("iosBandCustom").addEventListener("input", function(){
       setBandColor($("iosBandCustom").value, true);
     });
-    $("iosSkewBtn").addEventListener("click", function(){
-      if (selectedLayer())
-        setTfMode(tfModeOf(selectedLayer()) === "skew" ? "normal" : "skew", true);
+    $("iosCurveBtn").addEventListener("click", function(){
+      var l = selectedLayer(); if (!l) return;
+      var order = ["none", "up", "down", "wave", "circle"];
+      var next = order[(order.indexOf(curveModeOf(l)) + 1) % order.length];
+      setCurveMode(next);
     });
+    $("iosCurveAmount").addEventListener("input", function(){
+      if (!selectedLayer()) return;
+      selectedLayer().curveAmount = Number($("iosCurveAmount").value);
+      syncCurveUI();
+      scheduleDraw();
+    });
+    $("iosCurveAmount").addEventListener("change", function(){ draw(); });
+    $("iosCurveRadius").addEventListener("input", function(){
+      if (!selectedLayer()) return;
+      selectedLayer().curveRadius = Number($("iosCurveRadius").value);
+      syncCurveUI();
+      scheduleDraw();
+    });
+    $("iosCurveRadius").addEventListener("change", function(){ draw(); });
     $("iosWarpBtn").addEventListener("click", function(){
       if (selectedLayer())
         setTfMode(tfModeOf(selectedLayer()) === "warp" ? "normal" : "warp", true);
@@ -9183,29 +9288,59 @@
     syncAdvanceUI();
   }
 
-  /* ---- curved text controls (normal panel + Advance share state) ---- */
+  /* ---- စာတန်းကွေး / Curve controls (panel, popup, quick bar and
+     Advance all share the same layer state) ---- */
   function setCurveMode(mode){
     var l = selectedLayer();
     if (!l) return;
     l.curveMode = mode;
     if (mode === "circle" && (l.curveAmount || 0) < 70) l.curveAmount = 100;
-    if ((mode === "up" || mode === "down") && (l.curveAmount || 0) > 92)
+    if ((mode === "up" || mode === "down" || mode === "wave") &&
+        (l.curveAmount || 0) > 92)
       l.curveAmount = 55;
     syncCurveUI(); syncAdvanceUI(); draw();
+    setStatus("စာတန်းကွေး — " + (CURVE_NAMES[mode] || mode) +
+      (mode === "none" ? "" : " · ပမာဏ slider ဖြင့် အကွေးညှိပါ"), true);
   }
   function syncCurveUI(){
     var l = selectedLayer(); if (!l) return;
+    var mode = curveModeOf(l);
     var modes = $("curveModes"); if (!modes) return;
     Array.prototype.forEach.call(modes.children, function(b){
       b.setAttribute("aria-pressed",
-        b.dataset.curve === curveModeOf(l) ? "true" : "false");
+        b.dataset.curve === mode ? "true" : "false");
     });
-    $("curveAmountRow").hidden = curveModeOf(l) === "none";
+    $("curveAmountRow").hidden = mode === "none";
+    $("curveRadiusRow").hidden = mode !== "circle";
     if (document.activeElement !== $("curveAmount"))
       $("curveAmount").value = l.curveAmount || 55;
     $("curveAmountVal").textContent = l.curveAmount || 55;
-    $("curveAmountSub").textContent = curveModeOf(l) === "circle"
-      ? "— ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်" : "— ဆွဲလေ ကွေးလေ၊ ၁၀၀ က ဝက်ဝိုင်း";
+    $("curveAmountSub").textContent = mode === "circle"
+      ? "— ၁၀၀ ဆိုလျှင် တစ်ပတ်အပြည့်"
+      : mode === "wave" ? "— ဆွဲလေ လှိုင်းကြီးလေ"
+      : "— ဆွဲလေ ကွေးလေ၊ ၁၀၀ က ဝက်ဝိုင်း";
+    if (document.activeElement !== $("curveRadius"))
+      $("curveRadius").value = curveRadiusOf(l);
+    $("curveRadiusVal").textContent = curveRadiusOf(l) + "%";
+    /* quick bar mirrors the same state */
+    if ($("iosCurveBtn")){
+      $("iosCurveBtn").setAttribute("aria-pressed",
+        mode !== "none" ? "true" : "false");
+      $("iosCurveLabel").textContent = mode === "none" ? "ကွေး"
+        : "ကွေး " + CURVE_NAMES[mode].split(" ").pop();
+    }
+    if ($("iosCurveRow")){
+      $("iosCurveRow").hidden = mode === "none";
+      if (document.activeElement !== $("iosCurveAmount"))
+        $("iosCurveAmount").value = l.curveAmount || 55;
+      $("iosCurveAmountVal").textContent = l.curveAmount || 55;
+    }
+    if ($("iosCurveRadiusRow")){
+      $("iosCurveRadiusRow").hidden = mode !== "circle";
+      if (document.activeElement !== $("iosCurveRadius"))
+        $("iosCurveRadius").value = curveRadiusOf(l);
+      $("iosCurveRadiusVal").textContent = curveRadiusOf(l) + "%";
+    }
   }
   $("curveModes").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
@@ -9214,10 +9349,17 @@
   $("curveAmount").addEventListener("input", function(){
     if (!selectedLayer()) return;
     selectedLayer().curveAmount = Number($("curveAmount").value);
-    $("curveAmountVal").textContent = $("curveAmount").value;
+    syncCurveUI();
     scheduleDraw();
   });
   $("curveAmount").addEventListener("change", function(){ syncAdvanceUI(); draw(); });
+  $("curveRadius").addEventListener("input", function(){
+    if (!selectedLayer()) return;
+    selectedLayer().curveRadius = Number($("curveRadius").value);
+    syncCurveUI();
+    scheduleDraw();
+  });
+  $("curveRadius").addEventListener("change", function(){ syncAdvanceUI(); draw(); });
 
   /* ---- Advance layer list ---- */
   function renderAdvLayers(){
@@ -9237,7 +9379,7 @@
       main.textContent = layer.name || ("အလွှာ " + myNum(i+1));
       var small = aEl("small", null,
         (layerPreview(layer) || "(စာသား မရှိသေး)") +
-        (curveActive(layer) ? " · အကွေး" : ""));
+        (curveActive(layer) ? " · ကွေး " + CURVE_NAMES[curveModeOf(layer)] : ""));
       main.appendChild(small);
       main.addEventListener("click", function(){ selectLayer(layer.id); });
       row.appendChild(main);
@@ -9390,16 +9532,23 @@
 
     /* ---------- Text detail ---------- */
     g = panes.text;
-    advLabel(g, "စာတန်း အကွေး / အဝိုင်း", "(Curved Text) — ပုံမှန် စာသား panel တွင်လည်း ရှိသည်");
+    advLabel(g, "စာတန်းကွေး / Curve", "— ကော့ · ကွေး · လှိုင်း · အဝိုင်းပတ် (ပုံမှန် စာသား panel တွင်လည်း ရှိသည်)");
     advSeg(g, [
-      { v:"none", label:"အဖြောင့်" }, { v:"up", label:"အပေါ်ကွေး ∩" },
-      { v:"down", label:"အောက်ကွေး ∪" }, { v:"circle", label:"အဝိုင်းပတ် ○" }
+      { v:"none", label:"အဖြောင့်" }, { v:"up", label:"အပေါ်ကော့ ∩" },
+      { v:"down", label:"အောက်ကွေး ∪" }, { v:"wave", label:"လှိုင်း ~" },
+      { v:"circle", label:"အဝိုင်းပတ် ○" }
     ], function(){ return curveModeOf(L()); },
-       function(v){ setCurveMode(v); }, "စာတန်း အကွေးပုံစံ");
+       function(v){ setCurveMode(v); }, "စာတန်းကွေး ပုံစံ");
     advSlider(g, { label:"အကွေးပမာဏ", min:5, max:100, id:"advCurveAmount",
       get:function(){ return L().curveAmount || 55; },
       set:function(v){ L().curveAmount = v; syncCurveUI(); },
       showWhen:function(){ return curveModeOf(L()) !== "none"; } });
+    advSlider(g, { label:"စက်ဝိုင်း အချင်းဝက်", sub:"(Radius)", min:40, max:300,
+      step:5, id:"advCurveRadius",
+      get:function(){ return curveRadiusOf(L()); },
+      set:function(v){ L().curveRadius = v; syncCurveUI(); },
+      fmt:function(v){ return v + "%"; },
+      showWhen:function(){ return curveModeOf(L()) === "circle"; } });
     advLabel(g, "အရိပ် အသေးစိတ်", "(Shadow) — စာသား / ထပ်ထည့် layer အတွက်သာ၊ Logo အတွက် မဟုတ်ပါ");
     advToggle(g, "အရိပ် ထည့်ရန်", "",
       function(){ return L().shadow; },
@@ -9504,7 +9653,7 @@
       flipXBtn.setAttribute("aria-pressed", state.adv.tf.flipX ? "true" : "false");
       flipYBtn.setAttribute("aria-pressed", state.adv.tf.flipY ? "true" : "false");
     });
-    advLabel(g, "စောင်း / Perspective / ထောင့်ဝိုင်း", "");
+    advLabel(g, "ပုံ စောင်း / Perspective / ထောင့်ဝိုင်း", "— ဓာတ်ပုံသာ၊ စာသား Warp နှင့် မတူပါ");
     advSlider(g, { label:"ဘေးစောင်း", sub:"(Skew X)", min:-45, max:45,
       get:function(){ return state.adv.tf.skewX; },
       set:function(v){ state.adv.tf.skewX = v; }, fmt:function(v){ return v + "°"; } });
