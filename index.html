@@ -1988,6 +1988,205 @@
         <div id="textControls">
         <label class="label" for="text"><span id="textLabel">အလွှာ ၁ စာသား</span> <span class="sub">— စာကြောင်းခွဲရန် Enter နှိပ်ပါ၊ အရွယ်ကို ကိုယ်တိုင်ညှိထားလျှင် အလိုအလျောက် မကျုံ့တော့ပါ</span></label>
         <textarea id="text" rows="3" spellcheck="false">အလုပ်သမားအခွင့်အရေး</textarea>
+<!-- TinyASR voice-to-text (Telegram TinyASR, Apache-2.0, https://github.com/dkaraush/tinyasr) -->
+<style>
+.voice-box{margin:10px 0 4px;padding:12px;border:1px solid rgba(0,51,153,.25);border-radius:14px;background:rgba(0,51,153,.05)}
+.voice-box .label{margin-top:0}
+.voice-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.voice-btn{flex:1 1 140px;min-height:48px;border:0;border-radius:12px;background:#003399;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:10px 12px}
+.voice-btn.secondary{background:#fff;color:#003399;border:1.5px solid #003399}
+.voice-btn.recording{background:#c23b2b}
+.voice-btn:disabled{opacity:.55}
+.voice-status{font-size:13px;line-height:1.55;margin:8px 0 0;color:#334}
+.voice-out{width:100%;margin-top:8px;border:1px solid rgba(0,51,153,.3);border-radius:10px;padding:10px;font:inherit;min-height:64px;box-sizing:border-box;background:#fff;color:#111}
+.voice-note{font-size:12px;line-height:1.5;color:#556;margin:6px 0 0}
+</style>
+<div class="voice-box" id="voiceBox">
+  <span class="label">အသံဖြင့် စာရေးရန် <span class="sub">(Voice to Text — TinyASR မြန်မာ)</span></span>
+  <div class="voice-row">
+    <button type="button" class="voice-btn" id="voiceMic">🎙 အသံဖြင့် ပြောရန်</button>
+    <button type="button" class="voice-btn secondary" id="voiceFileBtn">အသံဖိုင် တင်ရန်</button>
+    <input type="file" id="voiceFile" accept="audio/*,video/*" hidden>
+  </div>
+  <p class="voice-status" id="voiceStatus">ပထမဆုံးအကြိမ်တွင် မြန်မာ model (၃၄ MB ခန့်) ကို download လုပ်ပြီး ဤစက်ထဲတွင် သိမ်းထားမည်။ အသံကို server သို့ မပို့ပါ၊ ဖုန်း/browser ထဲတွင်သာ စာပြောင်းသည်။</p>
+  <textarea class="voice-out" id="voiceOut" rows="3" placeholder="ပြောလိုက်သော စာသား ဤနေရာတွင် ပေါ်လာမည်…" spellcheck="false"></textarea>
+  <div class="voice-row">
+    <button type="button" class="voice-btn" id="voiceInsert">ရွေးထားသော စာသားအလွှာထဲ ထည့်ရန်</button>
+    <button type="button" class="voice-btn secondary" id="voiceClear">ရှင်းရန်</button>
+  </div>
+  <p class="voice-note">Telegram TinyASR (Apache-2.0) မြန်မာ model — English စကားလုံးများ ရောပြောလျှင်လည်း မှတ်မိနိုင်သည်။</p>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var BASE="https://dkaraush.github.io/tinyasr/";
+var CACHE="picsay-tinyasr-v1";
+var worker=null,ready=false,loading=null,recording=null,committed=[],openW=[],tailW=[];
+function status(s){$("voiceStatus").textContent=s}
+function escJoin(ws){return ws.map(function(w,i){if(w.text==="\n"||w.text==="\n\n")return w.text;return (i&&!w.join?" ":"")+w.text}).join("")}
+function render(){
+  var parts=[];
+  if(committed.length)parts.push(escJoin(committed));
+  var live=openW.concat(tailW);
+  if(live.length)parts.push(escJoin(live));
+  $("voiceOut").value=parts.join(committed.length&&live.length?" ":"");
+}
+async function cachedFetch(url,label){
+  var cache=null;
+  try{cache=await caches.open(CACHE);var hit=await cache.match(url);if(hit)return hit.arrayBuffer();}catch(e){}
+  var r=await fetch(url);
+  if(!r.ok)throw new Error(label+" download မရပါ ("+r.status+")");
+  var total=+r.headers.get("content-length")||0,reader=r.body.getReader(),parts=[],got=0;
+  for(;;){var step=await reader.read();if(step.done)break;parts.push(step.value);got+=step.value.length;
+    if(total)status(label+" download လုပ်နေသည်… "+(got/1048576).toFixed(1)+" / "+(total/1048576).toFixed(1)+" MB");}
+  var buf=await new Blob(parts).arrayBuffer();
+  if(cache){try{await cache.put(url,new Response(buf.slice(0)));}catch(e){}}
+  return buf;
+}
+async function gunzip(buf){
+  var b=new Uint8Array(buf,0,Math.min(2,buf.byteLength));
+  if(b[0]!==0x1f||b[1]!==0x8b)return buf;
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+var WORKER_SRC=[
+"let x=null,vad=null,para=null,S=0,M=0;const BEAM=1;",
+"const mem=()=>new Uint8Array(x.memory.buffer);",
+"function str(p){if(!p)return null;const m=mem();let e=p;while(m[e])e++;return new TextDecoder().decode(m.slice(p,e));}",
+"function put(b){const p=x.tinyasr_alloc(b.length);mem().set(b,p);return[p,b.length];}",
+"function free(a){x.tinyasr_dealloc(a[0],a[1]);}",
+"function withPcm(a,f){const p=x.tinyasr_alloc(a.length*4);new Float32Array(x.memory.buffer,p,a.length).set(a);try{return f(p);}finally{x.tinyasr_dealloc(p,a.length*4);}}",
+"function create(make){const l=put(new TextEncoder().encode('my\\0')),err=x.tinyasr_alloc(512);mem()[err]=0;const p=make(l[0],err,512),e=str(err);free(l);x.tinyasr_dealloc(err,512);if(!p)throw new Error(e||'recognition မစတင်နိုင်ပါ');return p;}",
+"function stop(){if(!S)return;postMessage({type:'events',ev:JSON.parse(str(x.tinyasr_session_finish(S)))});x.tinyasr_session_free(S);S=0;}",
+"onmessage=async ev=>{const m=ev.data;try{",
+"if(m.type==='init'){vad=new Uint8Array(m.vad);para=m.para?new Uint8Array(m.para):null;",
+"x=new WebAssembly.Instance(new WebAssembly.Module(m.wasm),{env:{now:()=>performance.now()/1000}}).exports;",
+"const a=put(new Uint8Array(m.model)),v=put(vad),err=x.tinyasr_alloc(256);",
+"M=x.tinyasr_load(a[0],a[1],v[0],v[1],err,256);free(a);free(v);const e=str(err);x.tinyasr_dealloc(err,256);",
+"if(!M)throw new Error(e||'model load မရပါ');",
+"if(para){const pb=put(para),pe=x.tinyasr_alloc(256);x.tinyasr_set_para(M,pb[0],pb[1],pe,256);free(pb);x.tinyasr_dealloc(pe,256);}",
+"postMessage({type:'ready'});}",
+"else if(m.type==='start'){stop();S=create((l,err,n)=>x.tinyasr_session_new(M,l,x.tinyasr_clock(),BEAM,0,err,n));}",
+"else if(m.type==='audio'){if(S)postMessage({type:'events',ev:JSON.parse(str(withPcm(m.x,p=>x.tinyasr_session_push(S,p,m.x.length))))});}",
+"else if(m.type==='stop'){stop();postMessage({type:'stopped'});}",
+"else if(m.type==='file'){stop();const total=m.x.length/16000;",
+"const f=create((l,err,n)=>x.tinyasr_file_new(M,l,BEAM,err,n));",
+"const drain=()=>{for(let r;(r=x.tinyasr_file_next(f));){postMessage({type:'events',ev:[{type:'commit',words:JSON.parse(str(r))}]});postMessage({type:'progress',done:total>0?Math.min(1,x.tinyasr_file_position(f)/total):1});}};",
+"for(let off=0;off<m.x.length;off+=80000){const ch=m.x.subarray(off,Math.min(off+80000,m.x.length));withPcm(ch,p=>x.tinyasr_file_push(f,p,ch.length));drain();}",
+"x.tinyasr_file_finish(f);drain();x.tinyasr_file_free(f);postMessage({type:'filedone'});}",
+"}catch(err){postMessage({type:'error',text:String(err&&err.message||err)});}};"
+].join("\n");
+function ensureEngine(){
+  if(ready)return Promise.resolve();
+  if(loading)return loading;
+  loading=(async function(){
+    status("TinyASR engine ပြင်ဆင်နေသည်…");
+    var wasmBuf=null;
+    try{wasmBuf=await cachedFetch(BASE+"web/tinyasr-relaxed.wasm","Engine");
+      if(!WebAssembly.validate(wasmBuf))throw new Error("relaxed SIMD မရပါ");
+    }catch(e){wasmBuf=await cachedFetch(BASE+"web/tinyasr.wasm","Engine");}
+    var vad=await gunzip(await cachedFetch(BASE+"models/silero_vad.onnx.gz","VAD"));
+    var para=null;
+    try{para=await gunzip(await cachedFetch(BASE+"models/tinypar.tpar.gz","Paragraph model"));}catch(e){}
+    status("မြန်မာ model download လုပ်နေသည်… (ပထမဆုံးအကြိမ်သာ)");
+    var model=await gunzip(await cachedFetch(BASE+"models/my.tzf.gz","မြန်မာ model"));
+    status("Model load လုပ်နေသည်…");
+    await new Promise(function(resolve,reject){
+      worker=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:"text/javascript"})));
+      worker.onmessage=function(ev){
+        var m=ev.data;
+        if(m.type==="ready"){ready=true;status("အဆင်သင့်ဖြစ်ပြီ — 🎙 နှိပ်ပြီး မြန်မာလို ပြောပါ။");resolve();}
+        else if(m.type==="error"){status("အမှား — "+m.text);reject(new Error(m.text));}
+        else if(m.type==="events"){
+          for(var i=0;i<m.ev.length;i++){var e=m.ev[i];
+            if(e.type==="commit"){committed=committed.concat(e.words);openW=[];tailW=[];}
+            else if(e.type==="replace"){committed=e.words;openW=[];tailW=[];}
+            else if(e.type==="partial"){openW=e.open;tailW=e.tail;}}
+          render();
+        }
+        else if(m.type==="progress"){status("အသံဖိုင်ကို စာပြောင်းနေသည်… "+Math.round(100*m.done)+"%");}
+        else if(m.type==="filedone"){status("ပြီးပြီ — စာသားကို စစ်ပြီး အလွှာထဲ ထည့်နိုင်ပြီ။");}
+        else if(m.type==="stopped"){status("ရပ်လိုက်ပြီ — စာသားကို စစ်ပြီး အလွှာထဲ ထည့်နိုင်ပြီ။");}
+      };
+      worker.onerror=function(e){status("Engine အမှား — "+(e.message||""));reject(e);};
+      var transfer=[wasmBuf,vad,model];if(para)transfer.push(para);
+      worker.postMessage({type:"init",wasm:wasmBuf,vad:vad,para:para,model:model},transfer);
+    });
+  })();
+  loading.catch(function(){loading=null;});
+  return loading;
+}
+async function openMic(onChunk){
+  var stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  var ctx=new AudioContext();
+  var proc="class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.t=0;this.p=0;this.q=0;this.o=[]}"+
+  "process(i){const c=i[0][0];if(!c)return true;const r=this.r,n=c.length,x=new Float32Array(n);"+
+  "for(let j=0;j<n;j++){const a=j>0?c[j-1]:this.p,b=c[j],d=j+1<n?c[j+1]:c[j];x[j]=r>=2?(a+b+d)/3:b}"+
+  "let t=this.t;while(t<n-1){const k=Math.floor(t),f=t-k,a=k<0?this.q:x[k];this.o.push(a+(x[k+1]-a)*f);t+=r}"+
+  "this.t=t-n;this.p=c[n-1];this.q=x[n-1];"+
+  "if(this.o.length>=640){const o=Float32Array.from(this.o);this.o=[];this.port.postMessage(o,[o.buffer])}return true}}"+
+  "registerProcessor('picsay-voice',P)";
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([proc],{type:"text/javascript"})));
+  var src=ctx.createMediaStreamSource(stream),node=new AudioWorkletNode(ctx,"picsay-voice");
+  node.port.onmessage=function(ev){onChunk(ev.data)};
+  src.connect(node);
+  if(ctx.state==="suspended")await ctx.resume();
+  return{stream:stream,ctx:ctx};
+}
+$("voiceMic").addEventListener("click",async function(){
+  var btn=$("voiceMic");
+  if(recording){
+    recording.stream.getTracks().forEach(function(t){t.stop()});recording.ctx.close();recording=null;
+    worker.postMessage({type:"stop"});
+    btn.textContent="🎙 အသံဖြင့် ပြောရန်";btn.classList.remove("recording");
+    return;
+  }
+  btn.disabled=true;
+  try{
+    await ensureEngine();
+    committed=[];openW=[];tailW=[];render();
+    worker.postMessage({type:"start"});
+    recording=await openMic(function(x){worker.postMessage({type:"audio",x:x},[x.buffer]);});
+    btn.textContent="■ ရပ်ရန်";btn.classList.add("recording");
+    status("နားထောင်နေသည်… မြန်မာလို ပြောပါ။ ပြီးလျှင် ရပ်ရန် နှိပ်ပါ။");
+  }catch(e){status("Microphone/model အမှား — "+e.message);}
+  btn.disabled=false;
+});
+$("voiceFileBtn").addEventListener("click",function(){$("voiceFile").click();});
+$("voiceFile").addEventListener("change",async function(){
+  var f=$("voiceFile").files[0];if(!f)return;
+  try{
+    await ensureEngine();
+    committed=[];openW=[];tailW=[];render();
+    status("အသံဖိုင် ဖတ်နေသည်…");
+    var ctx=new AudioContext();
+    var audio=await ctx.decodeAudioData(await f.arrayBuffer());
+    var len=Math.ceil(audio.duration*16000);
+    var off=new OfflineAudioContext(1,len,16000);
+    var src=off.createBufferSource();src.buffer=audio;src.connect(off.destination);src.start();
+    var rendered=await off.startRendering();
+    var x=rendered.getChannelData(0).slice();
+    worker.postMessage({type:"file",x:x},[x.buffer]);
+    ctx.close();
+  }catch(e){status("အသံဖိုင် အမှား — "+e.message);}
+  $("voiceFile").value="";
+});
+$("voiceInsert").addEventListener("click",function(){
+  var t=$("voiceOut").value.trim();
+  if(!t){status("ထည့်ရန် စာသား မရှိသေးပါ — အရင် ပြောပါ (သို့) အသံဖိုင် တင်ပါ။");return;}
+  var target=$("text");
+  target.value=t;
+  target.dispatchEvent(new Event("input",{bubbles:true}));
+  target.dispatchEvent(new Event("change",{bubbles:true}));
+  status("ရွေးထားသော စာသားအလွှာထဲ ထည့်ပြီးပြီ။");
+  target.scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("voiceClear").addEventListener("click",function(){
+  committed=[];openW=[];tailW=[];$("voiceOut").value="";status("ရှင်းပြီးပြီ။");
+});
+})();
+</script>
+
 
         <span class="label">ဖောင့် <span class="sub">(Font) — မြန်မာဖောင့်၊ English standard font နှင့် ကိုယ်ပိုင် font များ</span></span>
         <div id="fontChoices" role="group" aria-label="ဖောင့် ရွေးရန်"></div>
